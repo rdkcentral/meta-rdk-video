@@ -72,6 +72,7 @@ THUNDER_STARTUP_SERVICES:append = "\
     wpeframework-tools.service \
     wpeframework-devicesettings.service \
     wpeframework-resourcemonitor.service \
+    wpeframework-sqoeee.service \
     "
 
 CONTROL_FILES = "\
