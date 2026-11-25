@@ -4,10 +4,10 @@ SECTION = "console/utils"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=76ae13a6bce633447ea2284294f073c2"
 
-SRCREV = "6dc3de37ad671e2877f58ea78e71691ea8275c36"
+SRCREV = "cb120ad033113821515f491aba693c0a14097124"
 
 SRC_URI = "${CMF_GITHUB_ROOT}/tr69hostif;${CMF_GITHUB_SRC_URI_SUFFIX};name=tr69hostif"
-PV = "1.6.7"
+PV = "1.7.0"
 PR = "r0"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 S = "${WORKDIR}/git"
@@ -44,31 +44,22 @@ CXXFLAGS:append     = "${@bb.utils.contains('DISTRO_FEATURES', 'rrd', ' -I=${inc
 
 inherit pkgconfig breakpad-logmapper syslog-ng-config-gen useradd logrotate_config
 
-SYSLOG-NG_FILTER = "parodus tr69hostif"
+SYSLOG-NG_FILTER = "tr69hostif"
 SYSLOG-NG_SERVICE_tr69hostif = "tr69hostif.service"
 SYSLOG-NG_DESTINATION_tr69hostif = "tr69hostif.log"
 SYSLOG-NG_LOGRATE_tr69hostif = "high"
-SYSLOG-NG_SERVICE_parodus = "parodus.service"
-SYSLOG-NG_DESTINATION_parodus = "parodus.log"
-SYSLOG-NG_LOGRATE_parodus = "high"
 
-LOGROTATE_NAME="parodus tr69hostif"
-LOGROTATE_LOGNAME_parodus="parodus.log"
+LOGROTATE_NAME="tr69hostif"
 LOGROTATE_LOGNAME_tr69hostif="tr69hostif.log"
 #HDD_ENABLE
-LOGROTATE_SIZE_parodus="128000"
-LOGROTATE_ROTATION_parodus="3"
 LOGROTATE_SIZE_tr69hostif="1572864"
 LOGROTATE_ROTATION_tr69hostif="3"
 #HDD_DISABLE
-LOGROTATE_SIZE_MEM_parodus="128000"
-LOGROTATE_ROTATION_MEM_parodus="3"
 LOGROTATE_SIZE_MEM_tr69hostif="1572864"
 LOGROTATE_ROTATION_MEM_tr69hostif="3"
 
 NONROOT_USER_DIR ?= "/home/non-root/"
 NONROOT_USER ?= "non-root"
-CPPFLAGS:append = " -DRDKCLISSA "
 
 USERADD_PACKAGES = "${PN}"
 USERADD_PARAM:${PN} = "-d /home/non-root -r -m -s /bin/sh non-root -g non-root;"
@@ -161,10 +152,6 @@ do_install:append() {
 	install -m 0644 ${S}/src/hostif/include/*.h ${D}${includedir}/rdk/tr69hostif
 	install -m 0644 ${S}/conf/mgrlist.conf ${D}${sysconfdir}
         install -d ${D}${base_libdir}/rdk
-        install -m 0644 ${S}/src/hostif/parodusClient/parodus.service ${D}${systemd_unitdir}/system
-        install -m 0644 ${S}/src/hostif/parodusClient/parodus_bsp.path ${D}${systemd_unitdir}/system
-        install -m 0644 ${S}/src/hostif/parodusClient/conf/notify_webpa_cfg.json ${D}${sysconfdir}
-        install -m 0644 ${S}/src/hostif/parodusClient/conf/webpa_cfg.json ${D}${sysconfdir}
         install -d ${D}${sysconfdir} ${D}${sysconfdir}/rfcdefaults
         install -m 0644 ${S}/conf/rfcdefaults/tr69hostif.ini ${D}${sysconfdir}/rfcdefaults
 
@@ -197,10 +184,6 @@ FILES:${PN} += "${systemd_unitdir}/system/tr69hostif.service"
 
 SYSTEMD_SERVICE:${PN} += "ip-iface-monitor.service"
 FILES:${PN} += "${systemd_unitdir}/system/ip-iface-monitor.service"
-SYSTEMD_SERVICE:${PN} += "parodus.service" 
-SYSTEMD_SERVICE:${PN} += "parodus_bsp.path"
-FILES:${PN} += "${systemd_unitdir}/system/parodus.service" 
-FILES:${PN} += "${systemd_unitdir}/system/parodus_bsp.path"
 FILES:${PN} += "${base_libdir}/*"
 FILES:${PN} += "${sysconfdir}/*"
 FILES:${PN} += "${NONROOT_USER_DIR}"
