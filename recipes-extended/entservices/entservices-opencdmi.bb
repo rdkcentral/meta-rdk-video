@@ -2,7 +2,7 @@ SUMMARY = "ENTServices opencdmi plugins"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=7a65e8e9836ac44d082594220a9a3883"
 
-PV = "2.2.2"
+PV = "2.2.3"
 PR = "r0"
 
 S = "${WORKDIR}/git"
@@ -14,8 +14,8 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-opencdmi;${CMF_GITHUB_SRC_URI_SUFFIX} 
            file://rdkshell_post_startup.conf \
            file://rdkservices.ini \
           "
-# Release version - 2.2.2
-SRCREV = "d07d71d3c7d38ee96415be07359964336a159675"
+          
+SRCREV = "097d859fab9083ce23087c1ac8eaf517e822d6b3"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}" 
 TOOLCHAIN = "gcc"
@@ -25,7 +25,7 @@ EXTRA_OECMAKE += "${@bb.utils.contains_any('DISTRO_FEATURES', '${DISTRO_FEATURES
 EXTRA_OECMAKE += " -DENABLE_RFC_MANAGER=ON"
 EXTRA_OECMAKE += "-DENABLE_OCDM_RDKPERF=ON"
 
-DEPENDS += "wpeframework wpeframework-tools-native entservices-apis gstreamer1.0"
+DEPENDS += "wpeframework wpeframework-tools-native entservices-apis entservices-helpers gstreamer1.0"
 RDEPENDS:${PN} += "wpeframework"
 
 TARGET_LDFLAGS += " -Wl,--no-as-needed -ltelemetry_msgsender -Wl,--as-needed "
