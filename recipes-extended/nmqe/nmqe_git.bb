@@ -40,7 +40,8 @@ inherit cargo cmake pkgconfig
 
 DEPENDS += "cjson gstreamer1.0 gstreamer1.0-plugins-base"
 CARGO_SRC_DIR = "src/transport/moq_shim"
-NMQE_RUST_TARGET ?= "${HOST_SYS}"
+# RDK generates its own Rust target spec (armv7-rdk-linux-gnueabihf); HOST_SYS is only the C triple.
+NMQE_RUST_TARGET ?= "${RUST_HOST_SYS}"
 export RUSTFLAGS
 export CARGO_NET_OFFLINE = "true"
 CARGO_DISABLE_BITBAKE_VENDORING = "1"
