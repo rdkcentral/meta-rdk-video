@@ -2,7 +2,7 @@ SUMMARY = "ENTServices opencdmi plugins"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=7a65e8e9836ac44d082594220a9a3883"
 
-PV = "2.2.2"
+PV = "022393d3c51a5b5f6c03ffa610c021ac9cecfd3f"
 PR = "r0"
 
 S = "${WORKDIR}/git"
