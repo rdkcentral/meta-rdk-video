@@ -8,7 +8,7 @@ PR = "r0"
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig
 
-SRCREV = "ccc49c15b54b4cfa548b36b16db7cd99b44a74c3"
+SRCREV = "a3e511ae3dec23ad1860c2891de6f0dcd913147c"
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-appmanagers;${CMF_GITHUB_SRC_URI_SUFFIX}"
 
