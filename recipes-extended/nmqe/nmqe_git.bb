@@ -14,10 +14,11 @@ PV = "0.1.0"
 PR = "r0"
 
 NMQE_GIT_URI ?= "git://git@github.com/rdk-e/native-media-over-quic-engine.git"
-NMQE_BRANCH ?= "main"
-NMQE_SRCREV ?= "64f6553a9b4d039bffd459606dc2f4ccfc9c35ba"
-NMQE_AAMP_BRANCH ?= "develop"
-NMQE_AAMP_SRCREV ?= "c94d0ce6ac8c85dd9776e8e57cd4a97584187193"
+NMQE_BRANCH ?= "fix/gstreamer-1.18-codec-data"
+NMQE_SRCREV ?= "b9032cb20a56bd89184f01fd4c6ab7a250bdf5b9"
+# Mp4Demux::SetFallbackTimeScale exists only on dev_sprint_25_2, not on develop.
+NMQE_AAMP_BRANCH ?= "dev_sprint_25_2"
+NMQE_AAMP_SRCREV ?= "9947f249030f0aeef5a7869218b076d56eeec2d3"
 # Optional locked Cargo vendor bundle containing nmqe/vendor and nmqe/.cargo/config.toml.
 NMQE_CARGO_VENDOR_URI ?= ""
 NMQE_CARGO_VENDOR_SHA256 ?= ""
