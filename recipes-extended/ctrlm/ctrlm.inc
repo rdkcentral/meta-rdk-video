@@ -1,3 +1,3 @@
 CTRLM_PV     = "1.1.21"
 CTRLM_PR     = "r0"
-CTRLM_SRCREV = "${CTRLM_PV}"
+CTRLM_SRCREV = "5c4c9df9e51c28e17eab4e14acc1904b01ae7268"
