@@ -7,7 +7,7 @@ PV = "2.0.2"
 PR = "r0"
 
 SRCREV_FORMAT = "player-interface"
-SRCREV_player-interface ?= "05b9afc4526bb41061d0541c863313ac4b645e1b"
+SRCREV_player-interface ?= "7481a16d68517b4b396c3dc34a25614ff369fc41"
 # Support to build from a different branch by overriding both PLAYERINTERFACE_BRANCH and SRCREV to specific branch and revision.
 PLAYERINTERFACE_BRANCH ?= "feature/PacketSender_Aes_dev"
 
