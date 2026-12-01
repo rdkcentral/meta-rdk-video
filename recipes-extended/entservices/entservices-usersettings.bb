@@ -2,14 +2,14 @@ SUMMARY = "ENTServices UserSettings plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=2b42edef8fa55315f34f2370b4715ca9"
 
-PV = "1.2.5"
-PR = "r2"
+PV = "1.2.6"
+PR = "r0"
 
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig
 
-SRCREV = "39de04a3b2160d157dd4066286ac655d2a7bf698"
-SRC_URI = "${CMF_GITHUB_ROOT}/entservices-usersettings;${CMF_GITHUB_SRC_URI_SUFFIX};branch=topic/RDKEMW-27601 \
+SRCREV = "${PV}"
+SRC_URI = "${CMF_GITHUB_ROOT}/entservices-usersettings;${CMF_GITHUB_SRC_URI_SUFFIX} \
            file://rdkservices.ini \
           "
 

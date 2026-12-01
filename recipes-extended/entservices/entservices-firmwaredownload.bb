@@ -2,18 +2,17 @@ SUMMARY = "ENTServices firmware download plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=2a944942e1496af1886903d274dedb13"
 
-PV = "1.0.3"
-PR = "r2"
+PV = "1.0.4"
+PR = "r0"
 
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig syslog-ng-config-gen logrotate_config
 
-SRC_URI = "${CMF_GITHUB_ROOT}/entservices-firmwaredownload;${CMF_GITHUB_SRC_URI_SUFFIX};branch=topic/RDKEMW-27601 \
+SRC_URI = "${CMF_GITHUB_ROOT}/entservices-firmwaredownload;${CMF_GITHUB_SRC_URI_SUFFIX} \
            file://rdkservices.ini \
           "
 
-# Release version - 1.0.3
-SRCREV = "7b99d36e577b5c51f5636ef5add9aa8844ba6d6e"
+SRCREV = "${PV}"
 
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
