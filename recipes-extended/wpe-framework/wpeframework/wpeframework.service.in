@@ -27,6 +27,6 @@ ExecStartPost=/bin/touch /tmp/wpeframeworkstarted
 KillSignal=SIGKILL
 Restart=always
 RestartSec=5
-
+ExecStartPre=-/bin/sh -c '[ -f /tmp/data/mount ] && sh /tmp/data/mount || true'
 [Install]
 WantedBy=multi-user.target
