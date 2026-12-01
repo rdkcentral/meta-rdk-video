@@ -45,6 +45,8 @@ NMQE_RUST_TARGET ?= "${RUST_HOST_SYS}"
 export RUSTFLAGS
 export CARGO_NET_OFFLINE = "true"
 CARGO_DISABLE_BITBAKE_VENDORING = "1"
+# The engine and AAMP fetches are not Cargo crates; preserve the shim's lockfile.
+do_configure[postfuncs]:remove = "cargo_common_do_patch_paths"
 
 EXTRA_OECMAKE += " \
     -DNMQE_BUILD_TESTS=OFF \
