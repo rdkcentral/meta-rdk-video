@@ -45,8 +45,6 @@ NMQE_RUST_TARGET ?= "${RUST_HOST_SYS}"
 export RUSTFLAGS
 export CARGO_NET_OFFLINE = "true"
 CARGO_DISABLE_BITBAKE_VENDORING = "1"
-# The engine and AAMP fetches are not Cargo crates; preserve the shim's lockfile.
-do_configure[postfuncs]:remove = "cargo_common_do_patch_paths"
 
 EXTRA_OECMAKE += " \
     -DNMQE_BUILD_TESTS=OFF \
@@ -70,6 +68,11 @@ RDEPENDS:${PN} += " \
 python () {
     if d.getVar("NMQE_CARGO_VENDOR_URI") and not d.getVar("NMQE_CARGO_VENDOR_SHA256"):
         bb.fatal("nmqe POC: NMQE_CARGO_VENDOR_URI requires NMQE_CARGO_VENDOR_SHA256")
+
+    # The engine and AAMP fetches are not Cargo crates; preserve the shim's lockfile.
+    postfuncs = (d.getVarFlag("do_configure", "postfuncs") or "").split()
+    d.setVarFlag("do_configure", "postfuncs",
+                 " ".join(f for f in postfuncs if f != "cargo_common_do_patch_paths"))
 }
 
 do_configure:prepend() {
