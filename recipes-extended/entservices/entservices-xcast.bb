@@ -11,7 +11,7 @@ inherit cmake pkgconfig
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-xcast;protocol=https;branch=feature/RDKEMW-29162"
 
 # Release version - 2.2.1
-SRCREV = "c15bed681ac59658930a36a0af67568912fc86a7"
+SRCREV = "d37b0e0173f6d23f21f6b77bcfaeb39eda96853d"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 TOOLCHAIN = "gcc"
