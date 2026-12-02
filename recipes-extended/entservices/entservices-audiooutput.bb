@@ -12,7 +12,7 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-audiooutput;${CMF_GITHUB_SRC_URI_SUFFI
            file://rdkservices.ini \
           "
 # Release version - 2.0.1
-SRCREV = "0c685aef164613b403e8a54b9f9b7927f003ade5"
+SRCREV = "5c66a74107bf1fdcea0795f42c243cb07e4c8b6c"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
