@@ -2,9 +2,9 @@ SUMMARY = "ENTServices AppGateway plugins"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=af6837dbae6be5e19b54c9b43888caa3"
 
-PV = "1.8.0.0"
+PV = "1.8.0.1"
 PR = "r0"
-# Release version - 1.8.0.0
+# Release version - 1.8.0.1
 SRCREV = "797ec7deef1ff87274a167d18e73f161ff0ace05"
 
 S = "${WORKDIR}/git"
