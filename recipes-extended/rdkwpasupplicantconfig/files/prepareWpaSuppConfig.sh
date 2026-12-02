@@ -61,6 +61,7 @@ if [ -f "$WPA_SUPP_CONF_FILE" ]; then
     sed -i -e '/^[[:space:]]*network={/,/^[[:space:]]*}[[:space:]]*$/d' \
            -e '/^[[:space:]]*update_config=/d' \
            -e '/^[[:space:]]*roaming_enable=/d' \
+           -e '/^[[:space:]]*ctrl_interface=/d' \
            -e '/^[[:space:]]*kvr_enable=/d' \
            -e '/^[[:space:]]*$/d' "$WPA_SUPP_CONF_FILE"
 else
