@@ -26,6 +26,7 @@ NMQE_CARGO_VENDOR_SHA256 ?= "de1d2ed2bb0506b7a1d2564fa9a39008c678e53fe70f16770f0
 SRC_URI = " \
     ${NMQE_GIT_URI};protocol=ssh;branch=${NMQE_BRANCH};name=nmqe;destsuffix=nmqe \
     git://github.com/rdkcentral/aamp.git;protocol=https;branch=${NMQE_AAMP_BRANCH};name=aamp;destsuffix=aamp \
+    file://0001-moq-net-rust-1.92-match-compatibility.patch \
 "
 SRC_URI += "${@('%s;name=nmqe-vendor' % d.getVar('NMQE_CARGO_VENDOR_URI')) if d.getVar('NMQE_CARGO_VENDOR_URI') else ''}"
 SRC_URI[nmqe-vendor.sha256sum] = "${NMQE_CARGO_VENDOR_SHA256}"
@@ -73,6 +74,39 @@ python () {
     postfuncs = (d.getVarFlag("do_configure", "postfuncs") or "").split()
     d.setVarFlag("do_configure", "postfuncs",
                  " ".join(f for f in postfuncs if f != "cargo_common_do_patch_paths"))
+}
+
+python do_patch:append() {
+    import hashlib
+    import json
+    import os
+
+    # Keep the hosted bundle immutable; authorize only these two patched file hashes.
+    crate = os.path.join(d.getVar("S"), "vendor", "moq-net")
+    checksum_path = os.path.join(crate, ".cargo-checksum.json")
+    with open(checksum_path, encoding="utf-8") as stream:
+        checksums = json.load(stream)
+    patched = {
+        "src/auth.rs": (
+            "d980374081f8dce68e60c921b4c04ab3c9f122f18968f7d05ad890e33efd014c",
+            "d1f62eafdbad69232c3f0ef35ca8e153340374e752253664fc995bf0a9e7d93d",
+        ),
+        "src/model/track.rs": (
+            "635173866f00273a7625e65f0dbadb7e32dfa9f633c4fea658314bfec15adca5",
+            "5fd75049fb53e2403bb4fb5ca61d7cea9bc893ddb05a70f2b4ffbfb56c61b197",
+        ),
+    }
+    for name, (original, expected) in patched.items():
+        if checksums["files"].get(name) != original:
+            bb.fatal("nmqe: unexpected original vendor checksum for %s" % name)
+        with open(os.path.join(crate, name), "rb") as stream:
+            actual = hashlib.sha256(stream.read()).hexdigest()
+        if actual != expected:
+            bb.fatal("nmqe: unexpected Rust 1.92 patch result for %s" % name)
+        checksums["files"][name] = actual
+    with open(checksum_path, "w", encoding="utf-8") as stream:
+        json.dump(checksums, stream, sort_keys=True, separators=(",", ":"))
+        stream.write("\n")
 }
 
 do_configure:prepend() {

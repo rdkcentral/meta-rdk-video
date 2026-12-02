@@ -1,0 +1,48 @@
+From: NMQE maintainers
+Subject: [PATCH] moq-net: replace if-let match guards for Rust 1.92
+
+The pinned library declares Rust 1.91 but uses if-let match guards,
+which Rust 1.92 rejects with E0658. Use ordinary nested and tuple
+matches without changing retry state, track fallback or error handling.
+
+Upstream-Status: Pending
+
+--- a/vendor/moq-net/src/auth.rs
++++ b/vendor/moq-net/src/auth.rs
+@@ -1211,11 +1211,14 @@
+ 				return Err(Error::GoingAway);
+ 			}
+ 			match link.slots.get_mut(&id) {
+-				Some(slot) if let Phase::Queued { backoff } = slot.phase => {
+-					slot.phase = Phase::Pending { backoff };
+-					Ok(slot.token.clone())
+-				}
+-				_ => Err(Error::Cancel),
++				Some(slot) => match slot.phase {
++					Phase::Queued { backoff } => {
++						slot.phase = Phase::Pending { backoff };
++						Ok(slot.token.clone())
++					}
++					_ => Err(Error::Cancel),
++				},
++				None => Err(Error::Cancel),
+ 			}
+ 		})
+ 	}
+--- a/vendor/moq-net/src/model/track.rs
++++ b/vendor/moq-net/src/model/track.rs
+@@ -6595,10 +6595,10 @@
+ 	fn resolve(&self, subscription: Option<&Subscription>) -> (kio::Consumer<TrackState>, Option<Preferences>) {
+ 		let state = match &self.source {
+ 			Source::Track(state) => state.clone(),
+-			Source::Broadcast(broadcast, current) => match broadcast.resolve_track(&self.name, subscription) {
+-				Ok(resolved) => return resolved,
+-				Err(Error::Unroutable) if let Some(current) = current => current.clone(),
+-				Err(err) => {
++			Source::Broadcast(broadcast, current) => match (broadcast.resolve_track(&self.name, subscription), current) {
++				(Ok(resolved), _) => return resolved,
++				(Err(Error::Unroutable), Some(current)) => current.clone(),
++				(Err(err), _) => {
+ 					let request = Request::new(self.broadcast.clone(), self.name.clone());
+ 					let state = request.peek();
+ 					request.reject(err);
