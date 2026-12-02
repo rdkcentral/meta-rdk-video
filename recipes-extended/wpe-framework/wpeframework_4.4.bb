@@ -13,7 +13,7 @@ DEPENDS += "rdk-logger"
 # Need gst-svp-ext which is an abstracting lib for metadata
 DEPENDS +=  "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', 'gst-svp-ext', '', d)}"
 
-PR = "r61"
+PR = "r60"
 PV = "4.4.9"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
@@ -24,7 +24,7 @@ SRC_URI = "git://github.com/rdkcentral/Thunder.git;protocol=https;branch=R4_4-RD
 
 SRCREV_thunder = "482bdc8ea1c45222d8dfb06386034ea23b920840"
 SRC_URI += "git://github.com/rdkcentral/ThunderExtensions.git;protocol=https;branch=R4_4;name=extensions;destsuffix=thunder-extensions"
-SRCREV_extensions = "2df8fb014c4af12c3288d1daeb86e675ad105bea"
+SRCREV_extensions = "c5a1ab6e287a920eb6b24c40b42ad5fb20e516c5"
 SRCREV_FORMAT = "thunder_extensions"
 
 EXTRA_OECMAKE:append = " -DMESSAGING_EXTERNAL_OUTPUT_SOURCE_DIR=${WORKDIR}/thunder-extensions/MessagingControl/RDKLogger"
