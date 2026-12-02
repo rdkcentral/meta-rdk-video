@@ -13,7 +13,7 @@ DEPENDS += "rdk-logger"
 # Need gst-svp-ext which is an abstracting lib for metadata
 DEPENDS +=  "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', 'gst-svp-ext', '', d)}"
 
-PR = "r60"
+PR = "r61"
 PV = "4.4.9"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
@@ -22,7 +22,7 @@ SRC_URI = "git://github.com/rdkcentral/Thunder.git;protocol=https;branch=R4_4-RD
            file://wpeframework.service.in \
            "
 
-SRCREV_thunder = "39cd5b3f8173d163f07fc20ec30832aff20ab2ff"
+SRCREV_thunder = "cdd13715ae1454fa65cb6b50f8a239ae186f378e"
 SRC_URI += "git://github.com/rdkcentral/ThunderExtensions.git;protocol=https;branch=R4_4;name=extensions;destsuffix=thunder-extensions"
 SRCREV_extensions = "2df8fb014c4af12c3288d1daeb86e675ad105bea"
 SRCREV_FORMAT = "thunder_extensions"
@@ -129,8 +129,8 @@ EXTRA_OECMAKE += " \
     ${@bb.utils.contains('DISTRO_FEATURES', 'RDKTV_APP_HIBERNATE', ' -DHIBERNATESUPPORT=ON -DHIBERNATE_CHECKPOINTSERVER=ON','',d)} \
     -DAUTHORIZEDEXTENSIONS='MessagingControl;PluginInitializerService;Systemd' \
     -DDISABLEPLUGINAUTOACTIVATION=true \
-    -DTHUNDER_CORE_WORKERPOOL_WATCHDOG=ON \
-    -DWORKERPOOL_WATCHDOG_TIMEOUT=30000 \
+    -DTHUNDER_CORE_WORKERPOOL_WATCHDOG=OFF \
+    -DWORKERPOOL_WATCHDOG_TIMEOUT=40000 \
     -DWORKERPOOL_WATCHDOG_ABORT=ON \
 "
 
