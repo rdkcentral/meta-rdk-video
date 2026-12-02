@@ -22,7 +22,7 @@ SRC_URI = "git://github.com/rdkcentral/Thunder.git;protocol=https;branch=R4_4-RD
            file://wpeframework.service.in \
            "
 
-SRCREV_thunder = "cdd13715ae1454fa65cb6b50f8a239ae186f378e"
+SRCREV_thunder = "482bdc8ea1c45222d8dfb06386034ea23b920840"
 SRC_URI += "git://github.com/rdkcentral/ThunderExtensions.git;protocol=https;branch=R4_4;name=extensions;destsuffix=thunder-extensions"
 SRCREV_extensions = "2df8fb014c4af12c3288d1daeb86e675ad105bea"
 SRCREV_FORMAT = "thunder_extensions"
@@ -129,7 +129,7 @@ EXTRA_OECMAKE += " \
     ${@bb.utils.contains('DISTRO_FEATURES', 'RDKTV_APP_HIBERNATE', ' -DHIBERNATESUPPORT=ON -DHIBERNATE_CHECKPOINTSERVER=ON','',d)} \
     -DAUTHORIZEDEXTENSIONS='MessagingControl;PluginInitializerService;Systemd' \
     -DDISABLEPLUGINAUTOACTIVATION=true \
-    -DTHUNDER_CORE_WORKERPOOL_WATCHDOG=ON \
+    -DTHUNDER_CORE_WORKERPOOL_WATCHDOG=OFF \
     -DWORKERPOOL_WATCHDOG_TIMEOUT=40000 \
     -DWORKERPOOL_WATCHDOG_ABORT=ON \
 "
