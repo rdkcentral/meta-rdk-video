@@ -24,7 +24,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=https
            "
 
 # Sept 15, 2026
-SRCREV_wpeframework-clientlibraries = "7e45a65211f9a3f926d3dbd18679ccfcbc9ef559"
+SRCREV_wpeframework-clientlibraries = "ee5c28a07e5c7a6a865b1e9092b081a97be89773"
 
 # ----------------------------------------------------------------------------
 
