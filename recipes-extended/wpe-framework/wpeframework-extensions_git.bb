@@ -9,7 +9,7 @@ S = "${WORKDIR}/git"
 inherit cmake pkgconfig python3native
 
 BRANCH ?= "R4_4"
-SRCREV ?= "2df8fb014c4af12c3288d1daeb86e675ad105bea"
+SRCREV ?= "c5a1ab6e287a920eb6b24c40b42ad5fb20e516c5"
 
 SRC_URI = "git://github.com/rdkcentral/ThunderExtensions.git;protocol=https;branch=${BRANCH}"
 
