@@ -19,9 +19,9 @@ NMQE_SRCREV ?= "b9032cb20a56bd89184f01fd4c6ab7a250bdf5b9"
 # Mp4Demux::SetFallbackTimeScale exists only on dev_sprint_25_2, not on develop.
 NMQE_AAMP_BRANCH ?= "dev_sprint_25_2"
 NMQE_AAMP_SRCREV ?= "9947f249030f0aeef5a7869218b076d56eeec2d3"
-# Optional locked Cargo vendor bundle containing nmqe/vendor and nmqe/.cargo/config.toml.
-NMQE_CARGO_VENDOR_URI ?= ""
-NMQE_CARGO_VENDOR_SHA256 ?= ""
+# Locked Cargo vendor bundle containing nmqe/vendor and nmqe/.cargo/config.toml.
+NMQE_CARGO_VENDOR_URI ?= "https://aampcdn.comcast.net/nmqe-cargo-vendor.tar.gz"
+NMQE_CARGO_VENDOR_SHA256 ?= "de1d2ed2bb0506b7a1d2564fa9a39008c678e53fe70f16770f0f4dc80d8aecd5"
 
 SRC_URI = " \
     ${NMQE_GIT_URI};protocol=ssh;branch=${NMQE_BRANCH};name=nmqe;destsuffix=nmqe \
