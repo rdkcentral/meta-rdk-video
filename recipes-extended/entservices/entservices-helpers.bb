@@ -10,7 +10,7 @@ inherit cmake pkgconfig
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-helpers;${CMF_GITHUB_SRC_URI_SUFFIX}"
 
-SRCREV = "72a1aa9054e9ea0fdf3dcee25df8eb46c43bf61b"
+SRCREV = "aed0be55652f1d21860274e4dd3587161f93aef5"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
@@ -28,6 +28,7 @@ CXXFLAGS += "-DUSE_THUNDER_COMMUNICATION"
 EXTRA_OECMAKE += " \
     -DBUILD_REFERENCE=${SRCREV} \
     -DBUILD_SHARED_LIBS=ON \
+    -DENABLE_OPENTELEMETRY=ON \
 "
 
 # ----------------------------------------------------------------------------
@@ -50,6 +51,7 @@ FILES:${PN} += " \
     ${libdir}/*.so \
     ${includedir}/wpeframework/helpers/* \
     ${libdir}/cmake/WPEFrameworkHelpers/* \
+    ${sysconfdir}/WPEFramework/opentelemetry.json \
 "
 
 INSANE_SKIP:${PN} += "libdir staticdev dev-so"
