@@ -17,10 +17,10 @@ PR = "r0"
 PV = "v3.6.5"
 S = "${WORKDIR}/git"
 
-SRC_URI = "git://github.com/rdkcentral/networkmanager.git;protocol=https;branch=support/3.6.0"
+SRC_URI = "git://github.com/rdkcentral/networkmanager.git;protocol=https;branch=topic/tcpdump_504_error"
 SRC_URI:append = " file://NetworkDebug.service"
 
-SRCREV = "e690975ebb8d302ffe9b454ff8a05eb4cfe67166"
+SRCREV = "e668e3c53769f54e37ef158b6987ddf0b8493b02"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 DEPENDS = " openssl rdk-logger zlib boost curl glib-2.0 wpeframework entservices-apis wpeframework-tools-native libsoup-2.4 gupnp gssdp telemetry iarmbus iarmmgrs ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', ' networkmanager ', '', d)} "
