@@ -14,8 +14,8 @@ PV = "0.1.0"
 PR = "r0"
 
 NMQE_GIT_URI ?= "git://git@github.com/rdk-e/native-media-over-quic-engine.git"
-NMQE_BRANCH ?= "fix/gstreamer-1.18-codec-data"
-NMQE_SRCREV ?= "b9032cb20a56bd89184f01fd4c6ab7a250bdf5b9"
+NMQE_BRANCH ?= "feature/VPAAMP-1768-debug"
+NMQE_SRCREV ?= "86bac52b34eda605a076d89de22ce7b92e379cba"
 # Mp4Demux::SetFallbackTimeScale exists only on dev_sprint_25_2, not on develop.
 NMQE_AAMP_BRANCH ?= "dev_sprint_25_2"
 NMQE_AAMP_SRCREV ?= "9947f249030f0aeef5a7869218b076d56eeec2d3"
