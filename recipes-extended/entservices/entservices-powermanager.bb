@@ -2,7 +2,7 @@ SUMMARY = "ENTServices powermanager plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=be650d9617f9f9d24bcaccf78a97b28b"
 
-PV = "1.4.18"
+PV = "06253b0357a3ddb9c66e1771931930e80fe97fcd"
 PV:vdevice_x86-64-mw = "1.4.7.1"
 PR = "r0"
 
