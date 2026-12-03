@@ -8,6 +8,8 @@ SRC_URI = "file://tts_provider_xfinityos"
 
 S = "${WORKDIR}/tts_provider_xfinityos"
 
+PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
+
 DEPENDS += " \
     wpeframework \
     curl \
