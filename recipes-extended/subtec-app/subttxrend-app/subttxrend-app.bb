@@ -14,7 +14,7 @@ DEPENDS:append = " virtual/egl "
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
-SRCREV = "5e2fe0f647f361791ae69c16434cd68cef00697c"
+SRCREV = "6bd0487e314ed89960bdd9bfcb27ad2134535fb9"
 SRC_URI="${CMF_GITHUB_ROOT}/subtec-app;${CMF_GITHUB_SRC_URI_SUFFIX}"
 S = "${WORKDIR}/git/subttxrend-app"
 
