@@ -3,7 +3,7 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=be469927b9722d71bc41ecd5e71fe35f"
 
 # Release version - 1.7.9
-PV = "27904ec888d156b3d0a9cfe2a1bae4d527caa4ad"
+PV = "3af2e5fe8e4fa889dcf4b4faf946cf45eb1fe689"
 PR = "r0"
 
 S = "${WORKDIR}/git"
