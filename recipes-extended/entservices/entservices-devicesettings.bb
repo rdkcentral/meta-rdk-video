@@ -2,7 +2,7 @@ SUMMARY = "ENTServices devicesettings plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-PV = "1.0.6_Test"
+PV = "1.0.9_Test"
 PR = "r0"
 
 S = "${WORKDIR}/git"
@@ -12,8 +12,8 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-devicesettings;${CMF_GITHUB_SRC_URI_SU
            file://rdkservices.ini \
           "
 
-# Release version - 1.0.6
-SRCREV = "d496aa4d34262ecae25b0e9dcaae57373dec4911"
+# Release version - 1.0.9
+SRCREV = "4aa024dd5acb3cb703be1b2ec0e6b02f2039b0d4"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 TOOLCHAIN = "gcc"

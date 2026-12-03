@@ -2,7 +2,7 @@ SUMMARY = "ENTServices displaysettings plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
-PV = "2.0.0_Test"
+PV = "2.0.2_Test"
 PR = "r1"
 
 S = "${WORKDIR}/git"
@@ -11,8 +11,8 @@ inherit cmake pkgconfig
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-displaysettings;${CMF_GITHUB_SRC_URI_SUFFIX} \
            file://rdkservices.ini \
           "
-# Release version - 2.0.0
-SRCREV = "3a391fe3b9552de57f7d509daeafa0015c76a934"
+# Release version - 2.0.2
+SRCREV = "72f3419b103aa43d107a938cee167d7f3324ead7"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
