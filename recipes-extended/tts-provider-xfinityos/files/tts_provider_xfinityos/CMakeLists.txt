@@ -101,6 +101,7 @@ target_compile_options(${PROVIDER_NAME}
         -Wextra
 )
 
+if(FALSE)
 #
 # Standalone Provider Test App
 #
@@ -149,6 +150,7 @@ target_compile_options(test_provider
         -Wextra
 )
 
+endif()
 #
 # Install
 #
@@ -157,10 +159,12 @@ install(
     LIBRARY DESTINATION lib
 )
 
+if(FALSE)
 install(
     TARGETS test_provider
     RUNTIME DESTINATION bin
 )
+endif()
 
 install(
     FILES
