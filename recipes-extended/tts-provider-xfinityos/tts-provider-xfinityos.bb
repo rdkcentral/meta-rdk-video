@@ -14,10 +14,10 @@ DEPENDS += " \
     gstreamer1.0 \
     gstreamer1.0-plugins-base \
     wpeframework-clientlibraries \
-    virtual/vendor-systemaudioplatform \
 "
 
-PACKAGES += "${PN}-test"
+# PACKAGES += "${PN}-test"
+FILES_SOLIBSDEV = ""
 
 FILES:${PN} += " \
     ${libdir}/libtts_provider_xfinityos.so \
@@ -27,9 +27,9 @@ FILES:${PN}-dev += " \
     ${includedir}/ITTSProvider.h \
 "
 
-FILES:${PN}-test += " \
-    ${bindir}/test_provider \
-"
+# FILES:${PN}-test += " \
+#     ${bindir}/test_provider \
+# "
 
 INSANE_SKIP:${PN} += "dev-so"
 INSANE_SKIP:${PN}-dev += "dev-elf"
