@@ -2,7 +2,7 @@ SUMMARY = "ENTServices systemservices plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
-PV = "2.0.3"
+PV = "9c6642e361e63c0612984b074a50cd6be2af4360"
 PR = "r0"
 
 S = "${WORKDIR}/git"
