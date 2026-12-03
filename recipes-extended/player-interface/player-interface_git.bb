@@ -7,7 +7,7 @@ PV = "2.0.5"
 PR = "r0"
 
 SRCREV_FORMAT = "player-interface"
-SRCREV_player-interface ?= "5851c08def4c4fdb0f41253c132206eccaf12204"
+SRCREV_player-interface ?= "ded9b5724146198bc1023701cac063b358d0b50d"
 # Support to build from a different branch by overriding both PLAYERINTERFACE_BRANCH and SRCREV to specific branch and revision.
 PLAYERINTERFACE_BRANCH ?= "feature/RDKEMW-29172"
 
