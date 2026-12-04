@@ -52,7 +52,7 @@ PACKAGECONFIG ?= " telemetrysupport \
     ${@bb.utils.contains('DISTRO_FEATURES', 'enable_bolt_apps', '', 'rdknativescript', d)} \
     runtimemanager \
     victimselector \
-    resourcemonitor \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'enable_resourcemonitor', 'resourcemonitor', '', d)} \
     packagemanager \
     lifecyclemanager \
     appstoragemanager \
