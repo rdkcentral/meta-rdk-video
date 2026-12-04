@@ -6,10 +6,8 @@ Wants=network-online.target
 [Service]
 Type=simple
 User=root
-RuntimeMaxSec=180
 SuccessExitStatus=SIGTERM
-ExecStartPre=/bin/mkdir -p /opt/logs/tcpdump
-ExecStart=/bin/sh -c 'ts=$$(date +%%Y%%m%%d_%%H%%M%%S); exec /usr/bin/tcpdump -i any -w /opt/logs/tcpdump/504_$$ts.pcap'
+ExecStart=/bin/sh -c 'ts=$$(date +%%Y%%m%%d_%%H%%M%%S); exec /usr/bin/tcpdump -i any -w /opt/logs/504_$$ts.pcap'
 StandardOutput=journal
 StandardError=journal
 

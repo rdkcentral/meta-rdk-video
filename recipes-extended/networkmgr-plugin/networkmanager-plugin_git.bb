@@ -84,3 +84,4 @@ FILES:${PN} += "${base_libdir}/rdk/*"
 FILES:${PN}-dev += "${includedir}/*"
 
 SYSTEMD_SERVICE:${PN} +=  "NetworkDebug.service"
+SYSTEMD_AUTO_ENABLE:${PN} = "disable"
