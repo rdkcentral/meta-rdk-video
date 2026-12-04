@@ -13,7 +13,7 @@ EXTRA_OECMAKE += " \
 
 PV = "2.0.3"
 
-SRCREV = "dfb8a6c947d7cab23b61de56ce9a928eb0a75aa2"
+SRCREV = "e7a72ae9b65d19c01edfc9447abe7f1a41d23fa2"
 SRC_URI = "${CMF_GITHUB_ROOT}/gstreamer-netflix-platform;${CMF_GITHUB_SRC_URI_SUFFIX}"
 
 S = "${WORKDIR}/git"
