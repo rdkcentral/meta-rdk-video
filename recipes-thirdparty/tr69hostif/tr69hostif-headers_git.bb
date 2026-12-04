@@ -8,7 +8,7 @@ PV = "1.6.8"
 PR = "r0"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
-SRCREV = "285879df5282de3b283c2612bf4d004a51abf4a3"
+SRCREV = "071cea86aafc5d8bc44c7bed9fc3e80e2e9964af"
 SRC_URI = "${CMF_GITHUB_ROOT}/tr69hostif;${CMF_GITHUB_SRC_URI_SUFFIX};name=tr69hostif"
 
 DEPENDS += "safec-common-wrapper"
