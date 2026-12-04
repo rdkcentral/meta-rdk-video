@@ -4,10 +4,10 @@ SECTION = "console/utils"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
-PV = "1.1.0_Test"
-PR = "r1"
+PV = "1.1.0"
+PR = "r0"
 
-SRCREV_devicesettings = "418e9e4845977ee52f7e4b351e7df4265a308023"
+SRCREV_devicesettings = "72de52475865207ee0b170bb09ca0518ce37f3d1"
 SRC_URI = "${CMF_GITHUB_ROOT}/devicesettings;${CMF_GITHUB_SRC_URI_SUFFIX};name=devicesettings"
 
 # devicesettings is not a 'generic' component, as some of its source
@@ -23,7 +23,7 @@ DEPENDS="json-c iarmbus rdk-logger virtual/vendor-devicesettings-hal devicesetti
 DEPENDS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec ', " ", d)}"
 
 # Telemetry Support
-DEPENDS:append = " telemetry entservices-apis wpeframework wpeframework-tools-native"
+DEPENDS:append = " telemetry"
 
 S = "${WORKDIR}/git"
 
@@ -64,9 +64,7 @@ CFLAGS += "-DRDK_DSHAL_NAME="\""libds-hal.so.0\""""
 CFLAGS += " -DYOCTO_BUILD"
 CFLAGS += " -DDS_AUDIO_SETTINGS_PERSISTENCE"
 CFLAGS += " -DDSMGR_LOGGER_ENABLED"
-
 CFLAGS += " -DDEVICESETTINGS_PLUGIN_ENABLED"
-CXXLAGS += " -DDEVICESETTINGS_PLUGIN_ENABLED"
 
 # added support for rfc
 CFLAGS += "-I${STAGING_INCDIR}/wdmp-c"
@@ -147,7 +145,5 @@ do_install:append() {
         install -m 0755 ${S}/sample/hdmiIn ${D}${bindir}
     fi
 
-	# Widevine DSMGR API validation utility
-    install -d ${D}${bindir}
-    install -m 0755 ${S}/sample/testWidevineDS ${D}${bindir}
 }
+
