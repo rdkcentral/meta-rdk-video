@@ -7,7 +7,7 @@ PV = "3.12.0"
 PR = "r0"
 
 SRCREV_FORMAT = "aamp"
-SRCREV_aamp ?= "b7858f9a376111849c8e84293c90cb99bc7adbc2"
+SRCREV_aamp ?= "9061360ecfc23cc0822a58e66f9b537b47bc46a2"
 
 # Support to build from a different branch by overriding both AAMP_BRANCH and SRCREV_aamp to specific branch and revision.
 AAMP_BRANCH ?= "feature/RDK-62652_federated_2612"
