@@ -9,7 +9,7 @@ S = "${WORKDIR}/git"
 inherit cmake pkgconfig
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-sqoeee;${CMF_GITHUB_SRC_URI_SUFFIX}"
-SRCREV = "1e0f34c5ef8f8a7954ae66672efb3304c8f2666c"
+SRCREV = "d360d3168afc9f2a87eb5f78f665d54084f2e6a5"
 
 inherit cmake pkgconfig
 
