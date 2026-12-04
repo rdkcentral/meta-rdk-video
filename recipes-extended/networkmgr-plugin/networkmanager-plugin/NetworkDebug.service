@@ -1,0 +1,15 @@
+[Unit]
+Description=Network Debug - tcpdump full capture service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+SuccessExitStatus=SIGTERM
+ExecStart=/bin/sh -c 'ts=$$(date +%%Y%%m%%d_%%H%%M%%S); exec /usr/bin/tcpdump -i any -w /opt/logs/504_$$ts.pcap'
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
