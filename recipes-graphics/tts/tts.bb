@@ -13,7 +13,7 @@ PV = "1.0.6"
 PR = "r0"
 
 #This distro feature can be disabled to use extended firebolt apis for tts
-DISTRO_FEATURES:append = " tts-firebolt-native"
+#DISTRO_FEATURES:append = " tts-firebolt-native"
 
 inherit cmake breakpad-wrapper pkgconfig
 
