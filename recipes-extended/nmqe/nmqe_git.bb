@@ -10,12 +10,13 @@ LIC_FILES_CHKSUM = "${NMQE_LIC_FILES_CHKSUM} \
     file://${WORKDIR}/aamp/LICENSE;md5=97dd37dbf35103376811825b038fc32b \
 "
 
-PV = "0.1.0"
+PV = "0.1.0+git${SRCPV}"
 PR = "r0"
 
 NMQE_GIT_URI ?= "git://git@github.com/rdk-e/native-media-over-quic-engine.git"
 NMQE_BRANCH ?= "feature/VPAAMP-1768-debug"
-NMQE_SRCREV ?= "86bac52b34eda605a076d89de22ce7b92e379cba"
+# Follow the remote branch tip for POC development; override with a SHA to pin a build.
+NMQE_SRCREV ?= "${AUTOREV}"
 # Mp4Demux::SetFallbackTimeScale exists only on dev_sprint_25_2, not on develop.
 NMQE_AAMP_BRANCH ?= "dev_sprint_25_2"
 NMQE_AAMP_SRCREV ?= "9947f249030f0aeef5a7869218b076d56eeec2d3"
