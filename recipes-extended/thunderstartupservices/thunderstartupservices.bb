@@ -12,6 +12,7 @@ DEPENDS = "systemd"
 
 SRCREV = "831de1cf01d7875040739ab76615cf794c556f1c"
 SRC_URI = "git://github.com/rdkcentral/thunder-startup-services.git;protocol=git;name=thunderstartupservices \
+    file://0001-add-sqoeee-service.patch \
     ${@bb.utils.contains('DISTRO_FEATURES', 'RDKE_PLATFORM_TV', 'file://0002-displaysettings-tv-deps.patch', '', d)} \
 "
 S = "${WORKDIR}/git/systemd/system"

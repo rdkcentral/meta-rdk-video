@@ -1,0 +1,30 @@
+From 4cef7d5cd61f53b55b602aa782e1f16361aadbf2 Mon Sep 17 00:00:00 2001
+From: Gurdal Oruklu <gurdal_oruklu@comcast.com>
+Date: Fri, 20 Nov 2026 21:08:59 +0000
+Subject: [PATCH] RDKEMW-29088: added wpeframework-sqoeee.service
+
+Backport the SQoEEE unit without updating the pinned startup services
+revision. The recipe already includes this unit in THUNDER_STARTUP_SERVICES.
+Paths are relative to the recipe's S directory (systemd/system).
+
+Upstream-Status: Backport [4cef7d5cd61f53b55b602aa782e1f16361aadbf2]
+Signed-off-by: Gurdal Oruklu <gurdal_oruklu@comcast.com>
+---
+ wpeframework-sqoeee.service | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+ create mode 100644 wpeframework-sqoeee.service
+
+diff --git a/wpeframework-sqoeee.service b/wpeframework-sqoeee.service
+new file mode 100644
+--- /dev/null
++++ b/wpeframework-sqoeee.service
+@@ -0,0 +1,9 @@
++[Unit]
++Description=WPEFramework SQoEEE Initialiser
++Requires=wpeframework.service wpeframework-system.service
++After=wpeframework.service wpeframework-system.service
++ConditionPathExists=/tmp/wpeframeworkstarted
++[Service]
++Type=oneshot
++RemainAfterExit=yes
++ExecStart=/usr/bin/PluginActivator org.rdk.Sqoeee
