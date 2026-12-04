@@ -7,9 +7,9 @@ PV = "2.0.2"
 PR = "r0"
 
 SRCREV_FORMAT = "player-interface"
-SRCREV_player-interface ?= "41d831a08bfa302325b7c97d9d35d507ffa3cef0"
+SRCREV_player-interface ?= "7481a16d68517b4b396c3dc34a25614ff369fc41"
 # Support to build from a different branch by overriding both PLAYERINTERFACE_BRANCH and SRCREV to specific branch and revision.
-PLAYERINTERFACE_BRANCH ?= "main"
+PLAYERINTERFACE_BRANCH ?= "feature/PacketSender_Aes_dev"
 
 # Pass version/tag/rev info into CMake so they get baked into the library at build time
 EXTRA_OECMAKE += " -DPI_GIT_TAG=${PV}"
@@ -21,6 +21,7 @@ inherit pkgconfig
 inherit cmake
 
 DEPENDS += "wpeframework ${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', 'gstreamer1.0 gstreamer1.0-plugins-base', 'gstreamer gst-plugins-base', d)} wpeframework-clientlibraries wpe-webkit virtual/vendor-gst-drm-plugins essos virtual/vendor-secapi2-adapter"
+DEPENDS += "firebolt-cpp-transport firebolt-cpp-client"
 
 EXTRA_OECMAKE += " -DCMAKE_USE_FIREBOLT=1 "
 EXTRA_OECMAKE += " -DCMAKE_IARM_MGR=0 "
