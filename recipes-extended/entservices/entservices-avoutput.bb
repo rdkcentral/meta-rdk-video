@@ -2,12 +2,13 @@ SUMMARY = "ENTServices AVOutput plugin"
 LICENSE = "CLOSED"
 
 PV = "2.2.1-hotfix-dsmgr-comrpc.1"
-PR = "r0"
+PR = "r1"
 
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-avoutput;${CMF_GITHUB_SRC_URI_SUFFIX}"
+SRC_URI += "file://0001-RDKEMW-27441-Migrate-Local-Logging-Wrappers.patch"
 
 # Release version - 2.2.1-hotfix-dsmgr-comrpc.1
 SRCREV = "892655d22c7ce74637ba834942790a90bd49ba18"
