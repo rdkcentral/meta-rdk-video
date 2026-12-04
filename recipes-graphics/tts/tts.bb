@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://${THISDIR}/files/Apache-2.0;md5=3b83ef96387f14655fc85
 
 DEPENDS += "gstreamer1.0-plugins-base rdk-logger wpeframework wpeframework-clientlibraries"
 
-SRCREV = "497fd49bae0ee4a32959f2fbee68e89fa1bc8666"
+SRCREV = "fa20c0cac6f510efba4c6959b0020a5b31d5b736"
 
 PV = "1.0.6"
 PR = "r0"
