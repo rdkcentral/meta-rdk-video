@@ -8,7 +8,7 @@ PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 PV = "6.1.0"
 PR = "r0"
 
-SRCREV = "5dc50ed199225cb1706786e63fe6842050aa16fe"
+SRCREV = "bf3fd078282c100d4bac23fd9562a377fb9f57b4"
 SRC_URI = "${CMF_GITHUB_ROOT}/sysint;${CMF_GITHUB_SRC_URI_SUFFIX};module=.;name=sysint"
 S = "${WORKDIR}/git"
 
