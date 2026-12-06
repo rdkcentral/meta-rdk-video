@@ -8,7 +8,11 @@ PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 PV = "6.1.0"
 PR = "r0"
 
+<<<<<<< HEAD
 SRCREV = "bbea5b58b1880694bbf3c9f5184bb900097b4b26"
+=======
+SRCREV = "9a0926b87afe79916aad3048f696f21010cbcd99"
+>>>>>>> ee90ab8a6 (RDKEMW-28106 : Mitigate Frontier AI scan defects for Sysint software download)
 SRC_URI = "${CMF_GITHUB_ROOT}/sysint;${CMF_GITHUB_SRC_URI_SUFFIX};module=.;name=sysint"
 S = "${WORKDIR}/git"
 
