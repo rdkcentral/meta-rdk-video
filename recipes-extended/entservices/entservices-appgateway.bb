@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=af6837dbae6be5e19b54c9b43888caa3"
 PV = "1.8.0.0"
 PR = "r0"
 # Release version - 1.8.0.0
-SRCREV = "d273e99b085dc31cd2d412a0112bb4cf8035efbe"
+SRCREV = "d423dbee978db7b038b951768a75610091dcf867"
 
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig
