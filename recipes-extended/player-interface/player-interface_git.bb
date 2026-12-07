@@ -9,7 +9,7 @@ PR = "r0"
 SRCREV_FORMAT = "player-interface"
 SRCREV_player-interface ?= "2dd5ccda1e04c320bce796480b5fffd2c037d38e"
 # Support to build from a different branch by overriding both PLAYERINTERFACE_BRANCH and SRCREV to specific branch and revision.
-PLAYERINTERFACE_BRANCH ?= "feature/RDKEMW-29172"
+PLAYERINTERFACE_BRANCH ?= "feature/RDKEMW-27325_1"
 
 # Pass version/tag/rev info into CMake so they get baked into the library at build time
 EXTRA_OECMAKE += " -DPI_GIT_TAG=${PV}"
