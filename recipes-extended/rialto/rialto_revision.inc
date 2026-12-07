@@ -7,7 +7,7 @@
 #
 # Please contact DL-Rialto@sky.uk if you want to change this file or in case of problems
 
-RIALTO_SRCREV ?= "57feffb6d797d39d4eed709dadd7c30233dfe7b2"
+RIALTO_SRCREV ?= "6379c8431112e80352bf8ec14ef6d0211a551b8b"
 RIALTO_BRANCH ?= "${CMF_GITHUB_MASTER_BRANCH}"
 RIALTO_VERSION ?= "v1.0.0"
 RIALTO_PR ?= "r0"
