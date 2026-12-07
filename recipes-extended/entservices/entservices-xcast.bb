@@ -8,10 +8,9 @@ PR = "r0"
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig
 
-SRC_URI = "${CMF_GITHUB_ROOT}/entservices-xcast;${CMF_GITHUB_SRC_URI_SUFFIX}\
-          "
+SRC_URI = "${CMF_GITHUB_ROOT}/entservices-xcast;protocol=https;branch=feature/RDKEMW-29162"
 
-SRCREV = "${PV}"
+SRCREV = "316680479825f142b5a1a40b19de3e28a61961e7"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 TOOLCHAIN = "gcc"
