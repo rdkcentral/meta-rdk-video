@@ -7,7 +7,7 @@ PV = "1.8.0"
 PR = "r0"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
-SRCREV = "23cdf4b159d6c07213c3cac9dd743b6afd18b74b"
+SRCREV = "c4de0eae76d4e5191775a6165ef639247bd42519"
 SRC_URI = "${CMF_GITHUB_ROOT}/eshelpers;${CMF_GITHUB_SRC_URI_SUFFIX};name=eshelpers"
 
 S = "${WORKDIR}/git"
