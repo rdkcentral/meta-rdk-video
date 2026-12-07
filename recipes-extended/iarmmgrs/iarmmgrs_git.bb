@@ -4,13 +4,13 @@ SECTION = "console/utils"
 LICENSE = "Apache-2.0 & ISC"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=83a31d934b0cc2ab2d44a329445b4366"
 
-PV = "1.2.1"
+PV = "1.2.1.hotfix.1"
 PR = "r0"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 SAVEDDIR := "${THISDIR}"
 
-SRCREV = "328b58b8d0c56b2326521555987d9a221647b6b0"
+SRCREV = "b2c1dbaf1a069f5a828514de8a1d5aa483a2292d"
 SRC_URI = "${CMF_GITHUB_ROOT}/iarmmgrs;${CMF_GITHUB_SRC_URI_SUFFIX};name=iarmmgrs"
 SRCREV_FORMAT = "iarmmgrs"
 S = "${WORKDIR}/git"
@@ -140,8 +140,13 @@ CFLAGS += " -DDSMGR_LOGGER_ENABLED"
 CXXLAGS += " -DDSMGR_LOGGER_ENABLED"
 LDFLAGS += " -lrdkloggers"
 
-CFLAGS += " -DDEVICESETTINGS_PLUGIN_ENABLED"
-CXXLAGS += " -DDEVICESETTINGS_PLUGIN_ENABLED"
+DEVICESETTINGS_PLUGIN_ENABLED ?= "1"
+
+CFLAGS += "${@' -DDEVICESETTINGS_PLUGIN_ENABLED' if d.getVar('DEVICESETTINGS_PLUGIN_ENABLED') == '1' else ''}"
+CXXLAGS += "${@' -DDEVICESETTINGS_PLUGIN_ENABLED' if d.getVar('DEVICESETTINGS_PLUGIN_ENABLED') == '1' else ''}"
+
+# Plugin mode: dsmgr is a placeholder, no legacy DS libs needed
+DSMGR_DS_LIBS = "${@'' if d.getVar('DEVICESETTINGS_PLUGIN_ENABLED') == '1' else '-lds -lds-hal -ldshalsrv'}"
 
 EXTRA_OEMAKE += "-e MAKEFLAGS="
 
@@ -150,7 +155,7 @@ do_compile() {
     oe_runmake -B -C ${S}/utils/
     #LDFLAGS="-lsystemd ${LDFLAGS}" CFLAGS="-DENABLE_SD_NOTIFY ${CFLAGS}" oe_runmake -B -C ${S}/sysmgr/
     LDFLAGS="${LDFLAGS}" CFLAGS="-DENABLE_SD_NOTIFY ${CFLAGS}" oe_runmake -B -C ${S}/sysmgr/
-    CFLAGS=" ${CFLAGS}" LDFLAGS="-lds -lds-hal -ldshalsrv -ldl -L${S}/utils -liarmUtils ${LDFLAGS}" oe_runmake -B -C ${S}/dsmgr/
+    CFLAGS=" ${CFLAGS}" LDFLAGS="${DSMGR_DS_LIBS} -ldl -L${S}/utils -liarmUtils ${LDFLAGS}" oe_runmake -B -C ${S}/dsmgr/
 
     if [ "${@bb.utils.contains('PACKAGECONFIG', 'mfr', 'mfr', '', d)}" != "" ]; then
 
@@ -253,10 +258,10 @@ LDFLAGS += "-lRDKMfrLib "
 
 LDFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'RDKE_PLATFORM_TV',' -lsqlite3 ', '',d)}"
 
-LDFLAGS += " -ldshalcli -lds -liarmmgrs-deepsleep-hal"
+LDFLAGS += " -liarmmgrs-deepsleep-hal"
 
 do_compile:append() {
-    LDFLAGS="-ldshalcli -lds -liarmmgrs-deepsleep-hal -lrfcapi ${LDFLAGS}"  CFLAGS=" ${CFLAGS}" oe_runmake -B -C ${S}/mfr/test_mfr/
+    LDFLAGS="-liarmmgrs-deepsleep-hal -lrfcapi ${LDFLAGS}"  CFLAGS=" ${CFLAGS}" oe_runmake -B -C ${S}/mfr/test_mfr/
 }
 
 do_install:append(){
