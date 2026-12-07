@@ -8,6 +8,7 @@ TOOLCHAIN = "gcc"
 PR = "r7"
 PV = "4.4.8"
 S = "${WORKDIR}/git"
+SRC_URI = "git://github.com/rdkcentral/ThunderTools.git;protocol=https;branch=support/R4_4_6-RDK"
 
 SRC_URI = "git://github.com/rdkcentral/ThunderTools.git;protocol=https;branch=R4_4-RDK"
 

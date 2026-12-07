@@ -16,7 +16,10 @@ PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
 # Tip of the branch on Jul 2, 2026
 SRCREV = "7f68518dd488e3550e2722d7f014e2a80e2a39eb"
+# Tip of the branch on Jul 2, 2026
+SRCREV = "7f68518dd488e3550e2722d7f014e2a80e2a39eb"
 
+BASE_URI ?= "git://github.com/WebPlatformForEmbedded/WPEWebKit.git;protocol=https;branch=wpe-2.46"
 BASE_URI ?= "git://github.com/WebPlatformForEmbedded/WPEWebKit.git;protocol=https;branch=wpe-2.46"
 SRC_URI = "${BASE_URI}"
 
@@ -30,11 +33,21 @@ SRC_URI += "file://2.46.2/1715.patch"
 SRC_URI += "file://2.46.2/1700.patch"
 SRC_URI += "file://2.46.2/1726_KEY_TV_mapping.patch"
 SRC_URI += "file://2.46.2/1730_MSE_pause_task_on_eos.patch"
+SRC_URI += "file://2.46.2/1712_MS_seek_reopen_crash.patch"
+SRC_URI += "file://2.46/1711.patch"
+SRC_URI += "file://2.46.2/1718.patch"
+SRC_URI += "file://2.46.2/1720_webkitwebsrc_queue_size.patch"
+SRC_URI += "file://2.46.2/1715.patch"
+SRC_URI += "file://2.46.2/1700.patch"
+SRC_URI += "file://2.46.2/1726_KEY_TV_mapping.patch"
+SRC_URI += "file://2.46.2/1730_MSE_pause_task_on_eos.patch"
 
 # Drop after westeros change is approved and released
 SRC_URI += "file://2.46/comcast-RDK-58780-set-segment-position-field.patch"
 
 # Comcast specific changes
+SRC_URI += "file://2.46.2/comcast-RDK-60535-Increase-minor-version-of-WPE-lib.patch"
+
 SRC_URI += "file://2.46.2/comcast-RDK-60535-Increase-minor-version-of-WPE-lib.patch"
 
 SRC_URI += "file://2.46/comcast-RDKTV-380-disable-privileges-loss.patch"
@@ -52,11 +65,14 @@ SRC_URI += "file://2.46/comcast-RDK-57915-Support-for-external-sink-x-dvb.patch"
 SRC_URI += "file://2.46/comcast-RDK-57915-scan-decoder-elements-on-Broadcom.patch"
 SRC_URI += "file://2.46/comcast-RDKTV-17281-RDKTV-17781-Workaround-for-AppleTV-rendering.patch"
 SRC_URI += "file://2.46.2/comcast-RDKTV-18852-Restrict-inspection-of-locally-hosted-pages.patch"
+SRC_URI += "file://2.46.2/comcast-RDKTV-18852-Restrict-inspection-of-locally-hosted-pages.patch"
 SRC_URI += "file://2.46/comcast-RDK-57915-Analyze-higher-CPU-usage.patch"
 SRC_URI += "file://2.46/comcast-RDK-40634-Only-support-decoders-with-hw-support-for-webrtc.patch"
 SRC_URI += "file://2.46.2/comcast-RDK-57915-Include-HW-secure-decrypt-WidevineL1.patch"
+SRC_URI += "file://2.46.2/comcast-RDK-57915-Include-HW-secure-decrypt-WidevineL1.patch"
 SRC_URI += "file://2.46/comcast-RDK-58053-MSE-skip-seek-to-duration-if-player-not-loaded.patch"
 SRC_URI += "file://2.46/comcast-RDK-57915-Fix-init-data-filtering.patch"
+SRC_URI += "file://2.46.1/comcast-RDK-57915-log-HTML5-video-playback.patch"
 SRC_URI += "file://2.46.1/comcast-RDK-57915-log-HTML5-video-playback.patch"
 SRC_URI += "file://2.46/comcast-RDK-57915-EME-generate-MEDIA_ERR_ENCRYPTED.patch"
 SRC_URI += "file://2.46/comcast-RDK-57915-Track-encrypted-playback.patch"
@@ -84,6 +100,7 @@ PACKAGECONFIG[lcms]                  = "-DUSE_LCMS=ON,-DUSE_LCMS=OFF, "
 PACKAGECONFIG[logs]                  = "-DENABLE_LOGS=ON,,"
 PACKAGECONFIG[malloc_heap_breakdown] = "-DENABLE_MALLOC_HEAP_BREAKDOWN=ON,-DENABLE_MALLOC_HEAP_BREAKDOWN=OFF,malloc-zone, malloc-zone"
 PACKAGECONFIG[mathml]                = "-DENABLE_MATHML=ON,-DENABLE_MATHML=OFF,"
+PACKAGECONFIG[mediarecorder]         = "-DENABLE_MEDIA_RECORDER=ON,-DENABLE_MEDIA_RECORDER=OFF,"
 PACKAGECONFIG[mediarecorder]         = "-DENABLE_MEDIA_RECORDER=ON,-DENABLE_MEDIA_RECORDER=OFF,"
 PACKAGECONFIG[mediastream]           = "-DENABLE_MEDIA_STREAM=ON -DENABLE_WEB_RTC=ON,-DENABLE_MEDIA_STREAM=OFF -DENABLE_WEB_RTC=OFF,libevent libopus libvpx alsa-lib,libevent"
 PACKAGECONFIG[native_audio]          = "-DUSE_GSTREAMER_NATIVE_AUDIO=ON, -DUSE_GSTREAMER_NATIVE_AUDIO=OFF,"
@@ -121,9 +138,12 @@ PACKAGECONFIG:append:toolchain-clang = " uselld"
 
 EXTRA_OECMAKE += "${@bb.utils.contains_any('PACKAGECONFIG', 'wpeframework_opencdm rialto_opencdm', '', '-DENABLE_THUNDER=OFF', d)}"
 
+EXTRA_OECMAKE += "${@bb.utils.contains_any('PACKAGECONFIG', 'wpeframework_opencdm rialto_opencdm', '', '-DENABLE_THUNDER=OFF', d)}"
+
 EXTRA_OECMAKE += " \
   -DPYTHON_EXECUTABLE=${STAGING_BINDIR_NATIVE}/python3-native/python3 \
   -DGL_TEXTURE_MAX_SIZE=2000 \
+  -DWPE_VERSION_MICRO_SUFFIX=${WPE_MICRO_VERSION_SUFFIX} \
   -DWPE_VERSION_MICRO_SUFFIX=${WPE_MICRO_VERSION_SUFFIX} \
 "
 
@@ -145,6 +165,12 @@ def wk_use_ccache(bb,d):
        return "NO"
     return "YES"
 export WK_USE_CCACHE="${@wk_use_ccache(bb, d)}"
+
+python () {
+    suffix = d.getVar('WPE_MICRO_VERSION_SUFFIX')
+    if not suffix.isdigit() or len(suffix) != 4:
+        bb.fatal('WPE_MICRO_VERSION_SUFFIX must be exactly 4 digits, got "%s"' % suffix)
+}
 
 python () {
     suffix = d.getVar('WPE_MICRO_VERSION_SUFFIX')
