@@ -30,7 +30,7 @@ PR = "r${CR}"
 
 SRCREV_cobalt = "3befd332486952f6603ae3baf2a8713878d6e200"
 SRCREV_depottools = "2cea9cdd785391335d448773124631cb711225e2"
-SRCREV_larboard = "07924c7c9e3e9a069d76ffee81a37aa7adbd8729"
+SRCREV_larboard = "a88a6a5b2abcf706589ba0d7674c9bbd1457c13d"
 
 SRCREV_FORMAT = "cobalt_larboard"
 PV .= "+git${SRCPV}"
