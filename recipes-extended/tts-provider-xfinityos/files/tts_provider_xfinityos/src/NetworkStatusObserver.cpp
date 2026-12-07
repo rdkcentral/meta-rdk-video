@@ -269,8 +269,12 @@ NetworkStatusObserver::isConnected()
                     "onInternetStatusChange");
         }
     }
+   
+   TTSLOG_INFO(
+            "vishnu debug Current internet connection status: %s",
+            m_isConnected ? "CONNECTED" : "DISCONNECTED");
 
-    return m_isConnected;
+    return true;
 }
 
 void
