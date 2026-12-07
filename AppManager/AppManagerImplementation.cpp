@@ -547,9 +547,18 @@ void AppManagerImplementation::Dispatch(EventNames event, const JsonObject param
                 oldState = static_cast<AppLifecycleState>(params["oldState"].Number());
                 errorReason = static_cast<AppErrorReason>(params["errorReason"].Number());
                 mAdminLock.Lock();
-                for (auto& notification : mAppManagerNotification)
+                bool flushAvailable = false;
+                if (params.HasLabel("flush"))
+                {  
+                    flushAvailable = params["flush"].Boolean();
+                }
+                
+                if (!flushAvailable)
                 {
-                    notification->OnAppLifecycleStateChanged(appId, appInstanceId, newState, oldState, errorReason);
+                    for (auto& notification : mAppManagerNotification)
+                    {
+                        notification->OnAppLifecycleStateChanged(appId, appInstanceId, newState, oldState, errorReason);
+                    }
                 }
                 if ((Exchange::IAppManager::AppLifecycleState::APP_STATE_LOADING == oldState) && (Exchange::IAppManager::AppLifecycleState::APP_STATE_LOADING == newState))
                 {
@@ -703,7 +712,7 @@ void AppManagerImplementation::Dispatch(EventNames event, const JsonObject param
  * @return      : void
  */
 void AppManagerImplementation::handleOnAppLifecycleStateChanged(const string& appId, const string& appInstanceId, const Exchange::IAppManager::AppLifecycleState newState,
-                                                 const Exchange::IAppManager::AppLifecycleState oldState, const Exchange::IAppManager::AppErrorReason errorReason)
+                                                 const Exchange::IAppManager::AppLifecycleState oldState, const Exchange::IAppManager::AppErrorReason errorReason, bool flush)
 {
     JsonObject eventDetails;
 
@@ -723,7 +732,20 @@ void AppManagerImplementation::handleOnAppLifecycleStateChanged(const string& ap
     LOGINFO("Notify App Lifecycle state change for appId %s: appInstanceId %s oldState=%d, newState=%d",
         appId.c_str(), (appInstanceId.empty()?" ":appInstanceId.c_str()), static_cast<int>(oldState), static_cast<int>(newState));
 
-    dispatchEvent(APP_EVENT_LIFECYCLE_STATE_CHANGED, eventDetails);
+    if (!flush)
+    {
+        eventDetails["flush"] = false;
+        dispatchEvent(APP_EVENT_LIFECYCLE_STATE_CHANGED, eventDetails);
+    }
+    else
+    {
+        eventDetails["flush"] = true;
+        for (auto& notification : mAppManagerNotification)
+        {
+            notification->OnAppLifecycleStateChanged(appId, appInstanceId, newState, oldState, errorReason);
+        }
+        dispatchEvent(APP_EVENT_LIFECYCLE_STATE_CHANGED, eventDetails);
+    }
 }
 
 /*
