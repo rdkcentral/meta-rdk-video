@@ -14,7 +14,7 @@ PV = "0.1.0+git${SRCPV}"
 PR = "r0"
 
 NMQE_GIT_URI ?= "git://git@github.com/rdk-e/native-media-over-quic-engine.git"
-NMQE_BRANCH ?= "feature/VPAAMP-1768-debug"
+NMQE_BRANCH ?= "feature/VPAAMP-1892_JS"
 # Follow the remote branch tip for POC development; override with a SHA to pin a build.
 NMQE_SRCREV ?= "${AUTOREV}"
 # Mp4Demux::SetFallbackTimeScale exists only on dev_sprint_25_2, not on develop.
@@ -41,6 +41,9 @@ B = "${WORKDIR}/build"
 inherit cargo cmake pkgconfig
 
 DEPENDS += "cjson gstreamer1.0 gstreamer1.0-plugins-base"
+# libnmqejsbindings needs the WPE WebKit JavaScriptCore headers/libs, as AAMP's jsbindings do
+# (aamp_git.bb adds ${WPEWEBKIT} to DEPENDS under the same feature), so WPE builds first.
+DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'webkitbrowser-plugin', '${WPEWEBKIT}', '', d)}"
 CARGO_SRC_DIR = "src/transport/moq_shim"
 # RDK generates its own Rust target spec (armv7-rdk-linux-gnueabihf); HOST_SYS is only the C triple.
 NMQE_RUST_TARGET ?= "${RUST_HOST_SYS}"
@@ -51,6 +54,7 @@ CARGO_DISABLE_BITBAKE_VENDORING = "1"
 EXTRA_OECMAKE += " \
     -DNMQE_BUILD_TESTS=OFF \
     -DNMQE_BUILD_SIM=OFF \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'webkitbrowser-plugin', '-DNMQE_BUILD_JSBINDINGS=ON', '-DNMQE_BUILD_JSBINDINGS=OFF', d)} \
     -DNMQE_AAMP_DIR=${WORKDIR}/aamp \
     -DNMQE_RUST_TARGET=${NMQE_RUST_TARGET} \
     -DCARGO=${STAGING_BINDIR_NATIVE}/cargo \
@@ -125,7 +129,23 @@ do_install() {
     install -m 0755 "${B}/nmqe-player" "${D}${bindir}/nmqe-player"
     install -m 0644 "${S}/config/platform/rdk-generic.json" \
         "${D}${sysconfdir}/nmqe/platform/rdk-generic.json"
+
+    # Single self-contained library (engine linked in statically), loaded by the JS host like libaampjsbindings
+    if [ -e "${B}/libnmqejsbindings.so" ]; then
+        install -d "${D}${libdir}"
+        install -m 0755 "${B}/libnmqejsbindings.so" "${D}${libdir}/libnmqejsbindings.so"
+    fi
+}${libdir}"
+    cp -d ${B}/libnmqe.so* "${D}${libdir}/"
+    if [ -e "${B}/libnmqejsbindings.so" ]; then
+        install -m 0755 "${B}/libnmqejsbindings.so" "${D}${libdir}/libnmqejsbindings.so"
+    fi
+    install -d "${D}${includedir}"
+    install -m 0644 "${S}/src/session/nmqe_player.h" "${D}${includedir}/nmqe_player.h"
 }
 
-FILES:${PN} += "${sysconfdir}/nmqe"
+# Unversioned .so files are loaded by name (dlopen), so keep them in the main package like AAMP does.
+FILES:${PN} += "${sysconfdir}/nmqe ${libdir}/libnmqejsbindings.so"
+FILES_SOLIBSDEV = ""
+INSANE_SKIP:${PN} += "dev-so"
 CONFFILES:${PN} += "${sysconfdir}/nmqe/platform/rdk-generic.json"
