@@ -8,11 +8,11 @@ inherit cmake
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
-PV = "1.1.12"
+PV = "1.1.14.rc1"
 PR = "r0"
 
 SRC_URI = "https://github.com/rdkcentral/firebolt-cpp-transport/releases/download/v${PV}/firebolt-cpp-transport-${PV}.tar.gz"
-SRC_URI[sha256sum] = "928716bf9076a992beaede4110d5d81aa2b250bdb9830fbb1a406a7db2fc08c8"
+SRC_URI[sha256sum] = "bfa1e832aba0d51b528bc45f55d668d0925708c772f1f0d7655983bab259372d"
 S = "${WORKDIR}/firebolt-cpp-transport-${PV}"
 
 DEPENDS = "nlohmann-json websocketpp boost"
