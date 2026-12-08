@@ -8,6 +8,7 @@ PR = "r0"
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig
 
+SRCREV = "97139c1115d27cc17385d5629d43225ba7a0d5a3"
 SRCREV = "74fca820371bc9faa9da22a252f793731ea84eca"
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-appmanagers;${CMF_GITHUB_SRC_URI_SUFFIX}"
@@ -46,12 +47,15 @@ SELECTED_OPTIMIZATION:append = " -Wno-deprecated-declarations"
 # ----------------------------------------------------------------------------
 DEVOPTIONS = "${@d.getVar('APPMGR_DEV_PKGCONFIG',True) if d.getVar('APPMGR_DEV_PKGCONFIG',True) else ''}"
 PKG_SPECIFIER_SUPPORT = "${@d.getVar('ENABLE_PKG_SPECIFIER',True) if d.getVar('ENABLE_PKG_SPECIFIER',True) else ''}"
+DEVOPTIONS = "${@d.getVar('APPMGR_DEV_PKGCONFIG',True) if d.getVar('APPMGR_DEV_PKGCONFIG',True) else ''}"
+PKG_SPECIFIER_SUPPORT = "${@d.getVar('ENABLE_PKG_SPECIFIER',True) if d.getVar('ENABLE_PKG_SPECIFIER',True) else ''}"
 
 PACKAGECONFIG ?= " telemetrysupport \
     ocicontainer \
     ${@bb.utils.contains('DISTRO_FEATURES', 'enable_bolt_apps', '', 'rdknativescript', d)} \
     runtimemanager \
     victimselector \
+    resourcemonitor \
     resourcemonitor \
     packagemanager \
     lifecyclemanager \
@@ -64,6 +68,9 @@ PACKAGECONFIG ?= " telemetrysupport \
     ${@bb.utils.contains('DISTRO_FEATURES', 'DAC-sec',              'ocicontainersec', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'opencdm', 'opencdmi', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'enable_rialto', 'rialtosupport', '', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'enable_ralf', ' ralfsupport', '', d)} \
+    ${DEVOPTIONS} \
+    ${PKG_SPECIFIER_SUPPORT} \
     ralfsupport \
     ${DEVOPTIONS} \
     ${PKG_SPECIFIER_SUPPORT} \
@@ -89,6 +96,7 @@ PACKAGECONFIG[telemetry]            = "-DPLUGIN_TELEMETRY=ON,,iarmbus iarmmgrs e
 PACKAGECONFIG[runtimemanager]       = "-DPLUGIN_RUNTIME_MANAGER=ON ${RUNTIMEMANAGER_PLUGIN_ARGS},-DPLUGIN_RUNTIME_MANAGER=OFF,entservices-apis iptables,entservices-apis iptables"
 PACKAGECONFIG[victimselector]       = "-DPLUGIN_VICTIM_SELECTOR=ON,-DPLUGIN_VICTIM_SELECTOR=OFF,entservices-apis,entservices-apis"
 PACKAGECONFIG[resourcemonitor]      = "-DPLUGIN_RESOURCEMONITOR=ON,-DPLUGIN_RESOURCEMONITOR=OFF,entservices-apis,entservices-apis"
+PACKAGECONFIG[resourcemonitor]      = "-DPLUGIN_RESOURCEMONITOR=ON,-DPLUGIN_RESOURCEMONITOR=OFF,entservices-apis,entservices-apis"
 PACKAGECONFIG[packagemanager]       = "-DPLUGIN_PACKAGE_MANAGER=ON ${PACKAGEMANAGER_PLUGIN_ARGS} -DLIB_PACKAGE=ON -DSYSROOT_PATH=${STAGING_DIR_TARGET},-DPLUGIN_PACKAGE_MANAGER=OFF -DLIB_PACKAGE=OFF,curl virtual/libpackage,curl virtual/libpackage"
 PACKAGECONFIG[lifecyclemanager]     = "-DPLUGIN_LIFECYCLE_MANAGER=ON,-DPLUGIN_LIFECYCLE_MANAGER=OFF,websocketpp entservices-apis,entservices-apis"
 PACKAGECONFIG[appstoragemanager]    = "-DPLUGIN_APP_STORAGE_MANAGER=ON ${APPSTORAGEMANAGER_PLUGIN_ARGS},-DPLUGIN_APP_STORAGE_MANAGER=OFF,entservices-apis,entservices-apis"
@@ -99,6 +107,8 @@ PACKAGECONFIG[rdkwindowmanager]     = "-DPLUGIN_RDK_WINDOW_MANAGER=ON,-DPLUGIN_R
 PACKAGECONFIG[telemetrymetrics]     = "-DPLUGIN_TELEMETRYMETRICS=ON,-DPLUGIN_TELEMETRYMETRICS=OFF,entservices-apis,entservices-apis"
 PACKAGECONFIG[ralfsupport] = "-DRALF_PACKAGE_SUPPORT=ON, -DRALF_PACKAGE_SUPPORT=OFF,ralf-utils jsoncpp, ralf-utils jsoncpp"
 
+PACKAGECONFIG[devoptions] = "-DDEV_MOUNT_SUPPORT=ON, -DDEV_MOUNT_SUPPORT=OFF"
+PACKAGECONFIG[packagespecifier] ="-DPKG_SPECIFIER_SUPPORT=ON , -DPKG_SPECIFIER_SUPPORT=OFF"
 PACKAGECONFIG[devoptions] = "-DDEV_MOUNT_SUPPORT=ON, -DDEV_MOUNT_SUPPORT=OFF"
 PACKAGECONFIG[packagespecifier] ="-DPKG_SPECIFIER_SUPPORT=ON , -DPKG_SPECIFIER_SUPPORT=OFF"
 # ----------------------------------------------------------------------------
