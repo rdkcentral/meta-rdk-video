@@ -13,9 +13,6 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-userpreferences;${CMF_GITHUB_SRC_URI_S
            file://rdkservices.ini \
           "
 
-# Release version - 1.2.6
-SRCREV = "${PV}"
-
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
 TOOLCHAIN = "gcc"
