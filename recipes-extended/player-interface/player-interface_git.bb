@@ -7,9 +7,9 @@ PV = "2.0.3"
 PR = "r0"
 
 SRCREV_FORMAT = "player-interface"
-SRCREV_player-interface ?= "638d9adb936ff1c0658036d8b62e50bd16899c72"
+SRCREV_player-interface ?= "1c09c208eb38c9c98d15f4a3727cca3e6fcba91a"
 # Support to build from a different branch by overriding both PLAYERINTERFACE_BRANCH and SRCREV to specific branch and revision.
-PLAYERINTERFACE_BRANCH ?= "develop"
+PLAYERINTERFACE_BRANCH ?= "test-12402"
 
 # Pass version/tag/rev info into CMake so they get baked into the library at build time
 EXTRA_OECMAKE += " -DPI_GIT_TAG=${PV}"
