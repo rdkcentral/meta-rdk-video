@@ -3,13 +3,15 @@ From: Eugene Mutavchi <Ievgen_Mutavchi@comcast.com>
 Date: Wed, 9 Sep 2026 18:29:26 +0000
 Subject: [PATCH 1/6] Add RDK platforms
 
+Refresh context for 27.lts.20, including the new AOSP platform entries.
+
 ---
  cobalt/build/configs/rdk-arm/args.gn   | 31 ++++++++++++++++++++++++++
  cobalt/build/configs/rdk-arm64/args.gn | 31 ++++++++++++++++++++++++++
  cobalt/build/configs/rdk-x64/args.gn   | 31 ++++++++++++++++++++++++++
- cobalt/build/gn.py                     |  1 +
- starboard/build/platforms.py           |  3 ++-
- 5 files changed, 98 insertions(+), 1 deletion(-)
+ cobalt/build/gn.py                     |  3 +++
+ starboard/build/platforms.py           |  1 -
+ 5 files changed, 96 insertions(+), 1 deletion(-)
  create mode 100644 cobalt/build/configs/rdk-arm/args.gn
  create mode 100644 cobalt/build/configs/rdk-arm64/args.gn
  create mode 100644 cobalt/build/configs/rdk-x64/args.gn
@@ -129,9 +131,9 @@ diff --git a/cobalt/build/gn.py b/cobalt/build/gn.py
 index bf299c270be..78d1d81784a 100755
 --- a/cobalt/build/gn.py
 +++ b/cobalt/build/gn.py
-@@ -61,6 +61,9 @@ _COBALT_STARBOARD_PLATFORMS = [
-     'evergreen-arm-softfp',
+@@ -63,6 +63,9 @@ _COBALT_STARBOARD_PLATFORMS = [
      'evergreen-arm64',
+     'evergreen-arm64-aosp',
      'evergreen-arm-hardfp-rdk',
 +    'rdk-arm',
 +    'rdk-arm64',
@@ -143,10 +145,10 @@ diff --git a/starboard/build/platforms.py b/starboard/build/platforms.py
 index a39188e26dc..353d8cb31e3 100644
 --- a/starboard/build/platforms.py
 +++ b/starboard/build/platforms.py
-@@ -34,7 +36,6 @@ PLATFORMS = {
-     'android-arm64': 'starboard/android/arm64',
+@@ -35,7 +35,6 @@ PLATFORMS = {
      'android-x86': 'starboard/android/x86',
      'aosp-arm': 'starboard/aosp/arm',
+     'aosp-arm64': 'starboard/aosp/arm64',
 -    'rdk-arm': 'starboard/contrib/rdk/src/third_party/starboard/rdk/arm',
      'evergreen-x64': 'starboard/evergreen/x64',
      'evergreen-arm-hardfp': 'starboard/evergreen/arm/hardfp',
