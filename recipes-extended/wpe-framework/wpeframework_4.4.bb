@@ -22,7 +22,7 @@ SRC_URI = "git://github.com/rdkcentral/Thunder.git;protocol=https;branch=dev/Syn
            file://wpeframework.service.in \
            "
 
-SRCREV_thunder = "cfb364a608f06edf7372c1b857144c5886718e2d"
+SRCREV_thunder = "a9ca6c6c05d9451d93b278f85b92137e717d5560"
 SRC_URI += "git://github.com/rdkcentral/ThunderExtensions.git;protocol=https;branch=R4_4;name=extensions;destsuffix=thunder-extensions"
 SRCREV_extensions = "c5a1ab6e287a920eb6b24c40b42ad5fb20e516c5"
 SRCREV_FORMAT = "thunder_extensions"
