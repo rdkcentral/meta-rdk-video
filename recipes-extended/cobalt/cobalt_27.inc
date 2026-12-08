@@ -24,6 +24,7 @@ SRC_URI += "file://27/0002-Add-an-option-to-pass-package-configuration-args-via.
 SRC_URI += "file://27/0003-Fix-location-of-src-folder.patch"
 SRC_URI += "file://27/0005-Allow-starboard-implementation-set-rpath.patch"
 SRC_URI += "file://27/0006-Pickup-strip-binary-path-from-Yocto-environment.patch"
+SRC_URI += "file://27/0001-Exclude-sysroot-root-usr-include-from-isystem.patch"
 
 CR = "3"
 PR = "r${CR}"

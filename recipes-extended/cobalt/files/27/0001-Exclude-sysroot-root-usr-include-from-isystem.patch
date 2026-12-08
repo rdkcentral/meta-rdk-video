@@ -1,0 +1,16 @@
+diff --git a/build/config/linux/pkg_config.gni b/build/config/linux/pkg_config.gni
+index 8b7333f604..07e795b790 100644
+--- a/build/config/linux/pkg_config.gni
++++ b/build/config/linux/pkg_config.gni
+@@ -177,7 +177,10 @@ template("pkg_config") {
+     }
+     cflags = pkgresult[1]
+
+-    foreach(_path, pkgresult[0]) {
++    # A sysroot's root usr/include is already searched by GCC via --sysroot;
++    # passing it as -isystem breaks #include_next (e.g. <stdlib.h> from <cstdlib>).
++    foreach(_path,
++            filter_exclude(pkgresult[0], [ "*/usr/include", "*/usr/include/" ])) {
+       supports_isystem = true
+       if (defined(invoker.supports_isystem)) {
+         supports_isystem = invoker.supports_isystem
