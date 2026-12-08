@@ -12,7 +12,7 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-firmwareupdate;${CMF_GITHUB_SRC_URI_SU
            "
 
 # Release version - 1.2.7
-SRCREV = "cd4588890d0fa848aac880c2c8f6d8182196404c"
+SRCREV = "c5b7a8278fa082ae03c7fd328cc260ad85dd7e5c"
 
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
