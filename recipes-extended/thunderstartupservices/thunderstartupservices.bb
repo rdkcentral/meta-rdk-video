@@ -63,6 +63,7 @@ THUNDER_STARTUP_SERVICES:append = "\
     wpeframework-appnotifications.service \
     wpeframework-appgatewaycommon.service \
     wpeframework-appactions.service \
+    wpeframework-audiooutput.service \
     wpeframework-downloadmanager.service \
     wpeframework-preinstallmanager.service \
     wpeframework-telemetrymetrics.service \
