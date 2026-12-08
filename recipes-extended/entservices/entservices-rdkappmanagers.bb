@@ -52,7 +52,7 @@ PACKAGECONFIG ?= " telemetrysupport \
     ${@bb.utils.contains('DISTRO_FEATURES', 'enable_bolt_apps', '', 'rdknativescript', d)} \
     runtimemanager \
     victimselector \
-    resourcemonitor \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'enable_resourcemonitor', 'resourcemonitor', '', d)} \
     packagemanager \
     lifecyclemanager \
     appstoragemanager \
@@ -64,7 +64,7 @@ PACKAGECONFIG ?= " telemetrysupport \
     ${@bb.utils.contains('DISTRO_FEATURES', 'DAC-sec',              'ocicontainersec', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'opencdm', 'opencdmi', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'enable_rialto', 'rialtosupport', '', d)} \
-    ${@bb.utils.contains('DISTRO_FEATURES', 'enable_ralf', ' ralfsupport', '', d)} \
+    ralfsupport \
     ${DEVOPTIONS} \
     ${PKG_SPECIFIER_SUPPORT} \
 "
@@ -113,6 +113,8 @@ RUNTIMEMANAGER_PLUGIN_ARGS         ?= " \
 
 PREINSTALLMANAGER_PLUGIN_ARGS         ?= " \
                                        -DPLUGIN_PREINSTALL_MANAGER_APP_PREINSTALL_DIRECTORY=${APP_PREINSTALL_DIRECTORY} \
+                                       -DPLUGIN_PREINSTALL_MANAGER_CONFIG_FILE_NAME=${PREINSTALL_MANAGER_CONFIG_FILE_NAME} \
+                                       -DPLUGIN_PREINSTALL_MANAGER_ENABLED_FACTORY_RESET=${PREINSTALL_MANAGER_ENABLED_FACTORY_RESET} \
 "
 
 DOWNLOADMANAGER_PLUGIN_ARGS         ?= " \
@@ -129,6 +131,8 @@ RUNTIME_CONFIG_FILE ?= ""
 APP_DOWNLOAD_DIRECTORY ?= "/opt/CDL/"
 DEFAULT_APP_STORAGE_PATH ?= "/opt/persistent/storageManager"
 NATIVEJS_CLIENTIDENTIFIER ?= "wst-nativejs"
+PREINSTALL_MANAGER_CONFIG_FILE_NAME ?= ""
+PREINSTALL_MANAGER_ENABLED_FACTORY_RESET ?= ""
 
 EXTRA_OECMAKE += " \
     -DBUILD_REFERENCE=${SRCREV} \
@@ -175,7 +179,7 @@ do_install:append() {
 
 FILES_SOLIBSDEV = ""
 FILES:${PN} += "${libdir}/wpeframework/plugins/*.so ${libdir}/*.so ${datadir}/WPEFramework/*"
-FILES:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_ralf', '${datadir}/*', '', d)}"
+FILES:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'ralfsupport', '${datadir}/*', '', d)}"
 
 INSANE_SKIP:${PN} += "libdir staticdev dev-so"
 INSANE_SKIP:${PN}-dbg += "libdir"
