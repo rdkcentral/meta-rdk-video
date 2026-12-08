@@ -57,9 +57,8 @@ while ! mkdir -p "$WPA_SUPP_CONF_DIR" > /dev/null 2>&1; do
 done
 
 if [ -f "$WPA_SUPP_CONF_FILE" ]; then
-    log "$WPA_SUPP_CONF_FILE file exists, removing network blocks and unsupported entries"
-    sed -i -e '/^[[:space:]]*network={/,/^[[:space:]]*}[[:space:]]*$/d' \
-           -e '/^[[:space:]]*update_config=/d' \
+    log "$WPA_SUPP_CONF_FILE file exists, removing unsupported entries"
+    sed -i -e '/^[[:space:]]*update_config=/d' \
            -e '/^[[:space:]]*roaming_enable=/d' \
            -e '/^[[:space:]]*ctrl_interface=/d' \
            -e '/^[[:space:]]*kvr_enable=/d' \
