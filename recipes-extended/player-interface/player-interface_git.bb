@@ -7,9 +7,9 @@ PV = "2.0.3"
 PR = "r0"
 
 SRCREV_FORMAT = "player-interface"
-SRCREV_player-interface ?= "c49d695a2c7aa6fc4cbc7deb77dbeaede9bbb07d"
+SRCREV_player-interface ?= "74618fb07c0014adda0921b6bd8f4e9499ff27c9"
 # Support to build from a different branch by overriding both PLAYERINTERFACE_BRANCH and SRCREV to specific branch and revision.
-PLAYERINTERFACE_BRANCH ?= "27325_revertPR"
+PLAYERINTERFACE_BRANCH ?= "27325-08/12/2026-revertcodereviews"
 
 # Pass version/tag/rev info into CMake so they get baked into the library at build time
 EXTRA_OECMAKE += " -DPI_GIT_TAG=${PV}"
