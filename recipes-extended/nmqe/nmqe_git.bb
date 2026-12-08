@@ -135,13 +135,6 @@ do_install() {
         install -d "${D}${libdir}"
         install -m 0755 "${B}/libnmqejsbindings.so" "${D}${libdir}/libnmqejsbindings.so"
     fi
-}${libdir}"
-    cp -d ${B}/libnmqe.so* "${D}${libdir}/"
-    if [ -e "${B}/libnmqejsbindings.so" ]; then
-        install -m 0755 "${B}/libnmqejsbindings.so" "${D}${libdir}/libnmqejsbindings.so"
-    fi
-    install -d "${D}${includedir}"
-    install -m 0644 "${S}/src/session/nmqe_player.h" "${D}${includedir}/nmqe_player.h"
 }
 
 # Unversioned .so files are loaded by name (dlopen), so keep them in the main package like AAMP does.
