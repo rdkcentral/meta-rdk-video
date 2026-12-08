@@ -10,7 +10,7 @@ inherit cmake pkgconfig
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-xcast;protocol=https;branch=feature/RDKEMW-29162"
 
-SRCREV = "316680479825f142b5a1a40b19de3e28a61961e7"
+SRCREV = "a3ca305606523fae432569de7bcff0bb53cf23f1"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 TOOLCHAIN = "gcc"
