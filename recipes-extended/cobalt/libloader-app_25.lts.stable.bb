@@ -28,7 +28,7 @@ SRC_URI += "file://25/0006-Use-certifi-to-tell-urllib-where-to-find-CA-file-397.
 SRC_URI += "file://25/0007-Prevent-cobalt-unloading.patch"
 SRC_URI += "file://25/0008-cobalt-font-package-override.patch;patchdir=../larboard"
 
-CR = "30"
+CR = "60"
 PR = "r${CR}"
 SRCREV_cobalt = "25.lts.${CR}"
 SRCREV_larboard = "${LARBOARD_SRCREV_DEV}"

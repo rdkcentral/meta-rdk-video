@@ -20,6 +20,14 @@ index 3d01892d753..56e65c1bab4 100644
      'stub': 'starboard/stub',
      'linux-x64x11': 'starboard/linux/x64x11',
      'linux-x64x11-egl': 'starboard/linux/x64x11/egl',
+@@ -36,7 +38,6 @@ PLATFORMS = {
+     'android-x86': 'starboard/android/x86',
+     'raspi-2': 'starboard/raspi/2',
+     'raspi-2-skia': 'starboard/raspi/2/skia',
+-    'rdk-arm': 'starboard/contrib/rdk/src/third_party/starboard/rdk/arm',
+     'evergreen-x64': 'starboard/evergreen/x64',
+     'evergreen-arm-hardfp': 'starboard/evergreen/arm/hardfp',
+     'evergreen-arm-softfp': 'starboard/evergreen/arm/softfp',
 -- 
 2.25.1
 
