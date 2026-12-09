@@ -1,0 +1,91 @@
+Subject: [PATCH] RDKEMW-27976: Mount the Eyil socket in app containers
+
+Expose the gateway socket to Dobby and Ralf containers when it exists.
+Debug images also expose the diagnostic client at /usr/bin/CryptoTestClient.
+
+Upstream-Status: Pending
+
+diff --git a/RuntimeManager/DobbySpecGenerator.cpp b/RuntimeManager/DobbySpecGenerator.cpp
+index 7e6e8a0..8194d2f 100755
+--- a/RuntimeManager/DobbySpecGenerator.cpp
++++ b/RuntimeManager/DobbySpecGenerator.cpp
+@@ -539,6 +539,27 @@ Json::Value DobbySpecGenerator::createMounts(const ApplicationConfiguration& con
+     mounts.append(createBindMount("/etc/ssl/certs", "/etc/ssl/certs",
+                                (MS_BIND | MS_RDONLY | MS_NOSUID | MS_NODEV)));
+ 
++    // Gateway is optional. Only expose an existing Unix socket to the container.
++    // Recreate the container if the socket appears later or its inode changes.
++    constexpr const char* eyilSocketPath = "/tmp/app-eyil-gateway.ipc";
++    struct stat eyilSocket {};
++    if (stat(eyilSocketPath, &eyilSocket) == 0 && S_ISSOCK(eyilSocket.st_mode))
++    {
++        mounts.append(createBindMount(eyilSocketPath, eyilSocketPath,
++                                     MS_BIND | MS_RDONLY | MS_NOSUID | MS_NODEV | MS_NOEXEC));
++    }
++
++#ifdef RDK_APPMANAGERS_DEBUG
++    constexpr const char* eyilClientPath = "/usr/bin/CryptoTestClient";
++    struct stat eyilClient {};
++    if (stat(eyilClientPath, &eyilClient) == 0 && S_ISREG(eyilClient.st_mode))
++    {
++        // The container supplies compatible libraries at their normal runtime paths.
++        mounts.append(createBindMount(eyilClientPath, eyilClientPath,
++                                     MS_BIND | MS_RDONLY | MS_NOSUID | MS_NODEV));
++    }
++#endif
++
+     mounts.append(createPrivateDataMount(runtimeConfig));
+     
+     createFkpsMounts(config, runtimeConfig, mounts);
+diff --git a/RuntimeManager/ralf/RalfOCIConfigGenerator.cpp b/RuntimeManager/ralf/RalfOCIConfigGenerator.cpp
+index 3f0b291..4f5cb4f 100644
+--- a/RuntimeManager/ralf/RalfOCIConfigGenerator.cpp
++++ b/RuntimeManager/ralf/RalfOCIConfigGenerator.cpp
+@@ -24,6 +24,7 @@
+ #include "OCISpecConstants.h"
+ #include "NetworkConfigurationHelper.h"
+ #include <fstream>
++#include <sys/stat.h>
+ 
+ #define PERSIST_STORAGE_PATH "/data"
+ 
+@@ -89,6 +90,39 @@ namespace ralf
+         addLogNameToOCIConfig(ociConfigRootNode, config.mAppStorageInfo.path, config.mAppId);
+         // Add Timezone info
+         addTimezoneInfo(ociConfigRootNode);
++
++        // Gateway is optional. Only expose an existing Unix socket to the container.
++        // Recreate the container if the socket appears later or its inode changes.
++        constexpr const char* eyilSocketPath = "/tmp/app-eyil-gateway.ipc";
++        struct stat eyilSocket {};
++        if (stat(eyilSocketPath, &eyilSocket) == 0 && S_ISSOCK(eyilSocket.st_mode))
++        {
++            Json::Value mount(Json::objectValue);
++            mount["source"] = eyilSocketPath;
++            mount["destination"] = eyilSocketPath;
++            mount["type"] = "bind";
++            for (const auto* option : {"bind", "ro", "nosuid", "nodev", "noexec"})
++            {
++                mount["options"].append(option);
++            }
++            ociConfigRootNode["mounts"].append(mount);
++        }
++
++#ifdef RDK_APPMANAGERS_DEBUG
++        constexpr const char* eyilClientPath = "/usr/bin/CryptoTestClient";
++        struct stat eyilClient {};
++        if (stat(eyilClientPath, &eyilClient) == 0 && S_ISREG(eyilClient.st_mode))
++        {
++            // The container supplies compatible libraries at their normal runtime paths.
++            Json::Value mount(Json::objectValue);
++            mount["source"] = eyilClientPath;
++            mount["destination"] = eyilClientPath;
++            mount["type"] = "bind";
++            for (const auto* option : {"bind", "ro", "nosuid", "nodev"})
++                mount["options"].append(option);
++            ociConfigRootNode["mounts"].append(mount);
++        }
++#endif
+         // Finally save the modified OCI config to file
+         return saveOCIConfigToFile(ociConfigRootNode, config.mUserId, config.mGroupId);
+     }
