@@ -11,13 +11,13 @@ inherit cmake pkgconfig
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-devicesettings;${CMF_GITHUB_SRC_URI_SUFFIX} \
            file://rdkservices.ini \
           "
-SRC_URI:vdevice_x86-64-mw = "git://github.com/adithv000/entservices-devicesettings.git;protocol=https;branch=topic/m7-release \
+SRC_URI:vdevice_x86-64-mw = "git://github.com/IshvarKR/entservices-devicesettings.git;protocol=https;branch=ds_display_host_combined \
            file://rdkservices.ini \
           "
 
 # Release version - 1.0.0
 SRCREV = "66032d32aed342f36b8cb1ab405b566cddf9c998"
-SRCREV:vdevice_x86-64-mw = "d6abcae90dbcd730ce381f5c3b9ab45ab220dd8e"
+SRCREV:vdevice_x86-64-mw = "325deeb208dd0f446b61359bd29ded637dd755dc"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 TOOLCHAIN = "gcc"
@@ -51,7 +51,7 @@ DEVICESETTINGS_DEPS = "iarmbus iarmmgrs devicesettings virtual/vendor-devicesett
 DEVICESETTINGS_DEPS:vdevice_x86-64-mw = "iarmbus entservices-helpers rdk-halif-aidl-mw libbinderrdk vdevice-noop"
 
 DEVICESETTINGS_RDEPS = "iarmbus devicesettings entservices-helpers"
-DEVICESETTINGS_RDEPS:vdevice_x86-64-mw = "iarmbus entservices-helpers libbinderrdk rdk-halif-aidl-mw-hdmiinput rdk-halif-aidl-mw-hdmioutput rdk-halif-aidl-mw-compositeinput rdk-halif-aidl-mw-planecontrol rdk-halif-aidl-mw-common vdevice-noop"
+DEVICESETTINGS_RDEPS:vdevice_x86-64-mw = "iarmbus entservices-helpers libbinderrdk rdk-halif-aidl-mw-hdmiinput rdk-halif-aidl-mw-hdmioutput rdk-halif-aidl-mw-compositeinput rdk-halif-aidl-mw-planecontrol rdk-halif-aidl-mw-panel rdk-halif-aidl-mw-videodecoder rdk-halif-aidl-mw-common vdevice-noop"
 
 PACKAGECONFIG[devicesettings]       = "-DPLUGIN_DEVICESETTINGS=ON,-DPLUGIN_DEVICESETTINGS=OFF,${DEVICESETTINGS_DEPS},${DEVICESETTINGS_RDEPS}"
 
@@ -62,6 +62,10 @@ EXTRA_OECMAKE:append:vdevice_x86-64-mw = " \
     -DHAL_AIDL_LIBRARY=${STAGING_LIBDIR}/mw/rdk-halif-aidl/libhdmiinput-v0.1.0.0-cpp.so \
     -DHDMIOUTPUT_AIDL_INCLUDE_DIR=${STAGING_INCDIR}/mw/hdmioutput/0.1.0.0/include \
     -DHDMIOUTPUT_AIDL_LIBRARY=${STAGING_LIBDIR}/mw/rdk-halif-aidl/libhdmioutput-v0.1.0.0-cpp.so \
+    -DPANEL_AIDL_INCLUDE_DIR=${STAGING_INCDIR}/mw/panel/0.1.0.0/include \
+    -DPANEL_AIDL_LIBRARY=${STAGING_LIBDIR}/mw/rdk-halif-aidl/libpanel-v0.1.0.0-cpp.so \
+    -DVIDEODECODER_AIDL_INCLUDE_DIR=${STAGING_INCDIR}/mw/videodecoder/0.2.0.1/include \
+    -DVIDEODECODER_AIDL_LIBRARY=${STAGING_LIBDIR}/mw/rdk-halif-aidl/libvideodecoder-v0.2.0.1-cpp.so \
     -DCOMPOSITEINPUT_AIDL_INCLUDE_DIR=${STAGING_INCDIR}/mw/compositeinput/0.2.0.0/include \
     -DCOMPOSITEINPUT_AIDL_LIBRARY=${STAGING_LIBDIR}/mw/rdk-halif-aidl/libcompositeinput-v0.2.0.0-cpp.so \
     -DPLANECONTROL_AIDL_INCLUDE_DIR=${STAGING_INCDIR}/mw/planecontrol/0.2.0.0/include \
@@ -103,12 +107,12 @@ do_configure:append:vdevice_x86-64-mw() {
     if [ ! -e "${STAGING_LIBDIR}/mw/rdk-halif-aidl/libhdmiinput-v0.1.0.0-cpp.so" ]; then
         bbfatal "Unable to locate staged libhdmiinput-v0.1.0.0-cpp.so under ${STAGING_LIBDIR}/mw/rdk-halif-aidl"
     fi
-    for component in hdmioutput/0.1.0.0 compositeinput/0.2.0.0 planecontrol/0.2.0.0; do
+    for component in hdmioutput/0.1.0.0 panel/0.1.0.0 videodecoder/0.2.0.1 compositeinput/0.2.0.0 planecontrol/0.2.0.0; do
         if [ ! -d "${STAGING_INCDIR}/mw/${component}/include" ]; then
             bbfatal "Unable to locate staged ${component} AIDL headers under ${STAGING_INCDIR}/mw"
         fi
     done
-    for library in libhdmioutput-v0.1.0.0-cpp.so libcompositeinput-v0.2.0.0-cpp.so libplanecontrol-v0.2.0.0-cpp.so; do
+    for library in libhdmioutput-v0.1.0.0-cpp.so libpanel-v0.1.0.0-cpp.so libvideodecoder-v0.2.0.1-cpp.so libcompositeinput-v0.2.0.0-cpp.so libplanecontrol-v0.2.0.0-cpp.so; do
         if [ ! -e "${STAGING_LIBDIR}/mw/rdk-halif-aidl/${library}" ]; then
             bbfatal "Unable to locate staged ${library} under ${STAGING_LIBDIR}/mw/rdk-halif-aidl"
         fi
