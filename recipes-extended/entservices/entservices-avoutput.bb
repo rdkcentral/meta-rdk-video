@@ -1,7 +1,7 @@
 SUMMARY = "ENTServices AVOutput plugin"
 LICENSE = "CLOSED"
 
-PV = "2.2.1"
+PV = "2.4.0"
 PR = "r0"
 
 S = "${WORKDIR}/git"
@@ -9,7 +9,7 @@ inherit cmake pkgconfig
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-avoutput;${CMF_GITHUB_SRC_URI_SUFFIX}"
 
-# Release version - 2.2.1
+# Release version - 2.4.0
 SRCREV = "${PV}"
 SRCREV:vdevice_x86-64-mw = "47c58d110dfcf2b1bf5a4ccd65a8e093a1526dcf"
 
@@ -25,9 +25,10 @@ EXTRA_OECMAKE:append:vdevice_x86-64-mw = " \
 
 DEPENDS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'RDKE_PLATFORM_TV', "tvsettings-hal-headers ", "", d)}"
 DEPENDS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'RDKE_PLATFORM_TV', "virtual/vendor-tvsettings-hal ", "", d)}"
-DEPENDS += "wpeframework wpeframework-tools-native entservices-apis boost devicesettings"
+
+DEPENDS += "wpeframework wpeframework-tools-native entservices-apis boost devicesettings entservices-helpers"
 DEPENDS:remove:vdevice_x86-64-mw = "devicesettings"
-DEPENDS:append:vdevice_x86-64-mw = " entservices-devicesettings entservices-helpers"
+DEPENDS:append:vdevice_x86-64-mw = " entservices-devicesettings"
 RDEPENDS:${PN} += "wpeframework devicesettings"
 RDEPENDS:${PN}:remove:vdevice_x86-64-mw = "devicesettings"
 RDEPENDS:${PN}:append:vdevice_x86-64-mw = " entservices-devicesettings entservices-helpers"
@@ -53,7 +54,7 @@ PACKAGECONFIG:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'RDKE_PLATFORM_
 
 PACKAGECONFIG[breakpadsupport]      = ",,breakpad-wrapper,breakpad-wrapper"
 PACKAGECONFIG[telemetrysupport]     = "-DBUILD_ENABLE_TELEMETRY_LOGGING=ON,,telemetry,telemetry"
-PACKAGECONFIG[avoutput]             = "-DPLUGIN_AVOUTPUT=ON -DAVOUTPUT_TV=true,,"
+PACKAGECONFIG[avoutput]             = "-DPLUGIN_AVOUTPUT=ON -DAVOUTPUT_TV=true,,entservices-helpers,entservices-helpers"
 
 EXTRA_OECMAKE += " \
     -DBUILD_REFERENCE=${SRCREV} \

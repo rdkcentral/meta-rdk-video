@@ -3,10 +3,10 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=70514b59ff7b36bbbc30d093c6814d8e"
 
 # To have a possibility to override SRC_URI later, we are introducing the following workaround:
-PV = "1.8.5"
+PV = "1.8.7"
 PR = "r0"
 
-SRCREV_rdkfw = "c8f18827a32e877527c57c9d62e08bb724d564d8"
+SRCREV_rdkfw = "7bfb35be7165e31345692122d1d9fee06b7273b7"
 SRC_URI = "${CMF_GITHUB_ROOT}/rdkfwupdater;${CMF_GITHUB_SRC_URI_SUFFIX};name=rdkfw"
 
 DEPENDS +=" cjson curl rdk-logger rbus"
