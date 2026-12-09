@@ -8,10 +8,10 @@ PR = "r1"
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig
 
-# Includes optional Eyil socket mounts and the development-client mount.
-SRCREV = "bb58850243688342b050344e5fe780215962dd9a"
+SRCREV = "97139c1115d27cc17385d5629d43225ba7a0d5a3"
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-appmanagers;${CMF_GITHUB_SRC_URI_SUFFIX}"
+SRC_URI += "file://0001-Mount-Eyil-Gateway-in-app-containers.patch"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 TOOLCHAIN = "gcc"

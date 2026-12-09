@@ -1,0 +1,22 @@
+Subject: [PATCH] RDKEMW-27976: Add the EyilGateway startup unit
+
+Activate the gateway once Thunder is ready.
+
+Upstream-Status: Pending
+
+diff --git a/wpeframework-eyilgateway.service b/wpeframework-eyilgateway.service
+new file mode 100644
+index 0000000..1935e12
+--- /dev/null
++++ b/wpeframework-eyilgateway.service
+@@ -0,0 +1,10 @@
++[Unit]
++Description=WPEFramework EyilGateway Initialiser
++Requires=wpeframework.service
++After=wpeframework.service
++ConditionPathExists=/tmp/wpeframeworkstarted
++
++[Service]
++Type=oneshot
++RemainAfterExit=yes
++ExecStart=/usr/bin/PluginActivator org.rdk.EyilGateway

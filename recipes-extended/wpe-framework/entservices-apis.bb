@@ -3,8 +3,7 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=d8927f3331d2b3e321b7dd1925166d25"
 PV = "5.0.5"
 PR = "r1"
-# topic/crypto adds ICrypto and its interface ID on top of the 4.3.5 API set.
-SRCREV_entservices-apis = "2a9f2a02d41dcbcfb85ff4eba09ba5a1ffe916cb"
+SRCREV_entservices-apis = "45a6c644db81cc64e728985098284b13b67334ef"
 
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
