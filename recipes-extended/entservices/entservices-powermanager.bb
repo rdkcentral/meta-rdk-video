@@ -13,7 +13,7 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-powermanager;${CMF_GITHUB_SRC_URI_SUFF
           "
 
 # Release version - 1.4.7.5
-SRCREV = "d0ad761b3ca404b75259c011d191269c72803ed5"
+SRCREV = "7eeb474d25e5ef1a4fbbe49c4c304f3c2d1e4914"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
