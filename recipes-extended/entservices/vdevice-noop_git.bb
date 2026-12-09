@@ -10,7 +10,7 @@ S = "${WORKDIR}/git"
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-hdmicecsource;${CMF_GITHUB_SRC_URI_SUFFIX}"
 
-SRCREV = "30e49c7001046dec498d4e777e66dfe113972d26"
+SRCREV = "a0ea12c6894ec2d3bd2d72abae6f3f01c0bf0e30"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
@@ -52,8 +52,8 @@ do_compile() {
     grep -q "dsVideoFormatUpdateCB_t" ${S}/stubs/dsVideoPort.h || \
         bbfatal "Incomplete dsVideoPort.h in vdevice-noop source revision"
 
-    ${CC} ${CFLAGS} -fPIC -shared \
-        -x c -I${S}/stubs \
+    ${CXX} ${CXXFLAGS} -fPIC -shared \
+        -I${S}/stubs \
         ${S}/stubs/dshal-stub.cpp \
         -o ${B}/libds-hal.so \
         -Wl,-z,nodelete \
