@@ -20,6 +20,9 @@ RDEPENDS:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'build_external_playe
 inherit pkgconfig
 inherit cmake
 
+# dump_syms is used to generate Breakpad .so.sym files for the debug symbols artifact
+DEPENDS += "breakpad-native"
+
 NO_RECOMMENDATIONS = "1"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
@@ -75,14 +78,25 @@ ARTIFACT_FILES_DIR = "${WORKDIR}/artifact-files"
 ARTIFACT_DIR = "${WORKDIR}/artifacts"
 ARTIFACT_NAME = "AAMP_${AAMP_ARTIFACTS_VERSION}.tgz"
 
-do_create_artifacts[cleandirs] = "${ARTIFACT_FILES_DIR} ${ARTIFACT_DIR}"
+# Directory to store debug symbols for artifacts
+DEBUG_ARTIFACT_FILES_DIR = "${WORKDIR}/debug-artifact-files"
+DEBUG_ARTIFACT_DIR = "${WORKDIR}/debug-artifacts"
+DEBUG_ARTIFACT_NAME = "AAMP_${AAMP_ARTIFACTS_VERSION}_debug-symbols.tgz"
+
+# Generate Breakpad symbol files (<lib>.so.sym) for every .so found under $1 into $2
+generate_breakpad_symbols() {
+    for lib in $(find "$1" -type f -name "*.so"); do
+        bbnote "Dumping symbols from $lib"
+        dump_syms "$lib" > "$2/$(basename $lib).sym" \
+            || bbfatal "dump_syms failed for $lib"
+    done
+}
+
+do_create_artifacts[cleandirs] = "${ARTIFACT_FILES_DIR} ${ARTIFACT_DIR} ${DEBUG_ARTIFACT_FILES_DIR} ${DEBUG_ARTIFACT_DIR}"
 do_create_artifacts[vardepsexclude] += "DATETIME"
 
 do_create_artifacts() {
-    if [ "${PLATFORM_PATH}" = "unknown" ]; then
-        echo "Skipping artifact creation for unknown platform [MACHINE=${MACHINE}]"
-        return 0
-    fi
+    echo "Creating artifacts for ${PLATFORM_PATH} [MACHINE=${MACHINE}]"
 
     # Create all required directories
     mkdir -p ${ARTIFACT_FILES_DIR}/${libdir}
@@ -127,6 +141,16 @@ do_create_artifacts() {
         cp -Lv ${D}${libdir}/gstreamer-1.0/*.so ${ARTIFACT_FILES_DIR}/${libdir}/gstreamer-1.0/ 2>/dev/null || echo "No .so files in ${D}${libdir}/gstreamer-1.0/"
     fi
 
+    # Must run before stripping, dump_syms needs the unstripped binaries
+    generate_breakpad_symbols ${ARTIFACT_FILES_DIR} ${DEBUG_ARTIFACT_FILES_DIR}
+
+    if find "${DEBUG_ARTIFACT_FILES_DIR}" -type f -name "*.sym" -print -quit | grep -q .; then
+        tar -czf "${DEBUG_ARTIFACT_DIR}/${DEBUG_ARTIFACT_NAME}" \
+            -C "${DEBUG_ARTIFACT_FILES_DIR}" .
+    else
+        echo "No AAMP .so files found; skipping debug symbols archive"
+    fi
+
     # Strip all binaries in the artifact-files directory
     echo "Stripping binaries in artifact-files directory..."
     find ${ARTIFACT_FILES_DIR} -type f -name "*.so" | xargs ${STRIP} --strip-all 2>/dev/null || true
@@ -137,14 +161,13 @@ do_create_artifacts() {
     # Package into ARTIFACT_NAME
     echo "Packaging artifacts into ${ARTIFACT_DIR}/${ARTIFACT_NAME}"
     tar -cvzf ${ARTIFACT_DIR}/${ARTIFACT_NAME} -C ${ARTIFACT_FILES_DIR} .
-
-    # Deploy ARTIFACT_NAME
-    mkdir -p ${DEPLOY_DIR_IMAGE}/AAMP_artifacts
-    cp ${ARTIFACT_DIR}/${ARTIFACT_NAME} ${DEPLOY_DIR_IMAGE}/AAMP_artifacts/
 }
 
 do_deploy_artifacts() {
     if [ -f ${ARTIFACT_DIR}/${ARTIFACT_NAME} ]; then
+        mkdir -p ${DEPLOY_DIR_IMAGE}/AAMP_artifacts
+        cp -v ${ARTIFACT_DIR}/${ARTIFACT_NAME} ${DEPLOY_DIR_IMAGE}/AAMP_artifacts/
+
         mkdir -p ${DEPLOY_DIR_WGT}/AAMP_artifacts
         cp -v ${ARTIFACT_DIR}/${ARTIFACT_NAME} ${DEPLOY_DIR_WGT}/AAMP_artifacts/
         echo "Copied ${ARTIFACT_DIR}/${ARTIFACT_NAME} to ${DEPLOY_DIR_WGT}/AAMP_artifacts"
@@ -153,5 +176,20 @@ do_deploy_artifacts() {
     fi
 }
 
+do_deploy_debug_artifacts() {
+    if [ -f "${DEBUG_ARTIFACT_DIR}/${DEBUG_ARTIFACT_NAME}" ]; then
+        mkdir -p "${DEPLOY_DIR_IMAGE}/AAMP_debug_symbols"
+        cp -v "${DEBUG_ARTIFACT_DIR}/${DEBUG_ARTIFACT_NAME}" \
+            "${DEPLOY_DIR_IMAGE}/AAMP_debug_symbols/"
+
+        mkdir -p "${DEPLOY_DIR_WGT}/AAMP_debug_symbols"
+        cp -v "${DEBUG_ARTIFACT_DIR}/${DEBUG_ARTIFACT_NAME}" \
+            "${DEPLOY_DIR_WGT}/AAMP_debug_symbols/"
+    else
+        echo "Debug-symbol artifact not present! Skipping this operation"
+    fi
+}
+
 addtask do_create_artifacts after do_install before do_package
+addtask do_deploy_debug_artifacts after do_create_artifacts before do_package
 addtask do_deploy_artifacts after do_create_artifacts before do_package
