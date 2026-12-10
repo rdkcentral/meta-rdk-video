@@ -12,7 +12,7 @@ PV = "1.1.14"
 PR = "r0"
 
 SRC_URI = "https://github.com/rdkcentral/firebolt-cpp-transport/releases/download/v${PV}/firebolt-cpp-transport-${PV}.tar.gz"
-SRC_URI[sha256sum] = "bfa1e832aba0d51b528bc45f55d668d0925708c772f1f0d7655983bab259372d"
+SRC_URI[sha256sum] = "3038dbc56e3e0a38f58fe4d1eb1383ae0d31cc12c3354109fd8481a91f407497"
 S = "${WORKDIR}/firebolt-cpp-transport-${PV}"
 
 DEPENDS = "nlohmann-json websocketpp boost"
