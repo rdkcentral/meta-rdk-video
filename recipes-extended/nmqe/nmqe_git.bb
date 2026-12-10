@@ -14,7 +14,7 @@ PV = "0.1.0+git${SRCPV}"
 PR = "r0"
 
 NMQE_GIT_URI ?= "git://git@github.com/rdk-e/native-media-over-quic-engine.git"
-NMQE_BRANCH ?= "feature/VPAAMP-1892_JS"
+NMQE_BRANCH ?= "feature/better_live_latency"
 # Follow the remote branch tip for POC development; override with a SHA to pin a build.
 NMQE_SRCREV ?= "${AUTOREV}"
 # Mp4Demux::SetFallbackTimeScale exists only on dev_sprint_25_2, not on develop.
