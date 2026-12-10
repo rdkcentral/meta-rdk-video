@@ -28,8 +28,10 @@ CXXFLAGS += "-DUSE_THUNDER_COMMUNICATION"
 EXTRA_OECMAKE += " \
     -DBUILD_REFERENCE=${SRCREV} \
     -DBUILD_SHARED_LIBS=ON \
-    -DENABLE_OPENTELEMETRY=ON \
 "
+
+# Thunder OpenTelemetry (opentelemetry-cpp) is not available on every platform
+EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', '-DENABLE_OPENTELEMETRY=ON', '-DENABLE_OPENTELEMETRY=OFF', d)}"
 
 # ----------------------------------------------------------------------------
 
@@ -51,8 +53,8 @@ FILES:${PN} += " \
     ${libdir}/*.so \
     ${includedir}/wpeframework/helpers/* \
     ${libdir}/cmake/WPEFrameworkHelpers/* \
-    ${sysconfdir}/WPEFramework/opentelemetry.json \
 "
+FILES:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', '${sysconfdir}/WPEFramework/opentelemetry.json', '', d)}"
 
 INSANE_SKIP:${PN} += "libdir staticdev dev-so"
 INSANE_SKIP:${PN}-dbg += "libdir"
