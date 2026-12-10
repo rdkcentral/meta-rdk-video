@@ -13,7 +13,7 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-frontpanel;${CMF_GITHUB_SRC_URI_SUFFIX
           "
 
 # Release version - 2.0.1
-SRCREV = "5afd8427ea98abe40abf6f4d4e2e5773800c80e0"
+SRCREV = "194e1b998a6be0fc26f55ce71be83e8ce4e4c931"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 TOOLCHAIN = "gcc"
