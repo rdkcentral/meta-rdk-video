@@ -31,6 +31,8 @@ EXTRA_OECMAKE += " ${@bb.utils.contains("IMAGE_FEATURES", "prod", "-DRIALTO_BUIL
 
 PACKAGES =+ "${PN}-client ${PN}-server ${PN}-servermanager-lib ${PN}-servermanager ${PN}-client-dev ${PN}-server-dev ${PN}-servermanager-lib-dev ${PN}-servermanager-dev "
 
+PACKAGES =+ "${PN}-client-dbg ${PN}-server-dbg ${PN}-servermanager-lib-dbg ${PN}-servermanager-dbg "
+
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 PACKAGECONFIG[server] = "-DENABLE_SERVER=ON,-DENABLE_SERVER=OFF,wpeframework-clientlibraries gstreamer1.0 gstreamer1.0-plugins-base glib-2.0 virtual/vendor-rdk-gstreamer-utils-platform rdk-gstreamer-utils"
 PACKAGECONFIG[servermanager] = "-DENABLE_SERVER_MANAGER=ON,-DENABLE_SERVER_MANAGER=OFF,mongoose,"
@@ -52,6 +54,11 @@ FILES:${PN}-servermanager-lib += "${libdir}/libRialtoServerManager.so.*"
 FILES:${PN}-client-dev += " ${libdir}/libRialtoClient.so"
 FILES:${PN}-servermanager-lib-dev += " ${includedir}/rialto ${libdir}/libRialtoServerManager.so"
 
+FILES:${PN}-client-dbg += "${libdir}/.debug/libRialtoClient.so*"
+FILES:${PN}-server-dbg += "${bindir}/.debug/RialtoServer"
+FILES:${PN}-servermanager-dbg += "${bindir}/.debug/RialtoServerManagerSim"
+FILES:${PN}-servermanager-lib-dbg += "${libdir}/.debug/libRialtoServerManager.so*"
+
 REQUIRED_DISTRO_FEATURES = "enable_rialto"
 
 #Needed for Kirkstone packagegroup error
@@ -66,3 +73,33 @@ DEBIAN_NOAUTONAME_${PN}-client = "1"
 DEBIAN_NOAUTONAME_${PN}-server = "1"
 DEBIAN_NOAUTONAME_${PN}-servermanager-lib = "1"
 DEBIAN_NOAUTONAME_${PN}-servermanager = "1"
+
+
+
+
+DEPENDS:append = " jsoncpp"
+
+RIALTO_EXTRA_ENV_VARIABLES ?= ""
+
+RIALTO_ENV_VARIABLES:append = '\
+\"XDG_RUNTIME_DIR=/tmp\", \
+\"GST_REGISTRY=/tmp/rialto-server-gstreamer-cache.bin\", \
+\"WESTEROS_SINK_USE_ESSRMGR=1\"\
+${@get_extra_env_variables(d)}'
+
+EXTRA_OECMAKE:append = ' \
+-DRIALTO_ENABLE_CONFIG_FILE=1 \
+-DRIALTO_CONFIG_FILE_DIR=/etc \
+-DSTARTUP_TIMEOUT_MS=4000 \
+-DNUM_OF_PRELOADED_SERVERS=1 \
+-DENVIRONMENT_VARIABLES="${RIALTO_ENV_VARIABLES}"'
+
+FILES:${PN}-servermanager-lib += "/etc/rialto-config.json"
+
+def get_extra_env_variables(d):
+    rialto_extra_env_variables = (d.getVar('RIALTO_EXTRA_ENV_VARIABLES') or '').strip()
+
+    if rialto_extra_env_variables:
+        rialto_extra_env_variables = ', ' + rialto_extra_env_variables
+
+    return rialto_extra_env_variables
