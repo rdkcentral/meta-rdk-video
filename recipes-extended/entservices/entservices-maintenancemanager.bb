@@ -8,7 +8,7 @@ inherit cmake pkgconfig syslog-ng-config-gen logrotate_config
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-maintenancemanager;${CMF_GITHUB_SRC_URI_SUFFIX} \
           "
 
-PV = "1.16.3"
+PV = "1.16.4"
 PR = "r0"
 SRCREV = "${PV}"
 
