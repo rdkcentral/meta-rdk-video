@@ -24,10 +24,12 @@ EYILGATEWAY_WORKERS ?= "4"
 # Remove dev-tools from PACKAGECONFIG to disable both after integration.
 PACKAGECONFIG ??= "dev-tools"
 PACKAGECONFIG[dev-tools] = "-DBUILD_EYIL_DEV_TOOLS=ON,-DBUILD_EYIL_DEV_TOOLS=OFF"
+# External diagnostics can use the client SDK independently of the bundled test plugins.
+PACKAGECONFIG[client-sdk] = ",,"
 
 EXTRA_OECMAKE += " \
     -DPLUGIN_EYILGATEWAY=ON \
-    -DBUILD_EYILCLIENT=${@bb.utils.contains('PACKAGECONFIG', 'dev-tools', 'ON', 'OFF', d)} \
+    -DBUILD_EYILCLIENT=${@bb.utils.contains_any('PACKAGECONFIG', 'client-sdk dev-tools', 'ON', 'OFF', d)} \
     -DBUILD_TESTING=OFF \
     -DENABLE_COVERAGE=OFF \
     -DPLUGIN_EYILGATEWAY_AUTOSTART=false \
@@ -69,9 +71,9 @@ FILES:${PN}-tools = "${bindir}/CryptoTestClient \
 # Host SDK metadata is separate from the runtime plugin and libraries.
 FILES:${PN}-dev += "${includedir}/eyilprotocol ${datadir}/eyil/proto \
                     ${libdir}/cmake/EyilProtocol"
-FILES:${PN}-dev:append = "${@bb.utils.contains('PACKAGECONFIG', 'dev-tools', ' ${includedir}/eyilclient/EyilClient.h ${libdir}/cmake/EyilClient ${libdir}/pkgconfig/eyilclient.pc', '', d)}"
+FILES:${PN}-dev:append = "${@bb.utils.contains_any('PACKAGECONFIG', 'client-sdk dev-tools', ' ${includedir}/eyilclient/EyilClient.h ${libdir}/cmake/EyilClient ${libdir}/pkgconfig/eyilclient.pc', '', d)}"
 RDEPENDS:${PN}-dev += "${PN}-protocol (= ${EXTENDPKGV}) protobuf-dev"
-RDEPENDS:${PN}-dev:append = "${@bb.utils.contains('PACKAGECONFIG', 'dev-tools', ' ${PN}-client', '', d)}"
+RDEPENDS:${PN}-dev:append = "${@bb.utils.contains_any('PACKAGECONFIG', 'client-sdk dev-tools', ' ${PN}-client', '', d)}"
 # The production plugin uses the host protocol, not the application client.
 # Client libraries for Bolt containers are provided by meta-bolt-distro.
 RDEPENDS:${PN} += "wpeframework entservices-apis ${PN}-protocol (= ${EXTENDPKGV})"
