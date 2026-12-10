@@ -14,10 +14,7 @@ S = "${WORKDIR}/git"
 
 inherit systemd syslog-ng-config-gen logrotate_config
 SYSLOG-NG_FILTER = " systemd dropbear update-device-details applications vitalprocess-info iptables mount_log messages zram"
-SYSLOG-NG_FILTER:append = " ConnectionStats systemd_timesyncd"
-SYSLOG-NG_SERVICE_ConnectionStats = "network-connection-stats.service"
-SYSLOG-NG_DESTINATION_ConnectionStats = "ConnectionStats.txt"
-SYSLOG-NG_LOGRATE_ConnectionStats = "low"
+SYSLOG-NG_FILTER:append = " systemd_timesyncd"
 SYSLOG-NG_SERVICE_systemd_timesyncd = "systemd-timesyncd.service"
 SYSLOG-NG_DESTINATION_systemd_timesyncd = "ntp.log"
 SYSLOG-NG_LOGRATE_systemd_timesyncd = "medium"
@@ -113,8 +110,6 @@ do_install() {
 	    install -m 0644 ${S}/systemd_units/ntp-event.service ${D}${systemd_unitdir}/system
 	    install -m 0644 ${S}/systemd_units/ntp-event.path ${D}${systemd_unitdir}/system
 	    install -m 0644 ${S}/systemd_units/dropbear.service ${D}${systemd_unitdir}/system
-        install -m 0644 ${S}/systemd_units/network-connection-stats.service ${D}${systemd_unitdir}/system
-        install -m 0644 ${S}/systemd_units/network-connection-stats.timer ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/systemd_units/NM_Bootstrap.service ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/systemd_units/zram.service ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/systemd_units/notify-network-ready.service ${D}${systemd_unitdir}/system
@@ -270,8 +265,6 @@ SYSTEMD_SERVICE:${PN} += "restart-parodus.path"
 SYSTEMD_SERVICE:${PN} += "restart-parodus.service"
 SYSTEMD_SERVICE:${PN} += "ntp-event.service"
 SYSTEMD_SERVICE:${PN} += "ntp-event.path"
-SYSTEMD_SERVICE:${PN} += "network-connection-stats.service"
-SYSTEMD_SERVICE:${PN} += "network-connection-stats.timer"
 SYSTEMD_SERVICE:${PN} += "NM_Bootstrap.service"
 SYSTEMD_SERVICE:${PN} += "zram.service"
 SYSTEMD_SERVICE:${PN} += "network-up.path"
