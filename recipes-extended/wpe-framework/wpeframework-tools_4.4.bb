@@ -11,7 +11,7 @@ S = "${WORKDIR}/git"
 
 SRC_URI = "git://github.com/rdkcentral/ThunderTools.git;protocol=https;branch=R4_4-RDK"
 
-SRCREV = "991ae355103082667b953c580724bd1a8060c895"
+SRCREV = "062634ddc942ca663fe50029d00978f513213ac7"
 
 inherit cmake pkgconfig python3native
 
