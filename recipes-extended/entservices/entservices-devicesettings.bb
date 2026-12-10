@@ -13,7 +13,7 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-devicesettings;${CMF_GITHUB_SRC_URI_SU
           "
 
 # Release version - 1.0.11
-SRCREV = "ca972a8874373bf0e1f1c5e08ac797d0866ee92e"
+SRCREV = "c7dc57f5cb2388fe17fabd4d6e12b94a7124bc06"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 TOOLCHAIN = "gcc"
