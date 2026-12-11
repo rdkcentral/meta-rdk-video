@@ -238,7 +238,7 @@ do_install() {
         install -d ${D}${systemd_unitdir}/system/NetworkManager.service.d
         install -m 0755 ${S}/systemd_units/NetworkManager_ecfs.conf ${D}${systemd_unitdir}/system/NetworkManager.service.d
 
-		install -m 0755 ${S}/lib/rdk/lib/rdk/miracast_firewall.sh ${D}${base_libdir}/rdk/
+		install -m 0755 ${S}/lib/rdk/lib/rdk/miracast_firewall.sh ${D}${base_libdir}/rdk/miracast_firewall.sh
 }
 
 do_install:append:rdkstb() {
