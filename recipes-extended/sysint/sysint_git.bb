@@ -5,10 +5,10 @@ LICENSE = "Apache-2.0 & BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=f36198fb804ffbe39b5b2c336ceef9f8"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
-PV = "6.1.0"
+PV = "6.2.2"
 PR = "r0"
 
-SRCREV = "a4fe0337cdac4d24b4b519c9a64f8f9be0af8492"
+SRCREV = "96b744973c67422f390ef5d1aabaae71c421f237"
 SRC_URI = "${CMF_GITHUB_ROOT}/sysint;${CMF_GITHUB_SRC_URI_SUFFIX};module=.;name=sysint"
 S = "${WORKDIR}/git"
 
@@ -237,8 +237,6 @@ do_install() {
         rm ${D}${base_libdir}/rdk/NM_preDown.sh
         install -d ${D}${systemd_unitdir}/system/NetworkManager.service.d
         install -m 0755 ${S}/systemd_units/NetworkManager_ecfs.conf ${D}${systemd_unitdir}/system/NetworkManager.service.d
-
-		install -m 0755 ${S}/lib/rdk/lib/rdk/miracast_firewall.sh ${D}${base_libdir}/rdk/miracast_firewall.sh
 }
 
 do_install:append:rdkstb() {
