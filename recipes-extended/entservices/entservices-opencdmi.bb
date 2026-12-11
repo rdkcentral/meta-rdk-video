@@ -23,9 +23,8 @@ DISTRO_FEATURES_CHECK = "wpe_r4_4 wpe_r4"
 EXTRA_OECMAKE += "${@bb.utils.contains_any('DISTRO_FEATURES', '${DISTRO_FEATURES_CHECK}', ' -DUSE_THUNDER_R4=ON', '', d)}"
 
 EXTRA_OECMAKE += " -DENABLE_RFC_MANAGER=ON"
-EXTRA_OECMAKE += "-DENABLE_OCDM_RDKPERF=ON"
 
-DEPENDS += "wpeframework wpeframework-tools-native entservices-apis entservices-helpers gstreamer1.0 rdkperf"
+DEPENDS += "wpeframework wpeframework-tools-native entservices-apis entservices-helpers gstreamer1.0"
 RDEPENDS:${PN} += "wpeframework"
 
 TARGET_LDFLAGS += " -Wl,--no-as-needed -ltelemetry_msgsender -Wl,--as-needed "
@@ -59,6 +58,7 @@ WPE_CDMI_ADAPTER_IMPL = "${@get_cdmi_adapter(d)}"
 PACKAGECONFIG ?= " breakpadsupport \
     telemetrysupport \
     ${@bb.utils.contains('DISTRO_FEATURES', 'opencdm', 'opencdmi ${WPE_CDMI_ADAPTER_IMPL}', '', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'opencdm', 'rdkperf', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'playready_nexus_svp',  'opencdmi_prnx_svp', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'widevine_nexus_svp',   'opencdmi_wv_svp', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'clearkey',             'opencdmi_ck', '', d)} \
@@ -81,6 +81,7 @@ EXTRA_OECMAKE += "${@bb.utils.contains("BUILD_VARIANT", "debug", "-DPLUGIN_BUILD
 
 PACKAGECONFIG[breakpadsupport]      = ",,breakpad-wrapper,breakpad-wrapper"
 PACKAGECONFIG[telemetrysupport]     = "-DBUILD_ENABLE_TELEMETRY_LOGGING=ON,,telemetry,telemetry"
+PACKAGECONFIG[rdkperf]              = "-DENABLE_OCDM_RDKPERF=ON,-DENABLE_OCDM_RDKPERF=OFF,rdkperf,rdkperf"
 
 # Override include/ocdm.inc to avoid pulling wpeframework-clientlibraries; libocdm.so is now built here.
 PACKAGECONFIG[opencdmi]             = "-DPLUGIN_OPENCDMI=ON -DPLUGIN_OPENCDMI_AUTOSTART=true -DPLUGIN_OPENCDMI_MODE=Local,,,"
