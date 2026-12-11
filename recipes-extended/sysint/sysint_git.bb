@@ -5,10 +5,10 @@ LICENSE = "Apache-2.0 & BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=f36198fb804ffbe39b5b2c336ceef9f8"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
-PV = "6.1.0"
+PV = "6.1.1"
 PR = "r0"
 
-SRCREV = "f1c9e3a06ac17679161e4515065f9c76b05e43b9"
+SRCREV = "4ad962fc00baa663ed7e987a8bcd0ebf6c8aaada"
 SRC_URI = "${CMF_GITHUB_ROOT}/sysint;${CMF_GITHUB_SRC_URI_SUFFIX};module=.;name=sysint"
 S = "${WORKDIR}/git"
 
