@@ -3,7 +3,7 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=d8927f3331d2b3e321b7dd1925166d25"
 PV = "5.0.5"
 PR = "r0"
-SRCREV_entservices-apis = "8dca9537302c24ed849855c31d2bcbea0583b6e3"
+SRCREV_entservices-apis = "eae43aabaca225effacfd2fee2cecc5a16791820"
 
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
