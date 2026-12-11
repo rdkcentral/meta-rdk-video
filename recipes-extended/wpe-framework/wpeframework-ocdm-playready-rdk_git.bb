@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=19a2b3c39737289f92c7991b16599360"
 include recipes-extended/wpe-framework/include/wpeframework-plugins.inc
 
 PR = "r0"
-PV = "1.2.0"
+PV = "1.3.0"
 
 DEPENDS += "  wpeframework wpeframework-clientlibraries wpeframework-tools-native entservices-apis"
 DEPENDS += "  gst-svp-ext gstreamer1.0"
@@ -26,8 +26,8 @@ TOOLCHAIN = "gcc"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
 SRC_URI = "git://github.com/rdkcentral/playready-rdk.git;${CMF_GITHUB_SRC_URI_SUFFIX};name=pr-source"
-# TAG version 1.2.0
-SRCREV = "4bfcfad26afb502eb5e1a28608786d0b6b1ff91e"
+# TAG version 1.3.0
+SRCREV = "2d2f3f026abb407172db00721710e817d1d40873"
 SRCREV_FORMAT = "pr-source pr-header"
 S = "${WORKDIR}/git"
 
