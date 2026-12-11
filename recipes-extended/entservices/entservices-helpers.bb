@@ -32,6 +32,9 @@ EXTRA_OECMAKE += " \
 
 ALLOW_EMPTY:${PN} = "1"
 
+# Thunder OpenTelemetry (opentelemetry-cpp) is not available on every platform
+EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', '-DENABLE_OPENTELEMETRY=ON', '-DENABLE_OPENTELEMETRY=OFF', d)}"
+
 # ----------------------------------------------------------------------------
 
 PACKAGECONFIG ?= "helpers"
@@ -53,6 +56,7 @@ FILES:${PN} += " \
     ${includedir}/wpeframework/helpers/* \
     ${libdir}/cmake/WPEFrameworkHelpers/* \
 "
+FILES:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', '${sysconfdir}/WPEFramework/opentelemetry.json', '', d)}"
 
 INSANE_SKIP:${PN} += "libdir staticdev dev-so"
 INSANE_SKIP:${PN}-dbg += "libdir"
