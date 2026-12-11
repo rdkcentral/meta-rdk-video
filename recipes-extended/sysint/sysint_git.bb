@@ -8,16 +8,13 @@ PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 PV = "6.1.0"
 PR = "r0"
 
-SRCREV = "f1c9e3a06ac17679161e4515065f9c76b05e43b9"
+SRCREV = "e4b5c578102976bc18fad058fd68daf205bdeaa1"
 SRC_URI = "${CMF_GITHUB_ROOT}/sysint;${CMF_GITHUB_SRC_URI_SUFFIX};module=.;name=sysint"
 S = "${WORKDIR}/git"
 
 inherit systemd syslog-ng-config-gen logrotate_config
 SYSLOG-NG_FILTER = " systemd dropbear update-device-details applications vitalprocess-info iptables mount_log messages zram"
-SYSLOG-NG_FILTER:append = " ConnectionStats systemd_timesyncd"
-SYSLOG-NG_SERVICE_ConnectionStats = "network-connection-stats.service"
-SYSLOG-NG_DESTINATION_ConnectionStats = "ConnectionStats.txt"
-SYSLOG-NG_LOGRATE_ConnectionStats = "low"
+SYSLOG-NG_FILTER:append = " systemd_timesyncd"
 SYSLOG-NG_SERVICE_systemd_timesyncd = "systemd-timesyncd.service"
 SYSLOG-NG_DESTINATION_systemd_timesyncd = "ntp.log"
 SYSLOG-NG_LOGRATE_systemd_timesyncd = "medium"
@@ -113,9 +110,6 @@ do_install() {
 	    install -m 0644 ${S}/systemd_units/ntp-event.service ${D}${systemd_unitdir}/system
 	    install -m 0644 ${S}/systemd_units/ntp-event.path ${D}${systemd_unitdir}/system
 	    install -m 0644 ${S}/systemd_units/dropbear.service ${D}${systemd_unitdir}/system
-        install -m 0644 ${S}/systemd_units/network-connection-stats.service ${D}${systemd_unitdir}/system
-        install -m 0644 ${S}/systemd_units/network-connection-stats.timer ${D}${systemd_unitdir}/system
-        install -m 0644 ${S}/systemd_units/NM_Bootstrap.service ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/systemd_units/zram.service ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/systemd_units/notify-network-ready.service ${D}${systemd_unitdir}/system
 
@@ -222,31 +216,13 @@ do_install() {
         mv ${D}${base_libdir}/rdk/init-zram.sh ${D}${base_libdir}/rdk/init-zram_generic.sh
         mv ${D}${sysconfdir}/common.properties ${D}${sysconfdir}/common-generic.properties
 
-	    # For NetworkManager
-	    install -d ${D}${sysconfdir}/NetworkManager
-	    install -d ${D}${sysconfdir}/NetworkManager/conf.d
-        install -d ${D}${sysconfdir}/NetworkManager/dnsmasq.d
-	    install -d ${D}${sysconfdir}/NetworkManager/dispatcher.d
-	    install -d ${D}${sysconfdir}/NetworkManager/dispatcher.d/pre-down.d
-	    install -m 0755 ${S}/lib/rdk/NM_Dispatcher.sh ${D}${sysconfdir}/NetworkManager/dispatcher.d
-	    install -m 0755 ${S}/lib/rdk/NM_preDown.sh ${D}${sysconfdir}/NetworkManager/dispatcher.d/pre-down.d
-	    install -m 0755 ${S}/etc/10-unmanaged-devices ${D}${sysconfdir}/NetworkManager/conf.d/10-unmanaged-devices.conf
-        install -m 0755 ${S}/etc/dnsmasq-dobby.conf ${D}${sysconfdir}/NetworkManager/dnsmasq.d/dnsmasq-dobby.conf
-        rm ${D}${sysconfdir}/dnsmasq-dobby.conf
-        rm ${D}${base_libdir}/rdk/NM_Dispatcher.sh
-        rm ${D}${base_libdir}/rdk/NM_preDown.sh
-        install -d ${D}${systemd_unitdir}/system/NetworkManager.service.d
-        install -m 0755 ${S}/systemd_units/NetworkManager_ecfs.conf ${D}${systemd_unitdir}/system/NetworkManager.service.d
 }
 
 do_install:append:rdkstb() {
         install -m 0755 ${S}/lib/rdk/heap-usage-stats.sh ${D}/lib/rdk/heap-usage-stats.sh
-        install -m 0644 ${S}/systemd_units/usbmodule-whitelist.service ${D}${systemd_unitdir}/system
-        install -m 0755 ${S}/lib/rdk/usbmodule-whitelist.sh ${D}${base_libdir}/rdk/
         install -m 0644 ${S}/systemd_units/disk-check-sdcard.service ${D}${systemd_unitdir}/system/disk-check.service
 }
 
-SYSTEMD_SERVICE:${PN}:append:rdkstb = " usbmodule-whitelist.service"
 SYSTEMD_SERVICE:${PN} += "log-rdk-start.service"
 SYSTEMD_SERVICE:${PN} += "previous-log-backup.service"
 SYSTEMD_SERVICE:${PN} += "vitalprocess-info.timer"
@@ -270,9 +246,6 @@ SYSTEMD_SERVICE:${PN} += "restart-parodus.path"
 SYSTEMD_SERVICE:${PN} += "restart-parodus.service"
 SYSTEMD_SERVICE:${PN} += "ntp-event.service"
 SYSTEMD_SERVICE:${PN} += "ntp-event.path"
-SYSTEMD_SERVICE:${PN} += "network-connection-stats.service"
-SYSTEMD_SERVICE:${PN} += "network-connection-stats.timer"
-SYSTEMD_SERVICE:${PN} += "NM_Bootstrap.service"
 SYSTEMD_SERVICE:${PN} += "zram.service"
 SYSTEMD_SERVICE:${PN} += "network-up.path"
 SYSTEMD_SERVICE:${PN} += "network-up.timer"
@@ -291,6 +264,3 @@ FILES:${PN} += "${sysconfdir}/*"
 FILES:${PN} += "${base_bindir}/timestamp"
 FILES:${PN} += "${sbindir}/*"
 FILES:${PN} += " /HrvInitScripts/*"
-FILES:${PN} += "${sysconfdir}/NetworkManager/dispatcher.d/NM_Dispatcher.sh"
-FILES:${PN} += "${sysconfdir}/NetworkManager/dispatcher.d/pre-down.d/NM_preDown.sh"
-FILES:${PN} += "${sysconfdir}/NetworkManager/dnsmasq.d/dnsmasq-dobby.conf"

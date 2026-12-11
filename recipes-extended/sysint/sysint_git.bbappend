@@ -110,13 +110,6 @@ LOGROTATE_ROTATION_discoverV4Client = "3"
 LOGROTATE_SIZE_MEM_discoverV4Client = "1572864"
 LOGROTATE_ROTATION_MEM_discoverV4Client = "3"
 
-LOGROTATE_NAME = "ConnectionStats"
-LOGROTATE_LOGNAME_ConnectionStats = "ConnectionStats.txt"
-LOGROTATE_SIZE_ConnectionStats = "1572864"
-LOGROTATE_ROTATION_ConnectionStats = "3"
-LOGROTATE_SIZE_MEM_ConnectionStats = "1572864"
-LOGROTATE_ROTATION_MEM_ConnectionStats = "3"
-
 LOGROTATE_NAME = "syslog_fallback"
 LOGROTATE_LOGNAME_syslog_fallback="syslog_fallback.log"
 LOGROTATE_SIZE_syslog_fallback="1572864"
