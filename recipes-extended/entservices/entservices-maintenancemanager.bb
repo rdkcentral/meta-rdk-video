@@ -10,7 +10,7 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-maintenancemanager;${CMF_GITHUB_SRC_UR
 
 PV = "1.16.3"
 PR = "r0"
-SRCREV = "${PV}"
+SRCREV = "faf93600b3a65b1b994b6827429729ff11ec2854"
 
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
