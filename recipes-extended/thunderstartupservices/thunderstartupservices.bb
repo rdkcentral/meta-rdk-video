@@ -71,7 +71,7 @@ THUNDER_STARTUP_SERVICES:append = "\
     wpeframework-devicediagnostics.service \
     wpeframework-tools.service \
     wpeframework-devicesettings.service \
-    wpeframework-resourcemonitor.service \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'enable_resourcemonitor', ' wpeframework-resourcemonitor.service', '', d)} \
     "
 
 CONTROL_FILES = "\
