@@ -3,14 +3,14 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
 PV = "1.0.11"
-PR = "r0"
+PR = "r1"
 
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig
 
-SRC_URI = "${CMF_GITHUB_ROOT}/entservices-helpers;${CMF_GITHUB_SRC_URI_SUFFIX}"
+SRC_URI = "${CMF_GITHUB_ROOT}/entservices-helpers;${CMF_GITHUB_SRC_URI_SUFFIX};branch=topic/CPESP-10472"
 
-SRCREV = "${PV}"
+SRCREV = "8a44220b8af6bd45ad0785a7673eb9b2efcd3a1c"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
@@ -29,6 +29,8 @@ EXTRA_OECMAKE += " \
     -DBUILD_REFERENCE=${SRCREV} \
     -DBUILD_SHARED_LIBS=ON \
 "
+
+ALLOW_EMPTY:${PN} = "1"
 
 # ----------------------------------------------------------------------------
 
