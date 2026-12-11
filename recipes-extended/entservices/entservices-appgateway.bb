@@ -4,13 +4,13 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=af6837dbae6be5e19b54c9b43888caa3"
 
 PV = "1.8.0.0"
 PR = "r0"
-# Release version - 1.8.0.0
-SRCREV = "573d66017e756ea9c4a3ac03ce649eabc8417d10"
+# TEST ONLY: feature/RDKEMW-28021, not a release
+SRCREV = "a36cc6032b950a696401bd569e8752930c7cce92"
 
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig
 
-SRC_URI = "${CMF_GITHUB_ROOT}/entservices-appgateway;${CMF_GITHUB_SRC_URI_SUFFIX}"
+SRC_URI = "${CMF_GITHUB_ROOT}/entservices-appgateway;${CMF_GITHUB_SRC_URI_SUFFIX};branch=feature/RDKEMW-28021"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 TOOLCHAIN = "gcc"
