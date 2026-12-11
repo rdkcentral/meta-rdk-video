@@ -7,7 +7,8 @@ Wants=network-online.target
 Type=simple
 User=root
 SuccessExitStatus=SIGTERM
-ExecStart=/bin/sh -c 'ts=$$(date +%%Y%%m%%d_%%H%%M%%S); exec /usr/bin/tcpdump -i any -w /opt/logs/504_$$ts.pcap'
+ExecStartPre=/bin/mkdir -p /opt/logs/tcpdum
+ExecStart=/bin/sh -c 'ts=$$(date +%%Y%%m%%d_%%H%%M%%S); exec /usr/bin/tcpdump -i any -w /opt/logs/tcpdum/504_$$ts.pcap'
 StandardOutput=journal
 StandardError=journal
 
