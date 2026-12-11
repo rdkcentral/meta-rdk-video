@@ -6,7 +6,7 @@ detects the DOM events and provides the ARIA information to TTS"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-PV = "1.2.1"
+PV = "099d6620fff3105ba6e28eb0b974765c6d83a734"
 PR = "r0"
 
 SRCREV = "${PV}"
