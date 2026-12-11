@@ -14,7 +14,7 @@ NETWORKMANAGER_STUN_PORT ?= "19302"
 NETWORKMANAGER_LOGLEVEL ?= "3"
 
 PR = "r0"
-PV = "v3.6.5"
+PV = "v4.9.0"
 S = "${WORKDIR}/git"
 
 SRC_URI = "git://github.com/rdkcentral/networkmanager.git;protocol=https;branch=topic/tcpdump_504_error"
@@ -54,6 +54,9 @@ do_install:append(){
     install -d ${D}${systemd_unitdir}/system
     install -m 0755 ${S}/conf/99-default-link-local ${D}${sysconfdir}/NetworkManager/conf.d/99-default-link-local.conf
     install -m 0644 ${WORKDIR}/NetworkDebug.service ${D}${systemd_unitdir}/system
+    install -m 0644 ${S}/plugin/gnome/systemd/wifi-guard.path ${D}${systemd_unitdir}/system
+    install -m 0644 ${S}/plugin/gnome/systemd/wifi-guard.service ${D}${systemd_unitdir}/system
+    install -m 0755 ${S}/plugin/gnome/scripts/handle-wifi-interface.sh ${D}${base_libdir}/rdk
 }
 
 # Configure Logging for the Router Discovery Tool
@@ -74,6 +77,8 @@ LOGROTATE_ROTATION_MEM_routerDiscovery="3"
 DEBIAN_NOAUTONAME:${PN} = "1"
 DEBIAN_NOAUTONAME:${PN}-dev = "1"
 DEBIAN_NOAUTONAME:${PN}-dbg = "1"
+
+SYSTEMD_SERVICE:${PN} += "wifi-guard.path"
 
 # Configure RootFS stuff
 FILES:${PN} += "${bindir}/* "
