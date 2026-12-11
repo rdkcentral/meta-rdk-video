@@ -220,12 +220,9 @@ do_install() {
 
 do_install:append:rdkstb() {
         install -m 0755 ${S}/lib/rdk/heap-usage-stats.sh ${D}/lib/rdk/heap-usage-stats.sh
-        install -m 0644 ${S}/systemd_units/usbmodule-whitelist.service ${D}${systemd_unitdir}/system
-        install -m 0755 ${S}/lib/rdk/usbmodule-whitelist.sh ${D}${base_libdir}/rdk/
         install -m 0644 ${S}/systemd_units/disk-check-sdcard.service ${D}${systemd_unitdir}/system/disk-check.service
 }
 
-SYSTEMD_SERVICE:${PN}:append:rdkstb = " usbmodule-whitelist.service"
 SYSTEMD_SERVICE:${PN} += "log-rdk-start.service"
 SYSTEMD_SERVICE:${PN} += "previous-log-backup.service"
 SYSTEMD_SERVICE:${PN} += "vitalprocess-info.timer"
