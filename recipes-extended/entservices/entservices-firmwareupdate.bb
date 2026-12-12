@@ -11,7 +11,8 @@ inherit cmake pkgconfig syslog-ng-config-gen logrotate_config
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-firmwareupdate;${CMF_GITHUB_SRC_URI_SUFFIX} \
            "
 
-SRCREV = "${PV}"
+# Release version - 1.2.7
+SRCREV = "c5b7a8278fa082ae03c7fd328cc260ad85dd7e5c"
 
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
