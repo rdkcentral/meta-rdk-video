@@ -17,6 +17,8 @@ PR = "r0"
 PV = "5.0.0"
 S = "${WORKDIR}/git"
 
+
+
 SRC_URI = "git://github.com/rdkcentral/networkmanager.git;protocol=https;branch=main"
 
 SRCREV = "b4ba24d33f7a1da68c238d1b54d548816bbdbeb2"
