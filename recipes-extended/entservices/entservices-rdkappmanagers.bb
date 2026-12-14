@@ -20,7 +20,8 @@ EXTRA_OECMAKE += "${@bb.utils.contains_any('DISTRO_FEATURES', '${DISTRO_FEATURES
 EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'wpe_security_util_disable', ' -DDISABLE_SECURITY_TOKEN=ON', '', d)}"
 EXTRA_OECMAKE += " -DENABLE_RDKAPPMANAGERS_RUNTIMECONFIG=ON"
 
-EXTRA_OECMAKE += "${@bb.utils.contains_any('DISTRO_FEATURES', 'prodlog-variant prod-variant', '-DRDK_APPMANAGERS_DEBUG=OFF', '-DRDK_APPMANAGERS_DEBUG=ON', d)}"
+#EXTRA_OECMAKE += "${@bb.utils.contains_any('DISTRO_FEATURES', 'prodlog-variant prod-variant', '-DRDK_APPMANAGERS_DEBUG=OFF', '-DRDK_APPMANAGERS_DEBUG=ON', d)}"
+EXTRA_OECMAKE += " -DRDK_APPMANAGERS_DEBUG=ON"
 DEPENDS += "wpeframework wpeframework-tools-native wpeframework-clientlibraries"
 DEPENDS += "yaml-cpp"
 RDEPENDS:${PN} += "wpeframework"
