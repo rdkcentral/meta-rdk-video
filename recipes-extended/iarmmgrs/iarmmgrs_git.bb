@@ -131,17 +131,12 @@ CXXLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'RDKE_REGION_UK', '-DENABLE_
              bb.utils.contains('DISTRO_FEATURES', 'RDKE_PLATFORM_STB', '-DENABLE_FLEX2_RESOLUTION', \
              '', d), d), d), d), d)}"
 
-CFLAGS += " -DDSMGR_LOGGER_ENABLED"
-CXXLAGS += " -DDSMGR_LOGGER_ENABLED"
 LDFLAGS += " -lrdkloggers"
 
 DEVICESETTINGS_PLUGIN_ENABLED ?= "1"
 
 CFLAGS += "${@' -DDEVICESETTINGS_PLUGIN_ENABLED' if d.getVar('DEVICESETTINGS_PLUGIN_ENABLED') == '1' else ''}"
 CXXLAGS += "${@' -DDEVICESETTINGS_PLUGIN_ENABLED' if d.getVar('DEVICESETTINGS_PLUGIN_ENABLED') == '1' else ''}"
-
-# Plugin mode: dsmgr is a placeholder, no legacy DS libs needed
-DSMGR_DS_LIBS = "${@'' if d.getVar('DEVICESETTINGS_PLUGIN_ENABLED') == '1' else '-lds -lds-hal -ldshalsrv'}"
 
 EXTRA_OEMAKE += "-e MAKEFLAGS="
 
@@ -150,7 +145,6 @@ do_compile() {
     oe_runmake -B -C ${S}/utils/
     #LDFLAGS="-lsystemd ${LDFLAGS}" CFLAGS="-DENABLE_SD_NOTIFY ${CFLAGS}" oe_runmake -B -C ${S}/sysmgr/
     LDFLAGS="${LDFLAGS}" CFLAGS="-DENABLE_SD_NOTIFY ${CFLAGS}" oe_runmake -B -C ${S}/sysmgr/
-    CFLAGS=" ${CFLAGS}" LDFLAGS="${DSMGR_DS_LIBS} -ldl -L${S}/utils -liarmUtils ${LDFLAGS}" oe_runmake -B -C ${S}/dsmgr/
 
     if [ "${@bb.utils.contains('PACKAGECONFIG', 'mfr', 'mfr', '', d)}" != "" ]; then
 
