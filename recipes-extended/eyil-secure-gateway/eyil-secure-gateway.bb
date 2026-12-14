@@ -20,9 +20,8 @@ DEPENDS = "wpeframework wpeframework-tools-native entservices-apis protobuf prot
 
 EYILGATEWAY_CRYPTO_CALLSIGN ?= ""
 EYILGATEWAY_WORKERS ?= "4"
-# Enable the diagnostic client and CryptoTestBackend during integration.
-# Remove dev-tools from PACKAGECONFIG to disable both after integration.
-PACKAGECONFIG ??= "dev-tools"
+# CryptoTestClient and CryptoTestBackend are development-image diagnostics.
+PACKAGECONFIG ??= "${@bb.utils.contains('DISTRO_FEATURES', 'debug-variant', 'dev-tools', '', d)}"
 PACKAGECONFIG[dev-tools] = "-DBUILD_EYIL_DEV_TOOLS=ON,-DBUILD_EYIL_DEV_TOOLS=OFF"
 # External diagnostics can use the client SDK independently of the bundled test plugins.
 PACKAGECONFIG[client-sdk] = ",,"
