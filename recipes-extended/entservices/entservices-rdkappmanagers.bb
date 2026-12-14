@@ -11,7 +11,6 @@ inherit cmake pkgconfig
 SRCREV = "0d9285bdaa58a78bb38f2387913cdfe8cf6f9531"
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-appmanagers;${CMF_GITHUB_SRC_URI_SUFFIX}"
-SRC_URI += "file://0001-Mount-Eyil-Gateway-in-app-containers.patch"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 TOOLCHAIN = "gcc"
