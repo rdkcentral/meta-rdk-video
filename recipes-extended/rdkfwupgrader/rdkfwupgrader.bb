@@ -3,7 +3,7 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=70514b59ff7b36bbbc30d093c6814d8e"
 
 # To have a possibility to override SRC_URI later, we are introducing the following workaround:
-PV = "1.8.7"
+PV = "1.9.0"
 PR = "r0"
 
 SRCREV_rdkfw = "b08493adef5a08cf8a21d03f391d39ca467aa0ed"
