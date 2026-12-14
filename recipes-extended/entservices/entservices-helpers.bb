@@ -10,7 +10,7 @@ inherit cmake pkgconfig
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-helpers;${CMF_GITHUB_SRC_URI_SUFFIX}"
 
-SRCREV = "${PV}"
+SRCREV = "73010c74b4d72a2cbed02c433a10bf65edbff945"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
