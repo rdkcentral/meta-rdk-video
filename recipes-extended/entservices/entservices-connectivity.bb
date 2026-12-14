@@ -2,8 +2,8 @@ SUMMARY = "ENTServices Connectivity plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=be469927b9722d71bc41ecd5e71fe35f"
 
-# Release version - 1.7.9
-PV = "60d5825880edfe00d70f36ed9a15a19c1a4db9a9"
+# Release version - 1.8.0
+PV = "1.8.0"
 PR = "r0"
 
 S = "${WORKDIR}/git"
