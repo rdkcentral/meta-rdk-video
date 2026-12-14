@@ -27,6 +27,10 @@ EXTRA_OECMAKE += " -DENABLE_RFC_MANAGER=ON"
 DEPENDS += "wpeframework wpeframework-tools-native entservices-apis entservices-helpers gstreamer1.0"
 RDEPENDS:${PN} += "wpeframework"
 
+DEPENDS += " rdkperf"
+RDEPENDS:${PN} += " rdkperf"
+LDFLAGS:append = " -Wl,--no-as-needed -lrdkperf -Wl,--as-needed"
+
 TARGET_LDFLAGS += " -Wl,--no-as-needed -ltelemetry_msgsender -Wl,--as-needed "
 
 RDEPENDS:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'DOBBY_CONTAINERS', "dobby systemd","", d)}"
