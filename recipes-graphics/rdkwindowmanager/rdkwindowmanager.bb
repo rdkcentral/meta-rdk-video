@@ -11,7 +11,7 @@ S = "${WORKDIR}/git"
 PV = "1.6.2"
 PR = "r0"
 
-SRCREV = "82e3812bf05e0cd774f7cffdc79b25863ebaefa1"
+SRCREV = "61cf4a09e3c78ebbc9b3b788f778d7780e6c683b"
 SRC_URI = "${CMF_GITHUB_ROOT}/rdk-window-manager;${CMF_GITHUB_SRC_URI_SUFFIX}"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
