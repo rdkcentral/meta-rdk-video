@@ -11,7 +11,7 @@ inherit cmake pkgconfig
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-audiooutput;${CMF_GITHUB_SRC_URI_SUFFIX} \
            file://rdkservices.ini \
           "
-SRCREV = "${PV}"
+SRCREV = "c5676f9934001048a96b12d5d4144d6236921489"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
