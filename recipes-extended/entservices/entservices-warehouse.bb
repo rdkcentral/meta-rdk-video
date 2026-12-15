@@ -2,7 +2,7 @@ SUMMARY = "ENTServices warehouse plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=2a944942e1496af1886903d274dedb13"
 
-PV = "1.2.0"
+PV = "1.2.3"
 PR = "r0"
 
 S = "${WORKDIR}/git"
@@ -11,8 +11,7 @@ inherit cmake pkgconfig
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-warehouse;${CMF_GITHUB_SRC_URI_SUFFIX}\
     file://rdkservices.ini \
     "
-# Release version - 1.2.0
-SRCREV = "241768aa1793c8ee133a70ec387220061d4103f2"
+SRCREV = "${PV}"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
