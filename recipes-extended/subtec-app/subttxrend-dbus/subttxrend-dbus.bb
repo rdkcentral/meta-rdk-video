@@ -11,7 +11,7 @@ DEPENDS = "glib-2.0-native glib-2.0 jansson subttxrend-common"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
-SRCREV = "747f71846cad3cd93d7d801a858ca1cfd99aeac3"
+SRCREV = "425edfd1941310771f0eb43c89f560bf63b1ea77"
 SRC_URI="${CMF_GITHUB_ROOT}/subtec-app;${CMF_GITHUB_SRC_URI_SUFFIX}"
 S = "${WORKDIR}/git/subttxrend-dbus"
 
