@@ -4,14 +4,14 @@ LIC_FILES_CHKSUM = "file://${WORKDIR}/git/LICENSE;md5=86d3f3a95c324c9479bd898696
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
-PV = "2.0.3"
-PR = "r2"
+PV = "2.0.4"
+PR = "r0"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
 DEPENDS = "systemd"
 
-SRCREV = "59ad405b94c26bd35b0de60254c7d89c26495396"
-SRC_URI = "${CMF_GITHUB_ROOT}/thunder-startup-services;protocol=${CMF_GITHUB_PROTOCOL};branch=topic/topic/RDKEMW-27976_eyil_gateway;name=thunderstartupservices \
+SRCREV = "117d5835e88751e734f9a260954ea00bfeb82d00"
+SRC_URI = "${CMF_GITHUB_ROOT}/thunder-startup-services;protocol=${CMF_GITHUB_PROTOCOL};name=thunderstartupservices \
     ${@bb.utils.contains('DISTRO_FEATURES', 'RDKE_PLATFORM_TV', 'file://0002-displaysettings-tv-deps.patch', '', d)} \
 "
 S = "${WORKDIR}/git/systemd/system"
