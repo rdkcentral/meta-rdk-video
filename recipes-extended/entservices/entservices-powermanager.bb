@@ -14,7 +14,7 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-powermanager;${CMF_GITHUB_SRC_URI_SUFF
           "
 
 SRCREV = "${PV}"
-SRCREV:vdevice_x86-64-mw = "eb5beedd14aa2d44f61d583fd35b11b1ea60aef6"
+SRCREV:vdevice_x86-64-mw = "3db0dd27deffbbd76ecb0150dbfb6f3e747577f3"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
