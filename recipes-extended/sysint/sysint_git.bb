@@ -8,7 +8,7 @@ PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 PV = "6.1.0"
 PR = "r0"
 
-SRCREV = "f1c9e3a06ac17679161e4515065f9c76b05e43b9"
+SRCREV = "45b5beefb17e40e3d5473feca6b51e237b5630c7"
 SRC_URI = "${CMF_GITHUB_ROOT}/sysint;${CMF_GITHUB_SRC_URI_SUFFIX};module=.;name=sysint"
 S = "${WORKDIR}/git"
 
@@ -218,9 +218,6 @@ do_install() {
         # RDK-43338 - to clean-up sysint for RDKE OS - RF Status, HTML Diagnostics
         rm -rf ${D}${base_libdir}/rdk/htmlDiagPreSetup.sh
         rm -rf ${D}${base_libdir}/rdk/rfStatisticsCheck.sh
-
-        # deviceReset.sh is now installed by entservices-warehouse
-        rm -f ${D}${base_libdir}/rdk/deviceReset.sh
 
         mv ${D}${base_libdir}/rdk/init-zram.sh ${D}${base_libdir}/rdk/init-zram_generic.sh
         mv ${D}${sysconfdir}/common.properties ${D}${sysconfdir}/common-generic.properties
