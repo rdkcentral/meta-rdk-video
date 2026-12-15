@@ -2,10 +2,10 @@ SUMMARY = "ENTServices AppGateway plugins"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=af6837dbae6be5e19b54c9b43888caa3"
 
-PV = "1.9.0.0.rc1"
+PV = "1.9.0.0.rc3"
 PR = "r0"
-# Release version - 1.9.0.0.rc1
-SRCREV = "37645bd3a54965ff1ed02dfe47cc35f5916dd708"
+# Release version - 1.9.0.0.rc3
+SRCREV = "151660230d5286caf4eecdbc4ad5617c818866c1"
 
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig
