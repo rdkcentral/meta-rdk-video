@@ -2,7 +2,7 @@
 OS_TYPE = "rdke"
 
 PLATFORM_PATH:xione-uk="stream"
-PLATFORM_PATH ?= "unknown"
+PLATFORM_PATH ?= "common"
 
 # Try to find the yocto version
 def get_yocto_code(d):
