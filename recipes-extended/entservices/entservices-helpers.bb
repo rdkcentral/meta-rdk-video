@@ -2,7 +2,7 @@ SUMMARY = "ENTServices helpers common shared library"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-PV = "1.0.10"
+PV = "1.0.11"
 PR = "r0"
 
 S = "${WORKDIR}/git"
@@ -10,7 +10,7 @@ inherit cmake pkgconfig
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-helpers;${CMF_GITHUB_SRC_URI_SUFFIX}"
 
-SRCREV = "eb63de8376cfce51c4b5a9f93452b2b3a239bf41"
+SRCREV = "${PV}"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
@@ -28,8 +28,10 @@ CXXFLAGS += "-DUSE_THUNDER_COMMUNICATION"
 EXTRA_OECMAKE += " \
     -DBUILD_REFERENCE=${SRCREV} \
     -DBUILD_SHARED_LIBS=ON \
-    -DENABLE_OPENTELEMETRY=ON \
 "
+
+# Thunder OpenTelemetry (opentelemetry-cpp) is not available on every platform
+EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', ' -DENABLE_OPENTELEMETRY=ON', ' -DENABLE_OPENTELEMETRY=OFF', d)}"
 
 # ----------------------------------------------------------------------------
 
@@ -51,8 +53,8 @@ FILES:${PN} += " \
     ${libdir}/*.so \
     ${includedir}/wpeframework/helpers/* \
     ${libdir}/cmake/WPEFrameworkHelpers/* \
-    ${sysconfdir}/WPEFramework/opentelemetry.json \
 "
+FILES:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', '${sysconfdir}/WPEFramework/opentelemetry.json', '', d)}"
 
 INSANE_SKIP:${PN} += "libdir staticdev dev-so"
 INSANE_SKIP:${PN}-dbg += "libdir"
