@@ -2,7 +2,7 @@ SUMMARY = "ENTServices deviceinfo plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=34aa8e5c0a5ec9c81c534b40fb21b5b6"
 
-PV = "2.0.2"
+PV = "2.0.2+git2149a972ca"
 PR = "r0"
 
 S = "${WORKDIR}/git"
@@ -12,7 +12,7 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-deviceinfo;${CMF_GITHUB_SRC_URI_SUFFIX
            file://rdkservices.ini \
           "
 
-SRCREV = "${PV}"
+SRCREV = "2149a972ca450a498d566dcc2a95ccc88f470875"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 

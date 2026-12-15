@@ -2,7 +2,7 @@ SUMMARY = "ENTServices displayinfo plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=0545acf8134821be0c0b6cb6d4603200"
 
-PV = "2.0.2"
+PV = "2.0.2+gitb6454b7b01"
 PR = "r0"
 
 S = "${WORKDIR}/git"
@@ -12,7 +12,7 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-displayinfo;${CMF_GITHUB_SRC_URI_SUFFI
            file://rdkservices.ini \
           "
 
-SRCREV = "${PV}"
+SRCREV = "b6454b7b01014450224b8ad0f2fa1dc48f86aae3"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
