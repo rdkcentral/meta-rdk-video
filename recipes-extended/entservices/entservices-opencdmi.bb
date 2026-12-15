@@ -15,7 +15,7 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-opencdmi;${CMF_GITHUB_SRC_URI_SUFFIX} 
            file://rdkservices.ini \
           "
           
-SRCREV = "f3ea1c2cc62e0a2fa0175a19ae38e6abbd3a42bf"
+SRCREV = "cab18aa953f133f9be935efa36cc80dba7ba7ee0"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}" 
 TOOLCHAIN = "gcc"
