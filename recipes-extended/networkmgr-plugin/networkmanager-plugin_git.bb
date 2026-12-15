@@ -17,9 +17,9 @@ PR = "r0"
 PV = "5.0.0"
 S = "${WORKDIR}/git"
 
-SRC_URI = "git://github.com/rdkcentral/networkmanager.git;protocol=https;branch=main"
+SRC_URI = "git://github.com/rdkcentral/networkmanager.git;protocol=https;branch=topic/RDKEMW-28108"
 
-SRCREV = "b4ba24d33f7a1da68c238d1b54d548816bbdbeb2"
+SRCREV = "81a9ffc27878e93657fd2dfa99fc57b0d065d872"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 DEPENDS = " openssl rdk-logger zlib boost curl glib-2.0 wpeframework entservices-apis wpeframework-tools-native libsoup-2.4 gupnp gssdp telemetry iarmbus iarmmgrs ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', ' networkmanager ', '', d)} "
@@ -54,6 +54,20 @@ do_install:append(){
     install -m 0644 ${S}/plugin/gnome/systemd/wifi-guard.path ${D}${systemd_unitdir}/system
     install -m 0644 ${S}/plugin/gnome/systemd/wifi-guard.service ${D}${systemd_unitdir}/system
     install -m 0755 ${S}/plugin/gnome/scripts/handle-wifi-interface.sh ${D}${base_libdir}/rdk
+    # For Gnome NetworkManager
+    install -d ${D}${systemd_unitdir}/system
+    install -m 0644 ${S}/plugin/gnome/systemd/NM_Bootstrap.service ${D}${systemd_unitdir}/system
+    install -d ${D}${sysconfdir}/NetworkManager
+    install -d ${D}${sysconfdir}/NetworkManager/conf.d
+    install -d ${D}${sysconfdir}/NetworkManager/dnsmasq.d
+    install -d ${D}${sysconfdir}/NetworkManager/dispatcher.d
+    install -d ${D}${sysconfdir}/NetworkManager/dispatcher.d/pre-down.d
+    install -m 0755 ${S}/scripts/NM_Dispatcher.sh ${D}${sysconfdir}/NetworkManager/dispatcher.d
+    install -m 0755 ${S}/scripts/NM_preDown.sh ${D}${sysconfdir}/NetworkManager/dispatcher.d/pre-down.d
+    install -m 0755 ${S}/conf/10-unmanaged-devices ${D}${sysconfdir}/NetworkManager/conf.d/10-unmanaged-devices.conf
+    install -m 0755 ${S}/conf/dnsmasq-dobby.conf ${D}${sysconfdir}/NetworkManager/dnsmasq.d/dnsmasq-dobby.conf
+    install -d ${D}${systemd_unitdir}/system/NetworkManager.service.d
+    install -m 0755 ${S}/conf/NetworkManager_ecfs.conf ${D}${systemd_unitdir}/system/NetworkManager.service.d
 }
 
 # Configure Logging for the Router Discovery Tool
@@ -76,6 +90,7 @@ DEBIAN_NOAUTONAME:${PN}-dev = "1"
 DEBIAN_NOAUTONAME:${PN}-dbg = "1"
 
 SYSTEMD_SERVICE:${PN} += "wifi-guard.path"
+SYSTEMD_SERVICE:${PN} += "NM_Bootstrap.service"
 
 # Configure RootFS stuff
 FILES:${PN} += "${bindir}/* "
@@ -83,4 +98,7 @@ FILES:${PN} += "${libdir}/* "
 FILES:${PN} += "${sysconfdir}/* "
 FILES:${PN} += "${systemd_unitdir}/system/* "
 FILES:${PN} += "${base_libdir}/rdk/*"
+FILES:${PN} += "${sysconfdir}/NetworkManager/dispatcher.d/NM_Dispatcher.sh"
+FILES:${PN} += "${sysconfdir}/NetworkManager/dispatcher.d/pre-down.d/NM_preDown.sh"
+FILES:${PN} += "${sysconfdir}/NetworkManager/dnsmasq.d/dnsmasq-dobby.conf"
 FILES:${PN}-dev += "${includedir}/*"
