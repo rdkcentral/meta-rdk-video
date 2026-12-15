@@ -1,9 +1,9 @@
 SUMMARY = "entservices-apis"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=d8927f3331d2b3e321b7dd1925166d25"
-PV = "5.0.5"
+PV = "5.0.7"
 PR = "r0"
-SRCREV_entservices-apis = "020c9c24e6388afc1f376913880ceac271f81778"
+SRCREV_entservices-apis = "6c2ddc9ec9592c074880df1d42963a4974792747"
 
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
