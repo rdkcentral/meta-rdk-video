@@ -7,7 +7,7 @@ to accessibility related information and send it to TTS component."
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-PV = "9b7ccc43519d0047fabbb9f65980f91c41e638ad"
+PV = "1.2.2"
 PR = "r0"
 
 SRCREV = "${PV}"
