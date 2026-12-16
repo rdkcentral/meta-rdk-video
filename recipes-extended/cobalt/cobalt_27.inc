@@ -23,14 +23,13 @@ SRC_URI += "file://27/0001-Add-RDK-platforms.patch"
 SRC_URI += "file://27/0002-Add-an-option-to-pass-package-configuration-args-via.patch"
 SRC_URI += "file://27/0003-Fix-location-of-src-folder.patch"
 SRC_URI += "file://27/0005-Allow-starboard-implementation-set-rpath.patch"
-SRC_URI += "file://27/0006-Pickup-strip-binary-path-from-Yocto-environment.patch"
 
 CR = "3"
 PR = "r${CR}"
 
-SRCREV_cobalt = "3befd332486952f6603ae3baf2a8713878d6e200"
+SRCREV_cobalt = "2696eee848323a48fb4812923b61f63e7ed94409"
 SRCREV_depottools = "2cea9cdd785391335d448773124631cb711225e2"
-SRCREV_larboard = "fa2ed3c76e544e40e4d845356adb9512e442982f"
+SRCREV_larboard = "621d3af599e034493a3b02a931e25f8f71c7fc9a"
 
 SRCREV_FORMAT = "cobalt_larboard"
 PV .= "+git${SRCPV}"
