@@ -2,13 +2,13 @@ SUMMARY = "ENTServices appmanagers plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=e78363a23fa72036998d7f40b889d209"
 
-PV = "1.3.0.4"
+PV = "1.4.0.0"
 PR = "r0"
 
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig
 
-SRCREV = "5d0289ba2c3d0b93b0b067de12519d97178ce94d"
+SRCREV = "0d9285bdaa58a78bb38f2387913cdfe8cf6f9531"
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-appmanagers;${CMF_GITHUB_SRC_URI_SUFFIX}"
 
@@ -52,7 +52,7 @@ PACKAGECONFIG ?= " telemetrysupport \
     ${@bb.utils.contains('DISTRO_FEATURES', 'enable_bolt_apps', '', 'rdknativescript', d)} \
     runtimemanager \
     victimselector \
-    resourcemonitor \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'enable_resourcemonitor', 'resourcemonitor', '', d)} \
     packagemanager \
     lifecyclemanager \
     appstoragemanager \
@@ -113,6 +113,8 @@ RUNTIMEMANAGER_PLUGIN_ARGS         ?= " \
 
 PREINSTALLMANAGER_PLUGIN_ARGS         ?= " \
                                        -DPLUGIN_PREINSTALL_MANAGER_APP_PREINSTALL_DIRECTORY=${APP_PREINSTALL_DIRECTORY} \
+                                       -DPLUGIN_PREINSTALL_MANAGER_CONFIG_FILE_NAME=${PREINSTALL_MANAGER_CONFIG_FILE_NAME} \
+                                       -DPLUGIN_PREINSTALL_MANAGER_ENABLED_FACTORY_RESET=${PREINSTALL_MANAGER_ENABLED_FACTORY_RESET} \
 "
 
 DOWNLOADMANAGER_PLUGIN_ARGS         ?= " \
@@ -129,6 +131,8 @@ RUNTIME_CONFIG_FILE ?= ""
 APP_DOWNLOAD_DIRECTORY ?= "/opt/CDL/"
 DEFAULT_APP_STORAGE_PATH ?= "/opt/persistent/storageManager"
 NATIVEJS_CLIENTIDENTIFIER ?= "wst-nativejs"
+PREINSTALL_MANAGER_CONFIG_FILE_NAME ?= ""
+PREINSTALL_MANAGER_ENABLED_FACTORY_RESET ?= ""
 
 EXTRA_OECMAKE += " \
     -DBUILD_REFERENCE=${SRCREV} \
