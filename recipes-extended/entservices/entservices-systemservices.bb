@@ -60,6 +60,9 @@ EXTRA_OECMAKE += " \
     -DSECAPI_LIB=sec_api \
 "
 
+# Thunder OpenTelemetry (opentelemetry-cpp) is not available on every platform
+EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', ' -DENABLE_OPENTELEMETRY=ON', ' -DENABLE_OPENTELEMETRY=OFF', d)}"
+
 # Check if DisplayInfo backend is defined.
 python () {
     machine_name = d.getVar('MACHINE')

@@ -32,6 +32,9 @@ EXTRA_OECMAKE:append:vdevice_x86-64-mw = " \
     -DAIDL_BOOT_INCLUDE_DIR=${WORKDIR}/aidl-headers \
 "
 
+# Thunder OpenTelemetry (opentelemetry-cpp) is not available on every platform
+EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', ' -DENABLE_OPENTELEMETRY=ON', ' -DENABLE_OPENTELEMETRY=OFF', d)}"
+
 DEPENDS += "power-manager-headers wpeframework wpeframework-tools-native"
 DEPENDS:append:vdevice_x86-64-mw = " deepsleep-vendor libbinder"
 
