@@ -2,7 +2,7 @@ SUMMARY = "ENTServices helpers common shared library"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-PV = "1.0.11"
+PV = "1.0.13"
 PR = "r0"
 
 S = "${WORKDIR}/git"
@@ -32,6 +32,7 @@ EXTRA_OECMAKE += " \
 
 # Thunder OpenTelemetry (opentelemetry-cpp) is not available on every platform
 EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', ' -DENABLE_OPENTELEMETRY=ON', ' -DENABLE_OPENTELEMETRY=OFF', d)}"
+ALLOW_EMPTY:${PN} = "1"
 
 # ----------------------------------------------------------------------------
 
