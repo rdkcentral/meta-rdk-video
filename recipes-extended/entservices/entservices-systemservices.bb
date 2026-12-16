@@ -2,7 +2,7 @@ SUMMARY = "ENTServices systemservices plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
-PV = "2.0.6"
+PV = "2.0.7"
 PR = "r0"
 
 S = "${WORKDIR}/git"
@@ -59,6 +59,9 @@ EXTRA_OECMAKE += " \
     -DBUILD_SHARED_LIBS=ON \
     -DSECAPI_LIB=sec_api \
 "
+
+# Thunder OpenTelemetry (opentelemetry-cpp) is not available on every platform
+EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', ' -DENABLE_OPENTELEMETRY=ON', ' -DENABLE_OPENTELEMETRY=OFF', d)}"
 
 # Check if DisplayInfo backend is defined.
 python () {
