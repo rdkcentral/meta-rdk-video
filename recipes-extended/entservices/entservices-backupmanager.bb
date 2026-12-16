@@ -2,7 +2,7 @@ SUMMARY = "ENTServices Backup Manager plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=2a944942e1496af1886903d274dedb13"
 
-PV = "961f2be0910a218e7581112c6df1fd53eaa22774"
+PV = "1.0.6"
 PR = "r0"
 
 S = "${WORKDIR}/git"
