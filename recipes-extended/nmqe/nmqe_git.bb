@@ -17,9 +17,10 @@ NMQE_GIT_URI ?= "git://git@github.com/rdk-e/native-media-over-quic-engine.git"
 NMQE_BRANCH ?= "feature/VPAAMP-1951"
 # Follow the remote branch tip for POC development; override with a SHA to pin a build.
 NMQE_SRCREV ?= "${AUTOREV}"
-# Mp4Demux::SetFallbackTimeScale exists only on dev_sprint_25_2, not on develop.
+# nmqe builds against AAMP's standalone mp4demux library (mp4demux/CMakeLists.txt), first on
+# dev_sprint_25_2 at 3ca4952. Keep this in sync with AAMP_REV in the nmqe repository.
 NMQE_AAMP_BRANCH ?= "dev_sprint_25_2"
-NMQE_AAMP_SRCREV ?= "9947f249030f0aeef5a7869218b076d56eeec2d3"
+NMQE_AAMP_SRCREV ?= "3ca49525408b3ec079f9337e9443e0396fc762b3"
 # Locked Cargo vendor bundle containing nmqe/vendor and nmqe/.cargo/config.toml.
 NMQE_CARGO_VENDOR_URI ?= "https://aampcdn.comcast.net/nmqe-cargo-vendor.tar.gz"
 NMQE_CARGO_VENDOR_SHA256 ?= "de1d2ed2bb0506b7a1d2564fa9a39008c678e53fe70f16770f0f4dc80d8aecd5"
