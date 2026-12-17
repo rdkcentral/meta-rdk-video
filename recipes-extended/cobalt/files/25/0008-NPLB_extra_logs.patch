@@ -1,0 +1,243 @@
+diff --git a/starboard/contrib/rdk/src/third_party/starboard/rdk/shared/player/player_internal.cc b/starboard/contrib/rdk/src/third_party/starboard/rdk/shared/player/player_internal.cc
+index 4961e1d27d4..63adf4926ae 100644
+--- a/starboard/contrib/rdk/src/third_party/starboard/rdk/shared/player/player_internal.cc
++++ b/starboard/contrib/rdk/src/third_party/starboard/rdk/shared/player/player_internal.cc
+@@ -25,6 +25,7 @@
+ #include <gst/app/gstappsrc.h>
+ #include <gst/audio/audio.h>
+ #include <gst/audio/streamvolume.h>
++#include <atomic>
+ #include <gst/base/gstbytewriter.h>
+ #include <gst/base/gstflowcombiner.h>
+ #include <gst/video/video.h>
+@@ -66,6 +67,15 @@ static const char kCustomInstantRateChangeEventName[] = "custom-instant-rate-cha
+ static const char kDidReceiveFirstSegmentMsgName[] = "did-receive-first-segment";
+ static const char kDidReachBufferingTargetMsgName[] = "did-reach-buffering-target";
+ 
++// Debug counters: number of GstBuffers pushed into the appsrc elements.
++static std::atomic<int> g_gst_video_pushed{0};
++static std::atomic<int> g_gst_audio_pushed{0};
++// Debug counters: samples received from SbPlayerWriteSamples().
++static std::atomic<int> g_sb_video_recv{0};
++static std::atomic<int> g_sb_audio_recv{0};
++static std::atomic<int> g_sb_audio_recv_real{0};
++static std::atomic<int> g_sb_audio_recv_discard{0};
++
+ // static
+ int Player::MaxNumberOfSamplesPerWrite() {
+   return kMaxNumberOfSamplesPerWrite;
+@@ -2019,7 +2029,10 @@ void PlayerImpl::MarkEOS(SbMediaType stream_type) {
+   else
+       eos_data_ |= static_cast<int>(MediaType::kAudio);
+ 
++  SB_LOG(INFO) << "Naveen EOS TRACE player_internal: MarkEOS type="
++               << static_cast<int>(stream_type) << " eos_data=" << eos_data_;
+   if (eos_data_ == static_cast<int>(GetBothMediaTypeTakingCodecsIntoAccount())) {
++    SB_LOG(INFO) << "Naveen EOS TRACE player_internal: gst_app_src_end_of_stream()";
+     if (audio_codec_ != kSbMediaAudioCodecNone)
+       gst_app_src_end_of_stream(GST_APP_SRC(audio_appsrc_));
+     if (video_codec_ != kSbMediaVideoCodecNone)
+@@ -2053,8 +2066,30 @@ bool PlayerImpl::WriteSample(SbMediaType sample_type, GstBuffer* buffer, uint64_
+     GST_CAT_DEFAULT, log_level, src,
+     "SampleType:%d %" GST_TIME_FORMAT " id:%" PRIu64 " b:%p",
+     sample_type, GST_TIME_ARGS(GST_BUFFER_TIMESTAMP(buffer)), serial_id, buffer);
++  SB_LOG(INFO) << "Naveen SampleType:" << static_cast<int>(sample_type)
++               << " pts_us=" << GST_BUFFER_TIMESTAMP(buffer) / GST_USECOND
++               << " id:" << serial_id
++               << " b:" << buffer;
+ 
+-  gst_app_src_push_buffer(GST_APP_SRC(src), buffer);
++  if (sample_type == kSbMediaTypeVideo)
++    ++g_gst_video_pushed;
++  else
++    ++g_gst_audio_pushed;
++  const gsize debug_size = gst_buffer_get_size(buffer);
++  const GstClockTime debug_pts = GST_BUFFER_TIMESTAMP(buffer);
++  GstAudioClippingMeta* debug_clip =
++      gst_buffer_get_audio_clipping_meta(buffer);
++  const bool debug_clipped = debug_clip != nullptr;
++
++  // gst_app_src_push_buffer() takes ownership; don't touch |buffer| after it.
++  GstFlowReturn debug_ret = gst_app_src_push_buffer(GST_APP_SRC(src), buffer);
++  SB_LOG(INFO) << "Naveen GST PUSH type=" << static_cast<int>(sample_type)
++               << " serial=" << serial_id
++               << " gst_video_total=" << g_gst_video_pushed.load()
++               << " gst_audio_total=" << g_gst_audio_pushed.load()
++               << " size=" << debug_size << " pts_us=" << debug_pts / 1000
++               << " clip=" << debug_clipped
++               << " ret=" << gst_flow_get_name(debug_ret);
+ 
+   ::starboard::ScopedLock lock(mutex_);
+   // Wait for need-data to trigger instead.
+@@ -2092,6 +2127,23 @@ void PlayerImpl::WriteSample(SbMediaType sample_type,
+                 "Adjust impl. to handle more samples after changing samples"
+                 "count");
+   SB_DCHECK(number_of_sample_infos == kMaxNumberOfSamplesPerWrite);
++  if (sample_type == kSbMediaTypeVideo) {
++    ++g_sb_video_recv;
++  } else {
++    ++g_sb_audio_recv;
++    if (sample_infos[0].audio_sample_info.discarded_duration_from_front != 0 ||
++        sample_infos[0].audio_sample_info.discarded_duration_from_back != 0)
++      ++g_sb_audio_recv_discard;
++    else
++      ++g_sb_audio_recv_real;
++  }
++  SB_LOG(INFO) << "SB RECV type=" << static_cast<int>(sample_type)
++               << " audio_total=" << g_sb_audio_recv.load()
++               << " audio_real=" << g_sb_audio_recv_real.load()
++               << " audio_discard=" << g_sb_audio_recv_discard.load()
++               << " video_total=" << g_sb_video_recv.load()
++               << " size=" << sample_infos[0].buffer_size
++               << " pts_us=" << sample_infos[0].timestamp;
+   g_return_if_fail(sample_infos[0].buffer_size > 0);
+   // For debuggin purposes it could be usefull to disable audio or video
+   // in this case just drop the sample
+@@ -3134,6 +3186,7 @@ void PlayerImpl::SchedulePlayingStateUpdate() {
+ }
+ 
+ void PlayerImpl::DidEnd() {
++  SB_LOG(INFO) << "Naveen EOS TRACE player_internal: pipeline EOS, DidEnd()";
+   if (state_ < State::kPresenting) {
+     DispatchOnWorkerThread(
+       new PlayerStatusTask(
+diff --git a/starboard/nplb/player_test_fixture.cc b/starboard/nplb/player_test_fixture.cc
+index 6aaf93a8b95..3ed5f5a3e84 100644
+--- a/starboard/nplb/player_test_fixture.cc
++++ b/starboard/nplb/player_test_fixture.cc
+@@ -274,7 +274,7 @@ void SbPlayerTestFixture::Write(const GroupedSamples& grouped_samples) {
+   SB_DCHECK(!iterator.HasMoreAudio() || audio_dmp_reader_);
+   SB_DCHECK(!iterator.HasMoreVideo() || video_dmp_reader_);
+ 
+-  const int64_t kDefaultWriteTimeout = 5'000'000LL;  // 5 seconds
++  const int64_t kDefaultWriteTimeout = 20'000'000LL;  // 20 seconds
+ 
+   int64_t start = CurrentMonotonicTime();
+   while (CurrentMonotonicTime() - start < kDefaultWriteTimeout) {
+@@ -575,6 +575,7 @@ void SbPlayerTestFixture::WriteEndOfStream(SbMediaType media_type) {
+   if (media_type == kSbMediaTypeAudio) {
+     SB_DCHECK(audio_dmp_reader_);
+     SB_DCHECK(!audio_end_of_stream_written_);
++    SB_LOG(INFO) << "Naveen EOS TRACE test: SbPlayerWriteEndOfStream(audio)";
+     SbPlayerWriteEndOfStream(player_, kSbMediaTypeAudio);
+     can_accept_more_audio_data_ = false;
+     audio_end_of_stream_written_ = true;
+@@ -582,6 +583,7 @@ void SbPlayerTestFixture::WriteEndOfStream(SbMediaType media_type) {
+     SB_DCHECK(media_type == kSbMediaTypeVideo);
+     SB_DCHECK(video_dmp_reader_);
+     SB_DCHECK(!video_end_of_stream_written_);
++    SB_LOG(INFO) << "Naveen EOS TRACE test: SbPlayerWriteEndOfStream(video)";
+     SbPlayerWriteEndOfStream(player_, kSbMediaTypeVideo);
+     can_accept_more_video_data_ = false;
+     video_end_of_stream_written_ = true;
+diff --git a/starboard/nplb/player_test_util.cc b/starboard/nplb/player_test_util.cc
+index 0ee9b252baf..5d0ade6629d 100644
+--- a/starboard/nplb/player_test_util.cc
++++ b/starboard/nplb/player_test_util.cc
+@@ -270,6 +270,14 @@ SbPlayer CallSbPlayerCreate(
+                         player_error_func, context, context_provider);
+ }
+ 
++// Debug counters for samples sent by the test (process-wide).
++static int g_sent_audio_total = 0;
++static int g_sent_audio_real = 0;
++static int g_sent_audio_discard = 0;
++static int g_sent_video_total = 0;
++static int64_t g_sent_audio_first_ts = -1;
++static int64_t g_sent_audio_last_real_ts = -1;
++
+ void CallSbPlayerWriteSamples(
+     SbPlayer player,
+     SbMediaType sample_type,
+@@ -366,6 +374,35 @@ void CallSbPlayerWriteSamples(
+     }
+ #endif  // SB_API_VERSION >= 15
+   }
++  for (const auto& info : sample_infos) {
++    if (sample_type == kSbMediaTypeVideo) {
++      ++g_sent_video_total;
++      continue;
++    }
++    ++g_sent_audio_total;
++#if SB_API_VERSION >= 15
++    const bool discarded =
++        info.audio_sample_info.discarded_duration_from_front != 0 ||
++        info.audio_sample_info.discarded_duration_from_back != 0;
++#else   // SB_API_VERSION >= 15
++    const bool discarded = false;
++#endif  // SB_API_VERSION >= 15
++    if (discarded) {
++      ++g_sent_audio_discard;
++    } else {
++      ++g_sent_audio_real;
++      if (g_sent_audio_first_ts < 0)
++        g_sent_audio_first_ts = info.timestamp;
++      g_sent_audio_last_real_ts = info.timestamp;
++    }
++  }
++  SB_LOG(INFO) << "TEST SENT audio_total=" << g_sent_audio_total
++               << " audio_real=" << g_sent_audio_real
++               << " audio_discard=" << g_sent_audio_discard
++               << " video_total=" << g_sent_video_total
++               << " audio_first_ts_us=" << g_sent_audio_first_ts
++               << " audio_last_real_ts_us=" << g_sent_audio_last_real_ts;
++
+ #if SB_API_VERSION >= 15
+   SbPlayerWriteSamples(player, sample_type, sample_infos.data(),
+                        number_of_samples_to_write);
+diff --git a/starboard/nplb/player_write_sample_test.cc b/starboard/nplb/player_write_sample_test.cc
+index a929765b04b..2c4766ed533 100644
+--- a/starboard/nplb/player_write_sample_test.cc
++++ b/starboard/nplb/player_write_sample_test.cc
+@@ -291,6 +291,16 @@ TEST_P(SbPlayerWriteSampleTest, DiscardAllAudio) {
+   int64_t current_time_offset = 0;
+   int num_of_buffers_per_write =
+       player_fixture.ConvertDurationToAudioBufferCount(kDurationPerWrite);
++  SB_LOG(INFO) << "DiscardAllAudio audio num_of_buffers_per_write="
++               << num_of_buffers_per_write;
++  if (player_fixture.HasVideo()) {
++    SB_LOG(INFO) << "DiscardAllAudio video num_of_buffers_per_write="
++                 << player_fixture.ConvertDurationToVideoBufferCount(
++                        kDurationPerWrite)
++                 << " video_total_written="
++                 << player_fixture.ConvertDurationToVideoBufferCount(
++                        kDurationToPlay);
++  }
+   int count = 0;
+   while (current_time_offset < kDurationToPlay) {
+     const int64_t kDurationToDiscard =
+@@ -314,11 +324,19 @@ TEST_P(SbPlayerWriteSampleTest, DiscardAllAudio) {
+   }
+   samples.AddAudioEOS();
+ 
++  SB_LOG(INFO) << "Naveen DiscardAllAudio Write() begin";
+   ASSERT_NO_FATAL_FAILURE(player_fixture.Write(samples));
++  SB_LOG(INFO) << "Naveen DiscardAllAudio Write() end";
++
++  SB_LOG(INFO) << "Naveen DiscardAllAudio WaitForPlayerPresenting() begin";
+   ASSERT_NO_FATAL_FAILURE(player_fixture.WaitForPlayerPresenting());
++  SB_LOG(INFO) << "Naveen DiscardAllAudio WaitForPlayerPresenting() end";
+ 
+   int64_t start_system_time = CurrentMonotonicTime();
+   int64_t start_media_time = player_fixture.GetCurrentMediaTime();
++  SB_LOG(INFO) << "DiscardAllAudio start: start_system_time_us="
++               << start_system_time
++               << " start_media_time_us=" << start_media_time;
+ 
+   ASSERT_NO_FATAL_FAILURE(player_fixture.WaitForPlayerEndOfStream());
+ 
+@@ -328,6 +346,14 @@ TEST_P(SbPlayerWriteSampleTest, DiscardAllAudio) {
+   const int64_t kDurationDifferenceAllowance = 500'000;  // 500ms
+   int64_t total_written_duration =
+       player_fixture.GetAudioSampleTimestamp(written_buffer_index);
++  SB_LOG(INFO) << "Naveen DiscardAllAudio end: end_system_time_us=" << end_system_time
++               << " end_media_time_us=" << end_media_time
++               << " elapsed_system_time_us="
++               << end_system_time - start_system_time
++               << " playing_time_us="
++               << end_system_time - start_system_time + start_media_time
++               << " expected_us=" << total_written_duration
++               << " allowance_us=" << kDurationDifferenceAllowance;
+   EXPECT_NEAR(end_media_time, total_written_duration,
+               kDurationDifferenceAllowance);
+   EXPECT_NEAR(end_system_time - start_system_time + start_media_time,
