@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=70514b59ff7b36bbbc30d093c6814d8e"
 PV = "1.9.0"
 PR = "r0"
 
-SRCREV_rdkfw = "b08493adef5a08cf8a21d03f391d39ca467aa0ed"
+SRCREV_rdkfw = "f3e715eb0e63d5cce11a53571501d520ec8081b2"
 SRC_URI = "${CMF_GITHUB_ROOT}/rdkfwupdater;${CMF_GITHUB_SRC_URI_SUFFIX};name=rdkfw"
 
 DEPENDS +=" cjson curl rdk-logger rbus"
