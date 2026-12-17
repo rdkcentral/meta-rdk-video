@@ -16,12 +16,12 @@ diff --git a/apis/Ids.h b/apis/Ids.h
 index c4ce0f67..8ce4541b 100755
 --- a/apis/Ids.h
 +++ b/apis/Ids.h
-@@ -413,6 +413,8 @@ namespace Exchange {
-         ID_RESOURCE_MONITOR_NOTIFICATION            = ID_RESOURCE_MONITOR + 1,
-
+@@ -415,6 +415,8 @@ namespace Exchange {
          ID_DAB_ADAPTER                              = ID_ENTOS_OFFSET + 0x620,
+
+         ID_CRYPTO                                   = ID_ENTOS_OFFSET + 0x630,
 +
-+       ID_SQOEEE                                   = ID_ENTOS_OFFSET + 0x630,
++        ID_SQOEEE                                   = ID_ENTOS_OFFSET + 0x640,
      }; // enum IDS
 
  } // namespace Exchange
