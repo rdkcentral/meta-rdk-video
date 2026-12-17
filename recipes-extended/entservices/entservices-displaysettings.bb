@@ -11,7 +11,10 @@ inherit cmake pkgconfig
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-displaysettings;${CMF_GITHUB_SRC_URI_SUFFIX} \
            file://rdkservices.ini \
           "
+          
 SRCREV = "${PV}"
+SRCREV:vdevice_x86-64-mw = "09530f31cf3ad67b3684e8ce259e356b880856ab"
+SRC_URI:append:vdevice_x86-64-mw = " file://0001-fix-short-audio-descriptor-format.patch"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
@@ -24,6 +27,7 @@ EXTRA_OECMAKE += " -DBUILD_ENABLE_APP_CONTROL_AUDIOPORT_INIT=ON "
 EXTRA_OECMAKE += " -DENABLE_RFC_MANAGER=ON"
 
 DEPENDS += "wpeframework wpeframework-tools-native"
+DEPENDS:append:vdevice_x86-64-mw = " boost"
 RDEPENDS:${PN} += "wpeframework"
 
 TARGET_LDFLAGS += " -Wl,--no-as-needed -ltelemetry_msgsender -Wl,--as-needed "
@@ -46,7 +50,17 @@ PACKAGECONFIG ?= " breakpadsupport \
 
 PACKAGECONFIG[breakpadsupport]      = ",,breakpad-wrapper,breakpad-wrapper"
 PACKAGECONFIG[telemetrysupport]     = "-DBUILD_ENABLE_TELEMETRY_LOGGING=ON,,telemetry,telemetry"
-PACKAGECONFIG[displaysettings]      = "-DPLUGIN_DISPLAYSETTINGS=ON,-DPLUGIN_DISPLAYSETTINGS=OFF,iarmbus iarmmgrs rfc devicesettings virtual/vendor-devicesettings-hal entservices-helpers,iarmbus rfc devicesettings entservices-helpers"
+DISPLAYSETTINGS_DEPS = "iarmbus iarmmgrs rfc devicesettings virtual/vendor-devicesettings-hal entservices-helpers"
+DISPLAYSETTINGS_DEPS:vdevice_x86-64-mw = "iarmbus rfc entservices-devicesettings entservices-helpers"
+DISPLAYSETTINGS_RDEPS = "iarmbus rfc devicesettings entservices-helpers"
+DISPLAYSETTINGS_RDEPS:vdevice_x86-64-mw = "${DISPLAYSETTINGS_DEPS}"
+PACKAGECONFIG[displaysettings]      = "-DPLUGIN_DISPLAYSETTINGS=ON,-DPLUGIN_DISPLAYSETTINGS=OFF,${DISPLAYSETTINGS_DEPS},${DISPLAYSETTINGS_RDEPS}"
+
+EXTRA_OECMAKE:append:vdevice_x86-64-mw = " \
+    -DIARMBUS_INCLUDE_DIRS:PATH=${RECIPE_SYSROOT}${includedir}/rdk/iarmbus \
+    -DIARMRECEIVER_INCLUDE_DIRS:PATH= \
+    -DDS_COMRPC=ON \
+"
 
 # ----------------------------------------------------------------------------
 
