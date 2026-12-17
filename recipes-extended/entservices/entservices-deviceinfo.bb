@@ -53,8 +53,10 @@ PACKAGECONFIG[deviceinfo]           = "-DPLUGIN_DEVICEINFO=ON,-DPLUGIN_DEVICEINF
 
 # ----------------------------------------------------------------------------
 
+# Provides -DPLUGIN_VERSION=<PV tag> and -DBUILD_REFERENCE=<commit sha>
+include include/entservices-version.inc
+
 EXTRA_OECMAKE += " \
-    -DBUILD_REFERENCE=${SRCREV} \
     -DBUILD_SHARED_LIBS=ON \
     -DSECAPI_LIB=sec_api \
 "

@@ -10,7 +10,7 @@ inherit cmake pkgconfig
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-helpers;${CMF_GITHUB_SRC_URI_SUFFIX}"
 
-SRCREV = "${PV}"
+SRCREV = "75b128e5c4d3b69d665b1f7e9cf9cb6f7f191abd"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
@@ -26,7 +26,8 @@ CXXFLAGS += " -I${STAGING_DIR_TARGET}${includedir}/rdk/iarmbus"
 CXXFLAGS += "-DUSE_THUNDER_COMMUNICATION"
 
 EXTRA_OECMAKE += " \
-    -DBUILD_REFERENCE=${SRCREV} \
+    -DBUILD_REFERENCE=$(git -C ${S} rev-parse HEAD 2>/dev/null || echo ${SRCREV}) \
+    -DHELPERS_TAG=${PV} \
     -DBUILD_SHARED_LIBS=ON \
 "
 
@@ -34,7 +35,10 @@ ALLOW_EMPTY:${PN} = "1"
 
 # ----------------------------------------------------------------------------
 
-PACKAGECONFIG ?= "helpers"
+PACKAGECONFIG ?= "helpers helpertool"
+
+# HelperTool: prints the version of a plugin by callsign
+PACKAGECONFIG[helpertool] = "-DENABLE_HELPER_TOOL=ON,-DENABLE_HELPER_TOOL=OFF"
 
 HELPERS_DEPS = "entservices-apis iarmbus devicesettings virtual/vendor-devicesettings-hal"
 HELPERS_DEPS:vdevice_x86-64-mw = "entservices-apis iarmbus"
@@ -52,6 +56,7 @@ FILES:${PN} += " \
     ${libdir}/*.so \
     ${includedir}/wpeframework/helpers/* \
     ${libdir}/cmake/WPEFrameworkHelpers/* \
+    ${bindir}/HelperTool \
 "
 
 INSANE_SKIP:${PN} += "libdir staticdev dev-so"
