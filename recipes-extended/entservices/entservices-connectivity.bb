@@ -2,7 +2,7 @@ SUMMARY = "ENTServices Connectivity plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=be469927b9722d71bc41ecd5e71fe35f"
 
-PV = "topic/RDKEMW-12817"
+PV = "95b647b08985b860459034fc3690fae6219c0d98"
 PR = "r0"
 
 S = "${WORKDIR}/git"
