@@ -115,12 +115,10 @@ RDEPS_EXTRA = " \
     gstreamer1.0-plugins-good-audiofx \
     gstreamer1.0-plugins-good-audioparsers \
     gstreamer1.0-plugins-good-autodetect \
-    gstreamer1.0-plugins-good-avi \
     gstreamer1.0-plugins-good-deinterlace \
     gstreamer1.0-plugins-good-interleave \
     gstreamer1.0-plugins-bad-dash \
     gstreamer1.0-plugins-bad-mpegtsdemux \
-    gstreamer1.0-plugins-bad-smoothstreaming \
     gstreamer1.0-plugins-bad-videoparsersbad \
 "
 
