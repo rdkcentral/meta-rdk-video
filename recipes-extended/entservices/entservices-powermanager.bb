@@ -1,8 +1,8 @@
 SUMMARY = "ENTServices powermanager plugin"
 LICENSE = "Apache-2.0"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=be650d9617f9f9d24bcaccf78a97b28b"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=1ce3443183ff9f35ad982c55daa1bfb6"
 
-PV = "1.4.12"
+PV = "1.4.24"
 PV:vdevice_x86-64-mw = "1.4.7.1"
 PR = "r0"
 
@@ -13,8 +13,7 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-powermanager;${CMF_GITHUB_SRC_URI_SUFF
            file://rdkservices.ini \
           "
 
-# Release version - 1.4.12
-SRCREV = "c3e80baa0f73432c11b96f82b8321c1c8fd78810"
+SRCREV = "${PV}"
 SRCREV:vdevice_x86-64-mw = "c7519329de6b1af6ac9e8a64694ffc64bf8830c3"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
@@ -32,6 +31,9 @@ EXTRA_OECMAKE:append:vdevice_x86-64-mw = " \
     -DAIDL_DEEPSLEEP_INCLUDE_DIR=${WORKDIR}/aidl-headers \
     -DAIDL_BOOT_INCLUDE_DIR=${WORKDIR}/aidl-headers \
 "
+
+# Thunder OpenTelemetry (opentelemetry-cpp) is not available on every platform
+EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', ' -DENABLE_OPENTELEMETRY=ON', ' -DENABLE_OPENTELEMETRY=OFF', d)}"
 
 DEPENDS += "power-manager-headers wpeframework wpeframework-tools-native"
 DEPENDS:append:vdevice_x86-64-mw = " deepsleep-vendor libbinder"
