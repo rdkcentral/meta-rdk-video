@@ -2,7 +2,7 @@ SUMMARY = "ENTServices helpers common shared library"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-PV = "1.0.11"
+PV = "1.0.13"
 PR = "r0"
 
 S = "${WORKDIR}/git"
@@ -30,14 +30,19 @@ EXTRA_OECMAKE += " \
     -DBUILD_SHARED_LIBS=ON \
 "
 
+ALLOW_EMPTY:${PN} = "1"
+
+# Thunder OpenTelemetry (opentelemetry-cpp) is not available on every platform
+EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', ' -DENABLE_OPENTELEMETRY=ON', ' -DENABLE_OPENTELEMETRY=OFF', d)}"
+
 # ----------------------------------------------------------------------------
 
 PACKAGECONFIG ?= "helpers"
 
-HELPERS_DEPS = "entservices-apis iarmbus devicesettings virtual/vendor-devicesettings-hal"
+HELPERS_DEPS = "entservices-apis iarmbus"
 HELPERS_DEPS:vdevice_x86-64-mw = "entservices-apis iarmbus"
 
-HELPERS_RDEPS = "entservices-apis devicesettings"
+HELPERS_RDEPS = "entservices-apis"
 HELPERS_RDEPS:vdevice_x86-64-mw = "entservices-apis"
 
 PACKAGECONFIG[helpers] = "-DPLUGIN_HELPERS=ON,-DPLUGIN_HELPERS=OFF,${HELPERS_DEPS},${HELPERS_RDEPS}"
@@ -51,6 +56,7 @@ FILES:${PN} += " \
     ${includedir}/wpeframework/helpers/* \
     ${libdir}/cmake/WPEFrameworkHelpers/* \
 "
+FILES:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', '${sysconfdir}/WPEFramework/opentelemetry.json', '', d)}"
 
 INSANE_SKIP:${PN} += "libdir staticdev dev-so"
 INSANE_SKIP:${PN}-dbg += "libdir"
