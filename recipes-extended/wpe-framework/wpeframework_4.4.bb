@@ -8,12 +8,13 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=85bcfede74b96d9a58c6ea5d4b607e58"
 DEPENDS = "zlib wpeframework-tools-native rfc"
 DEPENDS:append:libc-musl = " libexecinfo"
 DEPENDS += "breakpad-wrapper"
+DEPENDS += "rdk-logger"
 
 # Need gst-svp-ext which is an abstracting lib for metadata
 DEPENDS +=  "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', 'gst-svp-ext', '', d)}"
 
-PR = "r56"
-PV = "4.4.7"
+PR = "r60"
+PV = "4.4.9"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
 SRC_URI = "git://github.com/rdkcentral/Thunder.git;protocol=https;branch=R4_4-RDK;name=thunder \
@@ -21,7 +22,12 @@ SRC_URI = "git://github.com/rdkcentral/Thunder.git;protocol=https;branch=R4_4-RD
            file://wpeframework.service.in \
            "
 
-SRCREV_thunder = "7c33637bdfd36109ffb556da4e9b58d1443ebd69"
+SRCREV_thunder = "5436ae5fdc86ee8db5aee81f0323cca2c10780fc"
+SRC_URI += "git://github.com/rdkcentral/ThunderExtensions.git;protocol=https;branch=R4_4;name=extensions;destsuffix=thunder-extensions"
+SRCREV_extensions = "c5a1ab6e287a920eb6b24c40b42ad5fb20e516c5"
+SRCREV_FORMAT = "thunder_extensions"
+
+EXTRA_OECMAKE:append = " -DMESSAGING_EXTERNAL_OUTPUT_SOURCE_DIR=${WORKDIR}/thunder-extensions/MessagingControl/RDKLogger"
 
 S = "${WORKDIR}/git"
 TOOLCHAIN = "gcc"
@@ -48,6 +54,7 @@ PACKAGECONFIG ?= " \
     websocket \
     "
 
+PACKAGECONFIG:append = "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', ' opentelemetry', '', d)}"
 PACKAGECONFIG:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'thunder_startup_services', 'com', '', d)}"
 
 # Buildtype
@@ -77,8 +84,10 @@ PACKAGECONFIG[com] = "-DCOM=ON,,,"
 PACKAGECONFIG:append = "${@bb.utils.contains('DISTRO_FEATURES', \
     'debug-variant', ' configoverride', '', d)}"
 
+PACKAGECONFIG[slim_warning_reporting] = "-DSLIM_WARNING_REPORTING=ON,-DSLIM_WARNING_REPORTING=OFF,"
 PACKAGECONFIG[configoverride] = \
     "-DENABLE_CONFIG_OVERRIDE=ON,-DENABLE_CONFIG_OVERRIDE=OFF"
+PACKAGECONFIG[opentelemetry] = "-DWPEFRAMEWORK_OPENTELEMETRY=ON,-DWPEFRAMEWORK_OPENTELEMETRY=OFF,opentelemetry-cpp"
 
 # FIXME, determine this a little smarter
 # Provision event is required for libprovision and provision plugin
@@ -113,11 +122,16 @@ EXTRA_OECMAKE += " \
     -DHIDE_NON_EXTERNAL_SYMBOLS=OFF \
     -DEXIT_REASONS=${WPEFRAMEWORK_EXIT_REASONS} \
     -DMESSAGING=ON \
+    -DMESSAGING_EXTERNAL_OUTPUT=OFF \
     -DFLUSH_LOGS=ON \
+    -DW3C_TRACE_CONTEXT_ENABLED=ON \
     -DCMAKE_SYSROOT=${STAGING_DIR_HOST} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'RDKTV_APP_HIBERNATE', ' -DHIBERNATESUPPORT=ON -DHIBERNATE_CHECKPOINTSERVER=ON','',d)} \
     -DAUTHORIZEDEXTENSIONS='MessagingControl;PluginInitializerService;Systemd' \
     -DDISABLEPLUGINAUTOACTIVATION=true \
+    -DTHUNDER_CORE_WORKERPOOL_WATCHDOG=OFF \
+    -DWORKERPOOL_WATCHDOG_TIMEOUT=40000 \
+    -DWORKERPOOL_WATCHDOG_ABORT=ON \
 "
 
 EXTRA_OECMAKE += " -DLEGACY_CONFIG_GENERATOR=OFF"
@@ -180,9 +194,9 @@ SYSLOG-NG_LOGRATE_wpeframework = "high"
 LOGROTATE_NAME="wpeframework"
 LOGROTATE_LOGNAME_wpeframework="wpeframework.log"
 LOGROTATE_SIZE_wpeframework="1572864"
-LOGROTATE_ROTATION_wpeframework="3"
+LOGROTATE_ROTATION_wpeframework="6"
 LOGROTATE_SIZE_MEM_wpeframework="1572864"
-LOGROTATE_ROTATION_MEM_wpeframework="3"
+LOGROTATE_ROTATION_MEM_wpeframework="6"
 
 # Breakpad processname and logfile mapping
 BREAKPAD_LOGMAPPER_PROCLIST = "WPEFramework,WorkerPool::Thr,WPEProcess,WPEWebProcess,startWPE,WPENetworkProcess,WideVine.drm,PlayReady.drm,NetworkManager,Monitor::IResou"

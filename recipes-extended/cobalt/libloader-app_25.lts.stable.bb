@@ -24,7 +24,7 @@ SRC_URI += "file://25/0005-Use-Yocto-host-toolchain.patch"
 SRC_URI += "file://25/0006-Use-certifi-to-tell-urllib-where-to-find-CA-file-397.patch"
 SRC_URI += "file://25/0007-Prevent-cobalt-unloading.patch"
 
-CR = "40"
+CR = "60"
 PR = "r${CR}"
 SRCREV_cobalt = "25.lts.${CR}"
 SRCREV_larboard = "${LARBOARD_SRCREV_25}"
@@ -43,6 +43,9 @@ DEPENDS += " python3-six-native python3-urllib3-native"
 RDEPENDS:${PN} += "gstreamer1.0-plugins-base-app gstreamer1.0-plugins-base-playback"
 
 TUNE_CCARGS:remove = "-fno-omit-frame-pointer -fno-optimize-sibling-calls"
+
+COMPATIBLE_MACHINE = "^$"
+COMPATIBLE_MACHINE:arm = "(.*)"
 
 def get_cobalt_platform(d):
     target_arch = d.getVar('TARGET_ARCH', True)

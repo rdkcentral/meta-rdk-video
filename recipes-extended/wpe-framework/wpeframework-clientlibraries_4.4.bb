@@ -3,7 +3,7 @@ LICENSE = "Apache-2.0"
 HOMEPAGE = "https://github.com/rdkcentral/ThunderClientlibraries"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=847677038847363222ffb66cfa6406c2"
 
-PR = "r20"
+PR = "r21"
 PV = "4.4.2"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
@@ -11,7 +11,6 @@ inherit python3native cmake pkgconfig
 
 SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=https;branch=R4_4;name=wpeframework-clientlibraries \
            file://r4.4/Library-version-Matched-With-Release-ClientLibs.patch \
-           file://r4.4/0004-R4-Security-Agent-Library-NameChange.patch \
            file://r4.4/0004-Cipher-CipherNetflix-methods-return-type-changes.patch \
            file://r4.4/R4.2_compilation_error_assert.patch \
            file://r4.4/0001-Cryptography-CipherNetflix.r4.4.patch \
@@ -22,11 +21,10 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=https
            file://r4.4/0001-SecAPI-Re-acquire-sec-handle-after-flush.patch \
            file://r4.4/0002-RDKEMW-19048-Release-and-reacquire-Vault-SecProcessor-for-deep-sleep.patch \
            file://r4.4/0003-RDKEMW-20680-vault-processor-release-openssl-thunder-stubs.patch \
-           file://r4.4/0001-PowerManagerClient-library-implementation.patch \
            "
 
 # Sept 15, 2026
-SRCREV_wpeframework-clientlibraries = "7e45a65211f9a3f926d3dbd18679ccfcbc9ef559"
+SRCREV_wpeframework-clientlibraries = "ee5c28a07e5c7a6a865b1e9092b081a97be89773"
 
 # ----------------------------------------------------------------------------
 
@@ -70,7 +68,6 @@ PACKAGECONFIG ?= " \
     ${@bb.utils.contains('DISTRO_FEATURES', 'provisioning', 'provisionproxy', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'thunder_security_disable', '', 'securityagent', d)} \
     cryptography \
-    powercontroller \
     "
 
 PACKAGECONFIG:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'compositor', 'compositorclient', '', d)}"
@@ -79,7 +76,6 @@ PACKAGECONFIG[compositorclient] = "-DCOMPOSITORCLIENT=ON,-DCOMPOSITORCLIENT=OFF"
 PACKAGECONFIG[provisionproxy]   = "-DPROVISIONPROXY=ON,-DPROVISIONPROXY=OFF,libprovision"
 PACKAGECONFIG[securityagent]    = "-DSECURITYAGENT=ON, -DSECURITYAGENT=OFF"
 PACKAGECONFIG[cryptography]     = "-DCRYPTOGRAPHY=ON, -DCRYPTOGRAPHY=OFF,"
-PACKAGECONFIG[powercontroller]     = "-DPOWERCONTROLLER=ON, -DPOWERCONTROLLER=OFF,"
 
 # ----------------------------------------------------------------------------
 

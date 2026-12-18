@@ -2,14 +2,14 @@ SUMMARY = "WPEFramework extensions"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-PV = "4.4.7"
-PR = "r1"
+PV = "4.4.8"
+PR = "r4"
 
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig python3native
 
 BRANCH ?= "R4_4"
-SRCREV ?= "95e24b4b03c4aab1794200bc47b502436cd682fe"
+SRCREV ?= "c5a1ab6e287a920eb6b24c40b42ad5fb20e516c5"
 
 SRC_URI = "git://github.com/rdkcentral/ThunderExtensions.git;protocol=https;branch=${BRANCH}"
 

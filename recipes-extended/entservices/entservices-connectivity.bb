@@ -2,7 +2,7 @@ SUMMARY = "ENTServices Connectivity plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=be469927b9722d71bc41ecd5e71fe35f"
 
-PV = "1.7.7"
+PV = "1.8.0"
 PR = "r0"
 
 S = "${WORKDIR}/git"
@@ -11,7 +11,6 @@ inherit cmake pkgconfig
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-connectivity;${CMF_GITHUB_SRC_URI_SUFFIX} \
           "
 
-# Release version - 1.7.7
 SRCREV = "${PV}"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
@@ -81,5 +80,9 @@ do_install:append() {
 FILES_SOLIBSDEV = ""
 FILES:${PN} += "${libdir}/wpeframework/plugins/*.so ${libdir}/*.so ${datadir}/WPEFramework/*"
 
-INSANE_SKIP:${PN} += "libdir staticdev dev-so"
+# librdk_bluetooth.so.1 may come from a prebuilt vendor IPK feed, which has no shlibs data in this build.
+INSANE_SKIP:${PN} += "libdir staticdev dev-so file-rdeps"
 INSANE_SKIP:${PN}-dbg += "libdir"
+
+# opkg prefers a real package named bluetoothsdk (vendor feed) over the stub, which only RPROVIDES it.
+RDEPENDS:${PN}:append = "${@' bluetoothsdk' if 'bluetoothcontrol' in (d.getVar('PACKAGECONFIG') or '').split() else ''}"

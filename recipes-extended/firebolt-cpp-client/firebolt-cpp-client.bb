@@ -8,11 +8,11 @@ inherit cmake
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
-PV = "0.7.0"
+PV = "0.8.0"
 PR = "r0"
 
 SRC_URI = "https://github.com/rdkcentral/firebolt-cpp-client/releases/download/v${PV}/firebolt-cpp-client-${PV}.tar.gz"
-SRC_URI[sha256sum] = "5d11b9d164e49740b3f883cb14ed6df1e868b375b1d8e351207d1dbde010aac3"
+SRC_URI[sha256sum] = "636e1c7ec43c423474ca0e35527b69eb352c1d44ca6fd795905e34fbe6f2cbfa"
 
 S = "${WORKDIR}/firebolt-cpp-client-${PV}"
 
