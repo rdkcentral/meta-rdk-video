@@ -2,7 +2,7 @@ SUMMARY = "ENTServices hdmicecsink plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
-PV = "2.0.1"
+PV = "1.4.7"
 PR = "r0"
 
 S = "${WORKDIR}/git"
@@ -12,7 +12,8 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-hdmicecsink;${CMF_GITHUB_SRC_URI_SUFFI
            file://rdkservices.ini \
           "
 
-SRCREV = "${PV}"
+# Release version - 1.4.7
+SRCREV = "920933745dc432b614d07bb83baef5db591bccea"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 TOOLCHAIN = "gcc"
@@ -43,7 +44,7 @@ HDMICECSINK_DEPS = "iarmbus iarmmgrs devicesettings virtual/vendor-devicesetting
 HDMICECSINK_DEPS:vdevice_x86-64-mw = "iarmbus hdmicec hdmicecheader vdevice-noop entservices-helpers"
 
 HDMICECSINK_RDEPS = "iarmbus devicesettings hdmicec entservices-helpers"
-HDMICECSINK_RDEPS:vdevice_x86-64-mw = "iarmbus hdmicec entservices-helpers"
+HDMICECSINK_RDEPS:vdevice_x86-64-mw = "iarmbus hdmicec vdevice-noop entservices-helpers"
 
 PACKAGECONFIG[breakpadsupport]      = ",,breakpad-wrapper,breakpad-wrapper"
 PACKAGECONFIG[telemetrysupport]     = "-DBUILD_ENABLE_TELEMETRY_LOGGING=ON,,telemetry,telemetry"

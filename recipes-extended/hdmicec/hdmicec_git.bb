@@ -4,13 +4,13 @@ SECTION = "console/utils"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-PV = "1.0.12"
+PV = "1.0.11"
 PV:vdevice_x86-64-mw = "1.0.11.1"
 PR = "r0"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
-SRCREV_hdmicec = "97333b56e9196ea4aa5852c24b19672a2dae369b"
-SRCREV_hdmicec:vdevice_x86-64-mw = "57df60fdf8866460613735af1d2e39caa3939242"
+SRCREV_hdmicec = "7c46960036c15c66727d06b65454273715563c8a"
+SRCREV_hdmicec:vdevice_x86-64-mw = "7b57e1de659947871d4dffd8b743e6a404ae1b0b"
 SRC_URI = "${CMF_GITHUB_ROOT}/hdmicec;${CMF_GITHUB_SRC_URI_SUFFIX};name=hdmicec"
 SRCREV_FORMAT = "hdmicec"
 
@@ -19,10 +19,11 @@ DEPENDS:remove:vdevice_x86-64-mw = "devicesettings devicesettings-hal-headers ia
 
 RDEPENDS:${PN} = " devicesettings telemetry"
 RDEPENDS:${PN}:remove:vdevice_x86-64-mw = "devicesettings"
-RDEPENDS:${PN}:append:vdevice_x86-64-mw = " rdk-halif-aidl-mw-hdmicec rdk-halif-aidl-mw-common libbinderrdk"
+RDEPENDS:${PN}:append:vdevice_x86-64-mw = " rdk-halif-aidl-mw-hdmicec rdk-halif-aidl-mw-common libbinderrdk vdevice-noop"
 
 DEPENDS += "safec-common-wrapper"
-DEPENDS:append:vdevice_x86-64-mw = " rdk-halif-aidl-mw libbinderrdk"
+# dsDisplay.h is supplied by vdevice-noop when devicesettings-hal-headers is removed.
+DEPENDS:append:vdevice_x86-64-mw = " rdk-halif-aidl-mw libbinderrdk vdevice-noop"
 
 ASNEEDED = ""
 ALLOW_EMPTY:${PN} = "1"
@@ -59,6 +60,8 @@ CXXFLAGS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', '', ' -DSAF
 
 CFLAGS:append:vdevice_x86-64-mw = " -I${STAGING_INCDIR}/mw/hdmicec/0.1.0.0/include -I${STAGING_INCDIR}/mw/common/0.2.0.0/include -I${STAGING_INCDIR}/mw/include -I${STAGING_INCDIR}/android"
 CXXFLAGS:append:vdevice_x86-64-mw = " -I${STAGING_INCDIR}/mw/hdmicec/0.1.0.0/include -I${STAGING_INCDIR}/mw/common/0.2.0.0/include -I${STAGING_INCDIR}/mw/include -I${STAGING_INCDIR}/android"
+CFLAGS:append:vdevice_x86-64-mw = " -I${STAGING_INCDIR}/rdk/halif/ds-hal"
+CXXFLAGS:append:vdevice_x86-64-mw = " -I${STAGING_INCDIR}/rdk/halif/ds-hal"
 
 INCLUDE_DIRS = " \
     -I=${includedir}/rdk/halif/ds-hal \
@@ -80,7 +83,7 @@ do_configure:append:vdevice_x86-64-mw() {
     #  2. add -lbinder so android::BBinder/android::BpBinder typeinfo is resolved at
                 #     runtime from libbinder.so
     sed -i \
-                                                "s|^libRCEC_la_LIBADD = .*|libRCEC_la_LIBADD = -lhdmicec-cpp \${top_builddir}/osal/src/libRCECOSHal.la|" \
+                                                "s|^libRCEC_la_LIBADD = .*|libRCEC_la_LIBADD = -lhdmicec-cpp \${top_builddir}/osal/src/libRCECOSHal.la -L${STAGING_LIBDIR} -lds|" \
       ${B}/ccec/src/Makefile
 
     sed -i \
