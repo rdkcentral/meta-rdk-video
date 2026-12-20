@@ -9,7 +9,7 @@ inherit cmake pkgconfig
 
 SRC_URI = "${CMF_GITHUB_ROOT}/entservices-avoutput;${CMF_GITHUB_SRC_URI_SUFFIX}"
 
-SRCREV = "2707c4d84b297ccb2e4f2327b153693ebeb2d1ae"
+SRCREV = "de5a80060c5a2248a45a1976e5ee9b6bac6c4a2d"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 TOOLCHAIN = "gcc"
