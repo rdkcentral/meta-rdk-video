@@ -14,7 +14,7 @@ SRCREV_hdmicec:vdevice_x86-64-mw = "57df60fdf8866460613735af1d2e39caa3939242"
 SRC_URI = "${CMF_GITHUB_ROOT}/hdmicec;${CMF_GITHUB_SRC_URI_SUFFIX};name=hdmicec"
 SRCREV_FORMAT = "hdmicec"
 
-DEPENDS = "glib-2.0 dbus iarmbus hdmicecheader virtual/vendor-hdmicec-hal iarmmgrs-hal-headers telemetry"
+DEPENDS = "glib-2.0 dbus iarmbus hdmicecheader virtual/vendor-hdmicec-hal iarmmgrs-hal-headers telemetry entservices-apis"
 DEPENDS:remove:vdevice_x86-64-mw = "iarmmgrs-hal-headers"
 
 RDEPENDS:${PN} = "telemetry rdk-halif-aidl-mw-hdmicec rdk-halif-aidl-mw-common libbinderrdk"
@@ -61,7 +61,7 @@ CXXFLAGS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', '', ' -DSAF
 CFLAGS:append = " -I${STAGING_INCDIR}/mw/hdmicec/0.1.0.0/include -I${STAGING_INCDIR}/mw/common/0.2.0.0/include -I${STAGING_INCDIR}/mw/include -I${STAGING_INCDIR}/android"
 CFLAGS:append = " -I${STAGING_INCDIR}/rdk/halif/ds-hal "
 
-CXXFLAGS:append = " -I${STAGING_INCDIR}/mw/hdmicec/0.1.0.0/include -I${STAGING_INCDIR}/mw/common/0.2.0.0/include -I${STAGING_INCDIR}/mw/include -I${STAGING_INCDIR}/android"
+CXXFLAGS:append = " -I${STAGING_INCDIR}/mw/hdmicec/0.1.0.0/include -I${STAGING_INCDIR}/mw/common/0.2.0.0/include -I${STAGING_INCDIR}/mw/include -I${STAGING_INCDIR}/android -I${STAGING_INCDIR}/WPEFramework"
 
 CXXFLAGS:append = " -I${STAGING_INCDIR}/rdk/halif/ds-hal "
 
