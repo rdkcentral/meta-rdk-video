@@ -46,8 +46,8 @@ do_configure:prepend() {
     cat > ${T}/eyil-zmq-check.c <<'EOF'
 #define ZMQ_BUILD_DRAFT_API
 #include <zmq.h>
-#if ZMQ_VERSION != ZMQ_MAKE_VERSION(4, 3, 4)
-#error Eyil requires the validated libzmq 4.3.4 build
+#if ZMQ_VERSION != ZMQ_MAKE_VERSION(4, 3, 5)
+#error Eyil requires the validated libzmq 4.3.5 build
 #endif
 #if !defined(ZMQ_ROUTER_EXPECTED_CONNECTION_ID) || ZMQ_ROUTER_EXPECTED_CONNECTION_ID != 10001
 #error Eyil requires zmq_connection_lifetime.patch
