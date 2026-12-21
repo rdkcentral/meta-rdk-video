@@ -12,7 +12,7 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-systemservices;${CMF_GITHUB_SRC_URI_SU
            file://rdkservices.ini \
           "
 
-SRCREV = "${PV}"
+SRCREV = "7c9add64f920b9c27cd14737bf4a7d4890f67038"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
