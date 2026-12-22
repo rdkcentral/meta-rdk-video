@@ -1,4 +1,5 @@
 Subject: [PATCH] libzmq: bind ZAP, messages and monitors to a stream lifetime
+Source: Comcast
 
 Copyright 2026 RDK Management
 
@@ -43,16 +44,10 @@ Includes a Linux CMake regression test and integration documentation.
 
 diff --git a/doc/connection-lifetime-extension.md b/doc/connection-lifetime-extension.md
 new file mode 100644
-index 0000000..5a8a07a
+index 00000000..97b63067
 --- /dev/null
 +++ b/doc/connection-lifetime-extension.md
-@@ -0,0 +1,375 @@
-+<!--
-+Copyright (c) 2026 RDK Management.
-+This documentation is distributed under libzmq's component license and
-+linking exception. See COPYING, COPYING.LESSER and the source-file headers.
-+-->
-+
+@@ -0,0 +1,369 @@
 +# Local connection lifetime extension for libzmq 4.3.4
 +
 +This downstream extension binds an accepted TCP/IPC stream to ZAP, received
@@ -423,10 +418,10 @@ index 0000000..5a8a07a
 +  the private-IPC startup self-test, fail-closed admission and Gateway consumers
 +  of authentication/message/event metadata.
 diff --git a/include/zmq.h b/include/zmq.h
-index d05659f..aab5d20 100644
+index 6520b073..849c1f7c 100644
 --- a/include/zmq.h
 +++ b/include/zmq.h
-@@ -721,6 +721,11 @@ zmq_msg_init_buffer (zmq_msg_t *msg_, const void *buf_, size_t size_);
+@@ -707,6 +707,11 @@ zmq_msg_init_buffer (zmq_msg_t *msg_, const void *buf_, size_t size_);
  #define ZMQ_MSG_PROPERTY_USER_ID "User-Id"
  #define ZMQ_MSG_PROPERTY_PEER_ADDRESS "Peer-Address"
  
@@ -439,10 +434,10 @@ index d05659f..aab5d20 100644
  #define ZMQ_NOTIFY_CONNECT 1
  #define ZMQ_NOTIFY_DISCONNECT 2
 diff --git a/src/i_engine.hpp b/src/i_engine.hpp
-index 7d05df8..6e3ad5d 100644
+index 1950c39c..cbb32744 100644
 --- a/src/i_engine.hpp
 +++ b/src/i_engine.hpp
-@@ -32,10 +32,12 @@
+@@ -5,10 +5,12 @@
  
  #include "endpoint.hpp"
  #include "macros.hpp"
@@ -455,7 +450,7 @@ index 7d05df8..6e3ad5d 100644
  
  //  Abstract interface to be implemented by various engines.
  
-@@ -76,6 +78,10 @@ struct i_engine
+@@ -49,6 +51,10 @@ struct i_engine
      virtual void zap_msg_available () = 0;
  
      virtual const endpoint_uri_pair_t &get_endpoint () const = 0;
@@ -467,10 +462,10 @@ index 7d05df8..6e3ad5d 100644
  }
  
 diff --git a/src/router.cpp b/src/router.cpp
-index 77526e4..1524ee7 100644
+index 53ec17c9..73eabd81 100644
 --- a/src/router.cpp
 +++ b/src/router.cpp
-@@ -35,6 +35,8 @@
+@@ -8,6 +8,8 @@
  #include "random.hpp"
  #include "likely.hpp"
  #include "err.hpp"
@@ -479,7 +474,7 @@ index 77526e4..1524ee7 100644
  
  zmq::router_t::router_t (class ctx_t *parent_, uint32_t tid_, int sid_) :
      routing_socket_base_t (parent_, tid_, sid_),
-@@ -142,6 +144,23 @@ int zmq::router_t::xsetsockopt (int option_,
+@@ -115,6 +117,23 @@ int zmq::router_t::xsetsockopt (int option_,
              break;
  
  #ifdef ZMQ_BUILD_DRAFT_API
@@ -503,7 +498,7 @@ index 77526e4..1524ee7 100644
          case ZMQ_ROUTER_NOTIFY:
              if (is_int && value >= 0
                  && value <= (ZMQ_NOTIFY_CONNECT | ZMQ_NOTIFY_DISCONNECT)) {
-@@ -162,6 +181,7 @@ int zmq::router_t::xsetsockopt (int option_,
+@@ -135,6 +154,7 @@ int zmq::router_t::xsetsockopt (int option_,
  
  void zmq::router_t::xpipe_terminated (pipe_t *pipe_)
  {
@@ -511,7 +506,7 @@ index 77526e4..1524ee7 100644
      if (0 == _anonymous_pipes.erase (pipe_)) {
          erase_out_pipe (pipe_);
          _fq.pipe_terminated (pipe_);
-@@ -205,6 +225,20 @@ int zmq::router_t::xsend (msg_t *msg_)
+@@ -178,6 +198,20 @@ int zmq::router_t::xsend (msg_t *msg_)
                blob_t (static_cast<unsigned char *> (msg_->data ()),
                        msg_->size (), zmq::reference_tag_t ()));
  
@@ -532,7 +527,7 @@ index 77526e4..1524ee7 100644
              if (out_pipe) {
                  _current_out = out_pipe->pipe;
  
-@@ -453,6 +489,7 @@ bool zmq::router_t::identify_peer (pipe_t *pipe_, bool locally_initiated_)
+@@ -428,6 +462,7 @@ bool zmq::router_t::identify_peer (pipe_t *pipe_, bool locally_initiated_)
  {
      msg_t msg;
      blob_t routing_id;
@@ -540,7 +535,7 @@ index 77526e4..1524ee7 100644
  
      if (locally_initiated_ && connect_routing_id_is_set ()) {
          const std::string connect_routing_id = extract_connect_routing_id ();
-@@ -475,6 +512,13 @@ bool zmq::router_t::identify_peer (pipe_t *pipe_, bool locally_initiated_)
+@@ -450,6 +485,13 @@ bool zmq::router_t::identify_peer (pipe_t *pipe_, bool locally_initiated_)
          if (!ok)
              return false;
  
@@ -554,7 +549,7 @@ index 77526e4..1524ee7 100644
          if (msg.size () == 0) {
              //  Fall back on the auto-generation
              unsigned char buf[5];
-@@ -520,6 +564,8 @@ bool zmq::router_t::identify_peer (pipe_t *pipe_, bool locally_initiated_)
+@@ -495,6 +537,8 @@ bool zmq::router_t::identify_peer (pipe_t *pipe_, bool locally_initiated_)
      }
  
      pipe_->set_router_socket_routing_id (routing_id);
@@ -564,10 +559,10 @@ index 77526e4..1524ee7 100644
  
      return true;
 diff --git a/src/router.hpp b/src/router.hpp
-index f020672..f2c1e52 100644
+index 607d2113..7468dc15 100644
 --- a/src/router.hpp
 +++ b/src/router.hpp
-@@ -31,6 +31,7 @@
+@@ -4,6 +4,7 @@
  #define __ZMQ_ROUTER_HPP_INCLUDED__
  
  #include <map>
@@ -575,7 +570,7 @@ index f020672..f2c1e52 100644
  
  #include "socket_base.hpp"
  #include "session_base.hpp"
-@@ -125,6 +126,11 @@ class router_t : public routing_socket_base_t
+@@ -98,6 +99,11 @@ class router_t : public routing_socket_base_t
      // will be terminated.
      bool _handover;
  
@@ -588,10 +583,10 @@ index f020672..f2c1e52 100644
  };
  }
 diff --git a/src/session_base.cpp b/src/session_base.cpp
-index 551ae31..27e8064 100644
+index 5a81b076..27178779 100644
 --- a/src/session_base.cpp
 +++ b/src/session_base.cpp
-@@ -213,6 +213,11 @@ int zmq::session_base_t::read_zap_msg (msg_t *msg_)
+@@ -186,6 +186,11 @@ int zmq::session_base_t::read_zap_msg (msg_t *msg_)
  
  int zmq::session_base_t::write_zap_msg (msg_t *msg_)
  {
@@ -604,10 +599,10 @@ index 551ae31..27e8064 100644
          errno = ENOTCONN;
          return -1;
 diff --git a/src/socket_base.cpp b/src/socket_base.cpp
-index bbb378c..41d9b99 100644
+index 5a9adcde..f491e8a7 100644
 --- a/src/socket_base.cpp
 +++ b/src/socket_base.cpp
-@@ -1888,10 +1888,14 @@ void zmq::socket_base_t::event_bind_failed (
+@@ -1873,10 +1873,14 @@ void zmq::socket_base_t::event_bind_failed (
  }
  
  void zmq::socket_base_t::event_accepted (
@@ -625,7 +620,7 @@ index bbb378c..41d9b99 100644
  }
  
  void zmq::socket_base_t::event_accept_failed (
-@@ -1916,10 +1920,19 @@ void zmq::socket_base_t::event_close_failed (
+@@ -1901,10 +1905,19 @@ void zmq::socket_base_t::event_close_failed (
  }
  
  void zmq::socket_base_t::event_disconnected (
@@ -650,10 +645,10 @@ index bbb378c..41d9b99 100644
  
  void zmq::socket_base_t::event_handshake_failed_no_detail (
 diff --git a/src/socket_base.hpp b/src/socket_base.hpp
-index 92deb9f..7c7e23b 100644
+index e539d50b..a96c14e5 100644
 --- a/src/socket_base.hpp
 +++ b/src/socket_base.hpp
-@@ -135,7 +135,8 @@ class socket_base_t : public own_t,
+@@ -108,7 +108,8 @@ class socket_base_t : public own_t,
      void event_bind_failed (const endpoint_uri_pair_t &endpoint_uri_pair_,
                              int err_);
      void event_accepted (const endpoint_uri_pair_t &endpoint_uri_pair_,
@@ -663,7 +658,7 @@ index 92deb9f..7c7e23b 100644
      void event_accept_failed (const endpoint_uri_pair_t &endpoint_uri_pair_,
                                int err_);
      void event_closed (const endpoint_uri_pair_t &endpoint_uri_pair_,
-@@ -143,7 +144,9 @@ class socket_base_t : public own_t,
+@@ -116,7 +117,9 @@ class socket_base_t : public own_t,
      void event_close_failed (const endpoint_uri_pair_t &endpoint_uri_pair_,
                               int err_);
      void event_disconnected (const endpoint_uri_pair_t &endpoint_uri_pair_,
@@ -675,10 +670,10 @@ index 92deb9f..7c7e23b 100644
        const endpoint_uri_pair_t &endpoint_uri_pair_, int err_);
      void event_handshake_failed_protocol (
 diff --git a/src/stream_engine_base.cpp b/src/stream_engine_base.cpp
-index bb64e0d..6e78ab6 100644
+index 71e09b1b..f81024e3 100644
 --- a/src/stream_engine_base.cpp
 +++ b/src/stream_engine_base.cpp
-@@ -62,10 +62,29 @@
+@@ -35,10 +35,29 @@
  #include "tcp.hpp"
  #include "likely.hpp"
  #include "wire.hpp"
@@ -709,7 +704,7 @@ index bb64e0d..6e78ab6 100644
  
      const int family = zmq::get_peer_ip_address (s_, peer_address);
      if (family == 0)
-@@ -75,7 +94,11 @@ static std::string get_peer_address (zmq::fd_t s_)
+@@ -48,7 +67,11 @@ static std::string get_peer_address (zmq::fd_t s_)
          struct ucred cred;
          socklen_t size = sizeof (cred);
          if (!getsockopt (s_, SOL_SOCKET, SO_PEERCRED, &cred, &size)) {
@@ -721,7 +716,7 @@ index bb64e0d..6e78ab6 100644
              buf << ":" << cred.uid << ":" << cred.gid << ":" << cred.pid;
              peer_address += buf.str ();
          }
-@@ -86,7 +109,11 @@ static std::string get_peer_address (zmq::fd_t s_)
+@@ -59,7 +82,11 @@ static std::string get_peer_address (zmq::fd_t s_)
          socklen_t size = sizeof (cred);
          if (!getsockopt (s_, 0, LOCAL_PEERCRED, &cred, &size)
              && cred.cr_version == XUCRED_VERSION) {
@@ -733,7 +728,7 @@ index bb64e0d..6e78ab6 100644
              buf << ":" << cred.cr_uid << ":";
              if (cred.cr_ngroups > 0)
                  buf << cred.cr_groups[0];
-@@ -122,8 +149,10 @@ zmq::stream_engine_base_t::stream_engine_base_t (
+@@ -95,8 +122,10 @@ zmq::stream_engine_base_t::stream_engine_base_t (
      _has_ttl_timer (false),
      _has_timeout_timer (false),
      _has_heartbeat_timer (false),
@@ -745,7 +740,7 @@ index bb64e0d..6e78ab6 100644
      _handle (static_cast<handle_t> (NULL)),
      _plugged (false),
      _handshaking (true),
-@@ -132,6 +161,11 @@ zmq::stream_engine_base_t::stream_engine_base_t (
+@@ -105,6 +134,11 @@ zmq::stream_engine_base_t::stream_engine_base_t (
      _socket (NULL),
      _has_handshake_stage (has_handshake_stage_)
  {
@@ -757,7 +752,7 @@ index bb64e0d..6e78ab6 100644
      const int rc = _tx_msg.init ();
      errno_assert (rc == 0);
  
-@@ -171,6 +205,9 @@ zmq::stream_engine_base_t::~stream_engine_base_t ()
+@@ -144,6 +178,9 @@ zmq::stream_engine_base_t::~stream_engine_base_t ()
          }
      }
  
@@ -767,7 +762,7 @@ index bb64e0d..6e78ab6 100644
      LIBZMQ_DELETE (_encoder);
      LIBZMQ_DELETE (_decoder);
      LIBZMQ_DELETE (_mechanism);
-@@ -539,11 +576,14 @@ void zmq::stream_engine_base_t::mechanism_ready ()
+@@ -518,11 +555,14 @@ void zmq::stream_engine_base_t::mechanism_ready ()
      if (_options.recv_routing_id) {
          msg_t routing_id;
          _mechanism->peer_routing_id (&routing_id);
@@ -782,7 +777,7 @@ index bb64e0d..6e78ab6 100644
              return;
          }
          errno_assert (rc == 0);
-@@ -710,7 +750,8 @@ void zmq::stream_engine_base_t::error (error_reason_t reason_)
+@@ -689,7 +729,8 @@ void zmq::stream_engine_base_t::error (error_reason_t reason_)
          }
      }
  
@@ -792,7 +787,7 @@ index bb64e0d..6e78ab6 100644
      _session->flush ();
      _session->engine_error (
        !_handshaking
-@@ -733,17 +774,23 @@ void zmq::stream_engine_base_t::set_handshake_timer ()
+@@ -712,17 +753,23 @@ void zmq::stream_engine_base_t::set_handshake_timer ()
  
  bool zmq::stream_engine_base_t::init_properties (properties_t &properties_)
  {
@@ -822,10 +817,10 @@ index bb64e0d..6e78ab6 100644
  }
  
 diff --git a/src/stream_engine_base.hpp b/src/stream_engine_base.hpp
-index 58bf957..051e360 100644
+index 1100cae0..8f153a74 100644
 --- a/src/stream_engine_base.hpp
 +++ b/src/stream_engine_base.hpp
-@@ -70,6 +70,11 @@ class stream_engine_base_t : public io_object_t, public i_engine
+@@ -43,6 +43,11 @@ class stream_engine_base_t : public io_object_t, public i_engine
      void restart_output () ZMQ_FINAL;
      void zap_msg_available () ZMQ_FINAL;
      const endpoint_uri_pair_t &get_endpoint () const ZMQ_FINAL;
@@ -837,7 +832,7 @@ index 58bf957..051e360 100644
  
      //  i_poll_events interface implementation.
      void in_event () ZMQ_FINAL;
-@@ -176,6 +181,8 @@ class stream_engine_base_t : public io_object_t, public i_engine
+@@ -149,6 +154,8 @@ class stream_engine_base_t : public io_object_t, public i_engine
      bool _has_heartbeat_timer;
  
  
@@ -846,7 +841,7 @@ index 58bf957..051e360 100644
      const std::string _peer_address;
  
    private:
-@@ -191,6 +198,9 @@ class stream_engine_base_t : public io_object_t, public i_engine
+@@ -164,6 +171,9 @@ class stream_engine_base_t : public io_object_t, public i_engine
      //  Underlying socket.
      fd_t _s;
  
@@ -857,10 +852,10 @@ index 58bf957..051e360 100644
  
      bool _plugged;
 diff --git a/src/stream_listener_base.cpp b/src/stream_listener_base.cpp
-index ecd21be..b585d0b 100644
+index 350093ad..f4908f64 100644
 --- a/src/stream_listener_base.cpp
 +++ b/src/stream_listener_base.cpp
-@@ -109,6 +109,7 @@ void zmq::stream_listener_base_t::create_engine (fd_t fd_)
+@@ -82,6 +82,7 @@ void zmq::stream_listener_base_t::create_engine (fd_t fd_)
      else
          engine = new (std::nothrow) zmtp_engine_t (fd_, options, endpoint_pair);
      alloc_assert (engine);
@@ -868,7 +863,7 @@ index ecd21be..b585d0b 100644
  
      //  Choose I/O thread to run connecter in. Given that we are already
      //  running in an I/O thread, there must be at least one available.
-@@ -123,5 +124,5 @@ void zmq::stream_listener_base_t::create_engine (fd_t fd_)
+@@ -96,5 +97,5 @@ void zmq::stream_listener_base_t::create_engine (fd_t fd_)
      launch_child (session);
      send_attach (session, engine, false);
  
@@ -876,10 +871,10 @@ index ecd21be..b585d0b 100644
 +    _socket->event_accepted (endpoint_pair, fd_, connection_id);
  }
 diff --git a/src/zmq_draft.h b/src/zmq_draft.h
-index b384d03..55eb435 100644
+index ce5a04dd..73e74e00 100644
 --- a/src/zmq_draft.h
 +++ b/src/zmq_draft.h
-@@ -105,6 +105,11 @@ int zmq_msg_init_buffer (zmq_msg_t *msg_, const void *buf_, size_t size_);
+@@ -97,6 +97,11 @@ int zmq_msg_init_buffer (zmq_msg_t *msg_, const void *buf_, size_t size_);
  #define ZMQ_MSG_PROPERTY_USER_ID "User-Id"
  #define ZMQ_MSG_PROPERTY_PEER_ADDRESS "Peer-Address"
  
@@ -892,10 +887,10 @@ index b384d03..55eb435 100644
  #define ZMQ_NOTIFY_CONNECT 1
  #define ZMQ_NOTIFY_DISCONNECT 2
 diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
-index 0805614..a9408bb 100644
+index d3422029..a97cdbdf 100644
 --- a/tests/CMakeLists.txt
 +++ b/tests/CMakeLists.txt
-@@ -143,6 +143,9 @@ if(WITH_VMCI)
+@@ -153,6 +153,9 @@ if(WITH_VMCI)
  endif()
  
  if(ENABLE_DRAFTS)
@@ -905,21 +900,19 @@ index 0805614..a9408bb 100644
    list(
      APPEND
      tests
-@@ -239,8 +242,12 @@ foreach(test ${tests})
-     add_executable(${test} ${test}.cpp)
-   endif()
+@@ -269,6 +272,10 @@ foreach(test ${tests})
  
    target_link_libraries(${test} ${TESTUTIL_LIB})
-+
+ 
 +  if(test STREQUAL "test_connection_lifetime")
 +    set_target_properties(${test} PROPERTIES CXX_STANDARD 11 CXX_STANDARD_REQUIRED ON)
 +  endif()
- 
++
    if(WIN32)
      # This is the output for Debug dynamic builds on Visual Studio 6.0 You should provide the correct directory, don't
      # know how to do it automatically
-@@ -278,6 +284,10 @@ foreach(test ${tests})
-   set_tests_properties(${test} PROPERTIES SKIP_RETURN_CODE 77)
+@@ -314,6 +321,10 @@ foreach(test ${tests})
+   endif()
  endforeach()
  
 +if(TARGET test_connection_lifetime)
@@ -927,41 +920,17 @@ index 0805614..a9408bb 100644
 +endif()
 +
  # override timeout for these tests
- if(ZMQ_HAVE_CURVE)
-   set_tests_properties(test_security_curve PROPERTIES TIMEOUT 60)
+ set_tests_properties(test_heartbeats PROPERTIES TIMEOUT 60)
+ 
 diff --git a/tests/test_connection_lifetime.cpp b/tests/test_connection_lifetime.cpp
 new file mode 100644
-index 0000000..1c88ab2
+index 00000000..e2a9ece2
 --- /dev/null
 +++ b/tests/test_connection_lifetime.cpp
-@@ -0,0 +1,478 @@
+@@ -0,0 +1,454 @@
 +/*
 +    Copyright (c) 2026 RDK Management
-+
-+    This file is part of libzmq, the ZeroMQ core engine in C++.
-+
-+    libzmq is free software; you can redistribute it and/or modify it under
-+    the terms of the GNU Lesser General Public License (LGPL) as published
-+    by the Free Software Foundation; either version 3 of the License, or
-+    (at your option) any later version.
-+
-+    As a special exception, the Contributors give you permission to link
-+    this library with independent modules to produce an executable,
-+    regardless of the license terms of these independent modules, and to
-+    copy and distribute the resulting executable under terms of your choice,
-+    provided that you also meet, for each linked independent module, the
-+    terms and conditions of the license of that module. An independent
-+    module is a module which is not derived from or based on this library.
-+    If you modify this library, you must extend this exception to your
-+    version of the library.
-+
-+    libzmq is distributed in the hope that it will be useful, but WITHOUT
-+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
-+    FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
-+    License for more details.
-+
-+    You should have received a copy of the GNU Lesser General Public License
-+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
++    Licensed under the MPL-2.0 License
 +*/
 +
 +#include "platform.hpp"
