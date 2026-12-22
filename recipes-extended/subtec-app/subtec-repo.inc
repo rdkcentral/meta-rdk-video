@@ -1,6 +1,6 @@
 # Common file for all the subtec-app projects.
-SRC_URI="${CMF_GITHUB_ROOT}/subtec-app;${CMF_GITHUB_SRC_URI_SUFFIX};branch=main"
-SRCREV = "7f93d08b66a8857aed7fe6b102f5061b28d1c81e"
+SRC_URI="${CMF_GITHUB_ROOT}/subtec-app;${CMF_GITHUB_SRC_URI_SUFFIX};branch=test/glTexChange"
+SRCREV = "dc50c694317c6d417049f441db6653f6674c7099"
 PV = "1.14.0"
 LIC_FILES_CHKSUM = "file://../LICENSE;md5=626bbc2ac7625da5b97fcb8a24bd88b3"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
