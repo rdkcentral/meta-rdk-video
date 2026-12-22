@@ -9,7 +9,8 @@ DEPENDS += "gstreamer1.0-plugins-base rdk-logger wpeframework wpeframework-clien
 
 PV = "1.0.5"
 PR = "r0"
-SRCREV = "${PV}"
+#dont change SRCREV to PV since it will affect webkit bolt package build
+SRCREV = "0acd86ebf053071091780d2a2b773d0908d4ce4b"
 
 #This distro feature can be disabled to use extended firebolt apis for tts
 DISTRO_FEATURES:append = " tts-firebolt-native"
