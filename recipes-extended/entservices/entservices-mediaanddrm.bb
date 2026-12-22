@@ -50,7 +50,7 @@ include include/texttospeech.inc
 
 PACKAGECONFIG ?= "  breakpadsupport \
     telemetrysupport \
-    texttospeech \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'enable_tts_provider', '', 'texttospeech', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'dlnasupport', ' dlna', '', d)} \
 "
 
