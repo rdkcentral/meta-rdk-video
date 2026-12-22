@@ -924,8 +924,9 @@ new file mode 100644
 index 00000000..e2a9ece2
 --- /dev/null
 +++ b/tests/test_connection_lifetime.cpp
-@@ -0,0 +1,453 @@
+@@ -0,0 +1,454 @@
 +/* 
++ * Copyright 2026 Comcast Cable Communications Management, LLC
 + * Licensed under the MPL-2.0 License
 + */
 +
