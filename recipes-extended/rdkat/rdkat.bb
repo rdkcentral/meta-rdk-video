@@ -8,8 +8,8 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
 PV = "1.2.1"
 PR = "r0"
-
-SRCREV = "${PV}"
+#dont change SRCREV to PV since it will affect webkit bolt package build
+SRCREV = "5f0e4d9a5f5cf2b70ec552d5f22e1547d3142b4c"
 SRC_URI = "${CMF_GITHUB_ROOT}/rdkat;${CMF_GITHUB_SRC_URI_SUFFIX}"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
