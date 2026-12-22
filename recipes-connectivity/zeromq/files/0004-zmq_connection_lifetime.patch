@@ -1,7 +1,7 @@
 Subject: [PATCH] libzmq: bind ZAP, messages and monitors to a stream lifetime
 
 Source: Comcast
-Base: upstream libzmq 4.3.4 release archive
+Base: upstream libzmq 4.3.5 release archive
 Upstream-Status: Pending
 
 Allocate an immutable local connection ID before the stream handshake. Expose
@@ -44,7 +44,7 @@ index 0000000..5a8a07a
 +++ b/doc/connection-lifetime-extension.md
 @@ -0,0 +1,370 @@
 +
-+# Local connection lifetime extension for libzmq 4.3.4
++# Local connection lifetime extension for libzmq 4.3.5
 +
 +This downstream extension binds an accepted TCP/IPC stream to ZAP, received
 +messages and disconnect events before the first application request. It also
@@ -55,7 +55,7 @@ index 0000000..5a8a07a
 +Build libzmq with `-DENABLE_DRAFTS=ON`. Consumers using the macros, version-2
 +monitor or ROUTER option below must compile with `ZMQ_BUILD_DRAFT_API` defined
 +and use the matching headers and library. These extensions are not upstream
-+libzmq 4.3.4 APIs. Checking only `zmq_version()` is insufficient.
++libzmq 4.3.5 APIs. Checking only `zmq_version()` is insufficient.
 +
 +## Rationale: authentication succeeds before the first message
 +
@@ -63,15 +63,15 @@ index 0000000..5a8a07a
 +connection identity needed for cleanup under the selected authentication-time
 +session lifecycle. It is not needed merely to obtain an accepted FD.
 +
-+Unmodified libzmq 4.3.4 already reports the accepted transport FD through
++Unmodified libzmq 4.3.5 already reports the accepted transport FD through
 +ZMQ_EVENT_ACCEPTED. Its ZAP request exposes the peer credentials, but neither
 +that FD nor a shared connection-lifetime identifier. A received application
 +message can provide User-Id and FD together, using message metadata and the
 +existing ZMQ_SRCFD accessor. That last association exists only if a message
 +actually reaches the Gateway receiver.
 +[Monitor events](https://libzmq.readthedocs.io/en/latest/zmq_socket_monitor.html),
-+[4.3.4 message metadata](https://github.com/zeromq/libzmq/blob/v4.3.4/src/stream_engine_base.cpp),
-+[4.3.4 ZAP request construction](https://github.com/zeromq/libzmq/blob/v4.3.4/src/zap_client.cpp).
++[4.3.5 message metadata](https://github.com/zeromq/libzmq/blob/v4.3.5/src/stream_engine_base.cpp),
++[4.3.5 ZAP request construction](https://github.com/zeromq/libzmq/blob/v4.3.5/src/zap_client.cpp).
 +
 +The distinction between connection readiness and first-message delivery is
 +essential. The transport handshake and ZAP exchange happen during connection
@@ -366,13 +366,13 @@ index 0000000..5a8a07a
 +
 +## Applying in the RDK build
 +
-+The source baseline is the upstream `zeromq-4.3.4.tar.gz` release selected by
-+the RDK `rdk-4.0.0` meta-openembedded recipe. Its SHA-256 is
-+`c593001a89f5a85dd2ddf564805deb860e02471171b3f204944857336295c3e5`.
++The source baseline is the upstream `zeromq-4.3.5.tar.gz` release selected by
++the meta-rdk-video recipe. Its SHA-256 is
++`6653ef5910f17954861fe72332e68b03ca6e4d9c7160eb3a8de5a5a913bfab43`.
 +Keep the recipe's existing libsodium-path CMake patch. Replace any previous
-+credential-only disconnect patch with `zmq_connection_lifetime.patch`.
++credential-only disconnect patch with `0004-zmq_connection_lifetime.patch`.
 +
-+For a product-layer `zeromq_4.3.4.bbappend`, place the patch in the adjacent
++For a product-layer `zeromq_4.3.5.bbappend`, place the patch in the adjacent
 +`files/` directory and add:
 +
 +```bitbake
