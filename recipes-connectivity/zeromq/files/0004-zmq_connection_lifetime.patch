@@ -1,11 +1,7 @@
 Subject: [PATCH] libzmq: bind ZAP, messages and monitors to a stream lifetime
 Source: Comcast
 
-Copyright 2026 RDK Management
-
-Patch contents follow the licenses and linking exception of the affected
-libzmq component. Existing licensing notices are preserved in the diff.
-
+Source: Comcast
 Base: upstream libzmq 4.3.4 release archive
 Upstream-Status: Pending
 
@@ -47,7 +43,8 @@ new file mode 100644
 index 00000000..97b63067
 --- /dev/null
 +++ b/doc/connection-lifetime-extension.md
-@@ -0,0 +1,369 @@
+@@ -0,0 +1,370 @@
++
 +# Local connection lifetime extension for libzmq 4.3.4
 +
 +This downstream extension binds an accepted TCP/IPC stream to ZAP, received
@@ -927,11 +924,10 @@ new file mode 100644
 index 00000000..e2a9ece2
 --- /dev/null
 +++ b/tests/test_connection_lifetime.cpp
-@@ -0,0 +1,454 @@
-+/*
-+    Copyright (c) 2026 RDK Management
-+    Licensed under the MPL-2.0 License
-+*/
+@@ -0,0 +1,453 @@
++/* 
++ * Licensed under the MPL-2.0 License
++ */
 +
 +#include "platform.hpp"
 +#include <zmq.h>
