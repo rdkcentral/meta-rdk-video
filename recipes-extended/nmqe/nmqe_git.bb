@@ -14,7 +14,7 @@ PV = "0.1.0+git${SRCPV}"
 PR = "r0"
 
 NMQE_GIT_URI ?= "git://git@github.com/rdk-e/native-media-over-quic-engine.git"
-NMQE_BRANCH ?= "feature/VPAAMP-1951"
+NMQE_BRANCH ?= "feature/VPAAMP-1892_JS"
 # Follow the remote branch tip for POC development; override with a SHA to pin a build.
 NMQE_SRCREV ?= "${AUTOREV}"
 # nmqe builds against AAMP's standalone mp4demux library (mp4demux/CMakeLists.txt), first on
