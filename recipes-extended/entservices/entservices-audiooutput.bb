@@ -2,7 +2,7 @@ SUMMARY = "ENTServices audiooutput plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=99ba59ffd1c3a94266cf01095316d8e0"
 
-PV = "2.0.3"
+PV = "2.0.4"
 PR = "r0"
 
 S = "${WORKDIR}/git"
@@ -42,7 +42,7 @@ PACKAGECONFIG ?= " breakpadsupport \
 "
 PACKAGECONFIG[breakpadsupport]      = ",,breakpad-wrapper,breakpad-wrapper"
 PACKAGECONFIG[telemetrysupport]     = "-DBUILD_ENABLE_TELEMETRY_LOGGING=ON,,telemetry,telemetry"
-PACKAGECONFIG[audiooutput]      = "-DPLUGIN_AUDIOOUTPUT=ON,-DPLUGIN_AUDIOOUTPUT=OFF,iarmbus iarmmgrs rfc devicesettings virtual/vendor-devicesettings-hal entservices-helpers,iarmbus rfc devicesettings entservices-helpers"
+PACKAGECONFIG[audiooutput]      = "-DPLUGIN_AUDIOOUTPUT=ON,-DPLUGIN_AUDIOOUTPUT=OFF,iarmbus iarmmgrs rfc entservices-helpers,iarmbus rfc entservices-helpers"
 
 # ----------------------------------------------------------------------------
 
