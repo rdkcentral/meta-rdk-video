@@ -2,7 +2,7 @@ SUMMARY = "ENTServices Media and DRM plugins"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=16cf2209d4e903e4d5dcd75089d7dfe2"
 
-PV ?= "1.3.19"
+PV ?= "1.3.16.2"
 PR ?= "r0"
 
 S = "${WORKDIR}/git"
@@ -24,8 +24,8 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-mediaanddrm;${CMF_GITHUB_SRC_URI_SUFFI
            file://0001-set-OCDM-process-thread-name.patch \
           "
           
-# Release version - 1.3.19
-SRCREV = "224598a3c85f3d40746bbca93107dfa455314651"
+# Release version - 1.3.16.2
+SRCREV = "038b934eb14bcd3933dbd8083c53cf35e66eee89"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}" 
 TOOLCHAIN = "gcc"
