@@ -32,7 +32,6 @@ THUNDER_STARTUP_SERVICES:append = "\
     wpeframework-migration.service \
     ${@bb.utils.contains('DISTRO_FEATURES', 'RDKE_PLATFORM_TV', 'wpeframework-motiondetection.service', '', d)} \
     wpeframework-network.service \
-    wpeframework-ocdm.service \
     wpeframework-persistentstore.service \
     wpeframework-playerinfo.service \
     wpeframework-sharedstorage.service \
