@@ -2,7 +2,7 @@ SUMMARY = "ENTServices Media and DRM plugins"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=16cf2209d4e903e4d5dcd75089d7dfe2"
 
-PV = "1.11.5"
+PV = "127316490f4bb6407ceded68c17c54449a18d966"
 PR = "r0"
 
 S = "${WORKDIR}/git"
