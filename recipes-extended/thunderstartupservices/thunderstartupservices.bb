@@ -25,7 +25,6 @@ THUNDER_STARTUP_SERVICES:append = "\
     wpeframework-deviceinfo.service \
     wpeframework-displayinfo.service \
     wpeframework-displaysettings.service \
-    wpeframework-eyilgateway.service \
     wpeframework-frontpanel.service \
     wpeframework-hdcpprofile.service \
     wpeframework-maintenancemanager.service \
