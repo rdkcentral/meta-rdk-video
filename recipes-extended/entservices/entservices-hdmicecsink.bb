@@ -13,7 +13,7 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-hdmicecsink;${CMF_GITHUB_SRC_URI_SUFFI
           "
 
 # Release version - 1.4.4.1
-SRCREV = "4df8d5a32ae48a5d054a4754264c222dc47476d1"
+SRCREV = "7448d280045e43debd8f9c379ff377ba8ca55365"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 TOOLCHAIN = "gcc"
