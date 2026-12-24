@@ -12,13 +12,13 @@ DEPENDS += "breakpad-wrapper"
 # Need gst-svp-ext which is an abstracting lib for metadata
 DEPENDS +=  "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', 'gst-svp-ext', '', d)}"
 
-PR = "r48"
+PR = "r49"
 PV = "4.4.6"
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
-SRC_URI = "git://github.com/rdkcentral/Thunder.git;protocol=https;branch=debug/R4.4.6-RDK;name=thunder"
+SRC_URI = "git://github.com/rdkcentral/Thunder.git;protocol=https;branch=support/R4.4.6-RDK;name=thunder"
 
-SRCREV_thunder = "683ca668f23919ed7cf08017c516d2c970d4a7ae"
+SRCREV_thunder = "0838ba37dd2f2d0fd2a8fe8245e8020d3b4a5374"
 
 SRC_URI += "file://wpeframework-init \
             file://wpeframework.service.in \
