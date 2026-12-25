@@ -14,16 +14,17 @@ NETWORKMANAGER_STUN_PORT ?= "19302"
 NETWORKMANAGER_LOGLEVEL ?= "3"
 
 PR = "r0"
-PV = "v4.9.0"
+PV = "v4.9.1"
 S = "${WORKDIR}/git"
 
-SRC_URI = "git://github.com/rdkcentral/networkmanager.git;protocol=https;branch=main"
+SRC_URI = "git://github.com/rdkcentral/networkmanager.git;protocol=https;branch=topic/RDKTV-40373"
+SRC_URI:append = " file://NetworkDebug.service"
 
-SRCREV = "bd209ae4aafa1c37c66b6f3e7026e059fbaa95e4"
+SRCREV = "1a43dc68555fed3dc5c971efac7cf0c60933d435"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 DEPENDS = " openssl rdk-logger zlib boost curl glib-2.0 wpeframework entservices-apis wpeframework-tools-native libsoup-2.4 gupnp gssdp telemetry iarmbus iarmmgrs ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', ' networkmanager ', '', d)} "
-RDEPENDS:${PN} += " wpeframework rdk-logger curl iarmbus iarmmgrs ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', ' networkmanager ', '', d)} "
+RDEPENDS:${PN} += " tcpdump wpeframework rdk-logger curl iarmbus iarmmgrs ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', ' networkmanager ', '', d)} "
 
 inherit cmake pkgconfig python3native systemd
 
@@ -50,7 +51,9 @@ CFLAGS += "-I${STAGING_INCDIR}/rdk/iarmbus -I${STAGING_INCDIR}/rdk/iarmmgrs-hal"
 do_install:append(){
     install -d ${D}${sysconfdir}/NetworkManager
     install -d ${D}${sysconfdir}/NetworkManager/conf.d
+    install -d ${D}${systemd_unitdir}/system
     install -m 0755 ${S}/conf/99-default-link-local ${D}${sysconfdir}/NetworkManager/conf.d/99-default-link-local.conf
+    install -m 0644 ${WORKDIR}/NetworkDebug.service ${D}${systemd_unitdir}/system
     install -m 0644 ${S}/plugin/gnome/systemd/wifi-guard.path ${D}${systemd_unitdir}/system
     install -m 0644 ${S}/plugin/gnome/systemd/wifi-guard.service ${D}${systemd_unitdir}/system
     install -m 0755 ${S}/plugin/gnome/scripts/handle-wifi-interface.sh ${D}${base_libdir}/rdk
@@ -84,3 +87,6 @@ FILES:${PN} += "${sysconfdir}/* "
 FILES:${PN} += "${systemd_unitdir}/system/* "
 FILES:${PN} += "${base_libdir}/rdk/*"
 FILES:${PN}-dev += "${includedir}/*"
+
+SYSTEMD_SERVICE:${PN} +=  "NetworkDebug.service"
+SYSTEMD_AUTO_ENABLE:${PN} = "disable"
