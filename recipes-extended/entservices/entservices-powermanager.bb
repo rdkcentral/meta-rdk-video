@@ -2,7 +2,7 @@ SUMMARY = "ENTServices powermanager plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=be650d9617f9f9d24bcaccf78a97b28b"
 
-PV = "1.4.7.3"
+PV = "1.4.7.5"
 PR = "r0"
 
 S = "${WORKDIR}/git"
@@ -12,8 +12,8 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-powermanager;${CMF_GITHUB_SRC_URI_SUFF
            file://rdkservices.ini \
           "
 
-# Release version - 1.4.7.3
-SRCREV = "060dc2569dbf6b485337a2ee9cbb60c9677919c1"
+# Release version - 1.4.7.5
+SRCREV = "7eeb474d25e5ef1a4fbbe49c4c304f3c2d1e4914"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
