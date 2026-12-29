@@ -2,9 +2,9 @@ SUMMARY = "ENTServices XCast plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=be469927b9722d71bc41ecd5e71fe35f"
 
-PV = "2.2.8"
+PV = "2.2.2.2"
 PR = "r0"
-SRCREV = "${PV}"
+SRCREV = "f618c1fd8d5a23b42a9a791b8ba46a4f7665e8cf"
 
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig
