@@ -27,9 +27,9 @@ SRC_URI += "file://27/0005-Allow-starboard-implementation-set-rpath.patch"
 CR = "3"
 PR = "r${CR}"
 
-SRCREV_cobalt = "2696eee848323a48fb4812923b61f63e7ed94409"
+SRCREV_cobalt = "bfcce9d91fc7c9da5083a071314d27be49874031"
 SRCREV_depottools = "2cea9cdd785391335d448773124631cb711225e2"
-SRCREV_larboard = "621d3af599e034493a3b02a931e25f8f71c7fc9a"
+SRCREV_larboard = "301fedaf30c0278ea400207b12e45dd2968f65ec"
 
 SRCREV_FORMAT = "cobalt_larboard"
 PV .= "+git${SRCPV}"
