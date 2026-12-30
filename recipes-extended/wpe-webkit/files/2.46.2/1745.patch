@@ -1,0 +1,37 @@
+From 6daef751137c2ee61d42519c36ce116c5ed5899a Mon Sep 17 00:00:00 2001
+From: Krishna Priya Kanagaraj <krishnapriya_kanagaraj@comcast.com>
+Date: Mon, 7 Dec 2026 13:34:32 +0000
+Subject: [PATCH] ANGLE: avoid full mipmap allocation on Broadcom devices
+
+---
+ .../ANGLE/src/libANGLE/renderer/gl/TextureGL.cpp   | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/Source/ThirdParty/ANGLE/src/libANGLE/renderer/gl/TextureGL.cpp b/Source/ThirdParty/ANGLE/src/libANGLE/renderer/gl/TextureGL.cpp
+index 960dcfa50bdd..1b88652fdbf0 100644
+--- a/Source/ThirdParty/ANGLE/src/libANGLE/renderer/gl/TextureGL.cpp
++++ b/Source/ThirdParty/ANGLE/src/libANGLE/renderer/gl/TextureGL.cpp
+@@ -442,6 +442,20 @@ angle::Result TextureGL::setImageHelper(const gl::Context *context,
+         (void)setBaseLevel(context, 0);
+     }
+ 
++    // Texture parameters set by the application are only applied to the native texture in
++    // syncState(), so at this point the native texture may still have the default
++    // GL_TEXTURE_MIN_FILTER (GL_NEAREST_MIPMAP_LINEAR) and GL_TEXTURE_MAX_LEVEL (1000). Some
++    // drivers allocate storage for the full mipmap chain when level 0 is defined in that state,
++    // even if the mipmaps are never used. Set the native max level to 0 while defining level
++    // 0 so only that level is allocated. setMaxLevel() marks the max level as locally dirty,
++    // so syncState() restores the effective max level before the texture is used, and the driver
++    // reallocates the storage if more levels are defined later (e.g. generateMipmap).
++    if (level == 0 && mAppliedBaseLevel == 0 && getType() != gl::TextureType::_3D)
++    {
++        const GLuint previousMaxLevel = mAppliedMaxLevel;
++        ANGLE_TRY(setMaxLevel(context, 0));
++    }
++
+     if (nativegl::UseTexImage2D(getType()))
+     {
+         ASSERT(size.depth == 1);
+-- 
+2.44.4
+
