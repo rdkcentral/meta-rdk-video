@@ -9,7 +9,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 PV = "1.1.0"
 PR = "r0"
 
-SRCREV = "a55ceb6fbdf48a1e70f35c77b9467a64150eb0b7"
+SRCREV = "e1fb4f6adf40fe4c28d3332da4c9adb1824b8d18"
 SRC_URI = "${CMF_GITHUB_ROOT}/audiocapturemgr;${CMF_GITHUB_SRC_URI_SUFFIX};name=audiocapturemgr"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
