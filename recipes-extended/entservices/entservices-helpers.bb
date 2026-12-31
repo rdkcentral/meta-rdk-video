@@ -30,6 +30,8 @@ EXTRA_OECMAKE += " \
     -DBUILD_SHARED_LIBS=ON \
 "
 
+# Thunder OpenTelemetry (opentelemetry-cpp) is not available on every platform
+EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_opentelemetry', ' -DENABLE_OPENTELEMETRY=ON', ' -DENABLE_OPENTELEMETRY=OFF', d)}"
 ALLOW_EMPTY:${PN} = "1"
 
 # Thunder OpenTelemetry (opentelemetry-cpp) is not available on every platform
