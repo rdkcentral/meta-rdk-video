@@ -1,0 +1,84 @@
+From: Bolt WPE WebKit runtime <bolt@sky.uk>
+Date: Mon, 15 Dec 2026 00:00:00 +0000
+Subject: [PATCH] Report buffering state on progressive playback
+
+DELIA-59087 forces m_isBuffering to false so that progressive playback is never
+paused for buffering. As a side effect the media element is never told that the
+pipeline is starving: the ready state stays at HaveFutureData, no waiting event
+is dispatched and the HbbTV/OIPF A/V control object never reports the buffering
+play state (tv.oipf_DAE-MEDIA_PLAYBACK-007-001 times out waiting for it).
+
+On top of that, in stream buffering mode a full queue2 (2MB, see the same
+DELIA-59087 change) is taken as a finished download, so a server that stops
+feeding data after 2MB is reported as NetworkState::Loaded and the element
+dispatches suspend + canplaythrough instead of waiting.
+
+Keep the buffering state tracked and reported, only skip the pipeline pause, and
+require the source to have actually read the whole resource before considering
+an HTTP download finished in stream buffering mode.
+---
+--- a/Source/WebCore/platform/graphics/gstreamer/MediaPlayerPrivateGStreamer.cpp
++++ b/Source/WebCore/platform/graphics/gstreamer/MediaPlayerPrivateGStreamer.cpp
+@@ -2443,12 +2443,19 @@
+         lowWatermark = 20.0;
+     }
+ 
++    // In stream buffering mode a full buffer only means that the queue is full, not that the whole resource has been
++    // downloaded. Taking it as a finished download would report a stalled server as NetworkState::Loaded and the media
++    // element would never be able to go back to a buffering state. For HTTP sources the download is only really
++    // finished when the source has read the whole resource.
++    bool didReadWholeResource = m_hasWebKitWebSrcSentEOS || (m_httpResponseTotalSize && m_networkReadPosition >= m_httpResponseTotalSize);
++    bool canDownloadFinish = mode != GST_BUFFERING_STREAM || !m_url.protocolIsInHTTPFamily() || didReadWholeResource;
++
+     // Hysteresis for m_didDownloadFinish.
+     if (m_didDownloadFinish && percentage < lowWatermark) {
+         GST_TRACE("[Buffering] m_didDownloadFinish: %s, percentage: %f, lowWatermark: %f. Setting m_didDownloadFinish to false",
+             boolForPrinting(m_didDownloadFinish), percentage, lowWatermark);
+         m_didDownloadFinish = false;
+-    } else if (!m_didDownloadFinish && percentage >= highWatermark) {
++    } else if (!m_didDownloadFinish && canDownloadFinish && percentage >= highWatermark) {
+         GST_TRACE("[Buffering] m_didDownloadFinish: %s, percentage: %f, highWatermark: %f. Setting m_didDownloadFinish to true",
+             boolForPrinting(m_didDownloadFinish), percentage, highWatermark);
+         m_didDownloadFinish = true;
+@@ -2479,8 +2486,9 @@
+         m_fillTimer.startRepeating(200_ms);
+     }
+ 
+-    // Force buffering flag to be always false so we don't enter buffering state at all
+-    m_isBuffering = false;
++    // DELIA-59087: playback is never paused for buffering (see updateStates()), but the buffering state still has to
++    // be tracked and reported to the media element, otherwise the ready state never drops below HaveFutureData and no
++    // waiting event is dispatched when the queue is drained.
+ 
+     m_bufferingPercentage = percentage;
+ 
+@@ -2929,6 +2937,7 @@
+             break;
+         }
+ 
++        // Always false: playback is not paused for buffering (DELIA-59087).
+         bool shouldPauseForBuffering = false;
+         // Sync states where needed.
+         if (m_currentState == GST_STATE_PAUSED) {
+@@ -2947,15 +2956,13 @@
+         } else if (m_currentState == GST_STATE_PLAYING) {
+             m_isPaused = false;
+ 
+-            shouldPauseForBuffering = (!m_wasBuffering && m_isBuffering && !m_isLiveStream.value_or(false));
++            // DELIA-59087: the pipeline is not paused for buffering on progressive playback, it's left playing and
++            // starving instead. The buffering state is still reported to the media element by the ready state
++            // computation above.
+             if (!m_playbackRate) {
+                 GST_INFO_OBJECT(pipeline(), "[Buffering] Pausing stream because of zero playback rate.");
+                 m_playbackRatePausedState = PlaybackRatePausedState::RatePaused;
+                 changePipelineState(GST_STATE_PAUSED);
+-            } else if (shouldPauseForBuffering) {
+-                GST_INFO_OBJECT(pipeline(), "[Buffering] Pausing stream for buffering.");
+-                m_playbackRatePausedState = PlaybackRatePausedState::BufferingPaused;
+-                changePipelineState(GST_STATE_PAUSED);
+             }
+         } else
+             m_isPaused = true;
+-- 
+2.48.1
+
