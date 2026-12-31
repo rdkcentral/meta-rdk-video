@@ -37,6 +37,7 @@ SRC_URI += "file://2.46/comcast-RDK-58780-set-segment-position-field.patch"
 
 # Comcast specific changes
 SRC_URI += "file://2.46.2/comcast-RDK-60535-Increase-minor-version-of-WPE-lib.patch"
+SRC_URI += "file://2.46.2/0001-gstreamer-force-flush-for-looping-seek-on-pausing-pipeline.patch"
 
 SRC_URI += "file://2.46/comcast-RDKTV-380-disable-privileges-loss.patch"
 SRC_URI += "file://2.46/comcast-WKIT-553-add-video-ave-mimetype-for-holepunc.patch"

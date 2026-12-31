@@ -1,0 +1,34 @@
+--- a/Source/WebCore/platform/graphics/gstreamer/MediaPlayerPrivateGStreamer.cpp
++++ b/Source/WebCore/platform/graphics/gstreamer/MediaPlayerPrivateGStreamer.cpp
+@@ -616,8 +616,17 @@
+         g_object_set(m_downloadBuffer.get(), "high-percent", 0, nullptr);
+     }
+ 
+-    if (paused() && !m_isEndReached && player && player->isLooping()) {
+-        GST_DEBUG_OBJECT(pipeline(), "Segment non-flushing seek attempt not supported on a paused pipeline, enabling flush");
++    // Stream mode. Seek will automatically deplete buffer level, so we always want to pause the pipeline and wait until the
++    // buffer is replenished. But we don't want this behaviour on immediate seeks that only change the playback rate.
++    // We restrict this behaviour to protocols that use NetworkProcess.
++    const bool shouldPauseForStreamModeSeek = !m_downloadBuffer && !m_isChangingRate && m_url.protocolIsInHTTPFamily() && currentTime() != startTime;
++
++    // A non-flushing (SEGMENT) seek makes GstBaseSrc call gst_pad_pause_task() on the source pad, which waits for the
++    // pad's stream lock. If the pipeline is paused (or is about to be paused below), the sinks stop consuming, the
++    // queues fill up and the source streaming thread keeps that lock while blocked pushing into a full queue, so the
++    // seek never returns. Force a flushing seek in those cases. This must be decided before the pipeline is paused.
++    if ((paused() || shouldPauseForStreamModeSeek) && !m_isEndReached && player && player->isLooping()) {
++        GST_DEBUG_OBJECT(pipeline(), "Segment NAMBI non-flushing seek attempt not supported on a paused or pausing pipeline, enabling flush");
+         m_seekFlags = static_cast<GstSeekFlags>((m_seekFlags | GST_SEEK_FLAG_FLUSH) & ~GST_SEEK_FLAG_SEGMENT);
+     }
+ 
+@@ -626,10 +635,7 @@
+         return true;
+     }
+ 
+-    // Stream mode. Seek will automatically deplete buffer level, so we always want to pause the pipeline and wait until the
+-    // buffer is replenished. But we don't want this behaviour on immediate seeks that only change the playback rate.
+-    // We restrict this behaviour to protocols that use NetworkProcess.
+-    if (!m_downloadBuffer && !m_isChangingRate && m_url.protocolIsInHTTPFamily() && currentTime() != startTime) {
++    if (shouldPauseForStreamModeSeek) {
+         GST_DEBUG_OBJECT(pipeline(), "[Buffering] Pausing pipeline, resetting buffering level to 0 and forcing m_isBuffering true before seeking on stream mode");
+ 
+         auto& quirksManager = GStreamerQuirksManager::singleton();
