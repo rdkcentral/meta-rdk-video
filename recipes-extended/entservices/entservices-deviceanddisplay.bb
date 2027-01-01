@@ -2,7 +2,7 @@ SUMMARY = "ENTServices deviceanddisplay plugin"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=dc6e390ad71aef79d0c2caf3cde03a19"
 
-PV ?= "3.4.4.11"
+PV ?= "3.4.4.14"
 PR ?= "r0"
 
 S = "${WORKDIR}/git"
@@ -12,8 +12,8 @@ SRC_URI = "${CMF_GITHUB_ROOT}/entservices-deviceanddisplay;${CMF_GITHUB_SRC_URI_
            file://0001-RDKTV-20749-Revert-Merge-pull-request-3336-from-npol.patch \
           "
 
-# Release version - 3.4.4.11
-SRCREV = "5de07410e93b0d31c2260047fe267c95fa3e9b42"
+# Release version - 3.4.4.14
+SRCREV = "9458a1a40cf20de99c3b7a5b96400c419f6dc067"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 
