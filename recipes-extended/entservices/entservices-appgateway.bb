@@ -3,19 +3,19 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=af6837dbae6be5e19b54c9b43888caa3"
 
 PV = "1.9.0.1"
-PR = "r0"
+PR = "r3"
 # Release version - 1.9.0.1
-SRCREV = "635f5ac91b3e587c859c53e4ef902d501e041743"
+SRCREV = "cd65170f1b5524a2705402be57ed2dc6d0a34738"
 
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig
 
-SRC_URI = "${CMF_GITHUB_ROOT}/entservices-appgateway;${CMF_GITHUB_SRC_URI_SUFFIX}"
+SRC_URI = "${CMF_GITHUB_ROOT}/entservices-appgateway;${CMF_GITHUB_SRC_URI_SUFFIX};branch=topic/RDKEMW-27579"
 
 PACKAGE_ARCH = "${MIDDLEWARE_ARCH}"
 TOOLCHAIN = "gcc"
 
-DEPENDS += "wpeframework wpeframework-tools-native wpeframework-clientlibraries entservices-apis"
+DEPENDS += "wpeframework wpeframework-tools-native wpeframework-clientlibraries entservices-apis entservices-helpers"
 RDEPENDS:${PN} += "wpeframework entservices-apis"
 
 TARGET_LDFLAGS += " -Wl,--no-as-needed -ltelemetry_msgsender -Wl,--as-needed "
